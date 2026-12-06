@@ -180,6 +180,49 @@ function submitReview(
   );
 }
 
+// Public review list, newest first. Anonymous reviews never reveal their
+// author; isMine tells the signed-in viewer which reviews they can edit.
+function listReviews(
+  database,
+  bathroomId,
+  viewerUsername = null
+) {
+  if (
+    !database
+      .prepare("SELECT 1 FROM bathrooms WHERE id = ?")
+      .get(bathroomId)
+  ) {
+    throw new BathroomNotFoundError();
+  }
+  return database
+    .prepare(
+      `
+    SELECT id, author_username, anonymous, cleanliness, busyness, comment,
+      created_at, updated_at
+    FROM reviews
+    WHERE bathroom_id = ?
+    ORDER BY created_at DESC, id DESC
+  `
+    )
+    .all(bathroomId)
+    .map((row) => ({
+      id: Number(row.id),
+      username:
+        row.anonymous || !row.author_username
+          ? null
+          : row.author_username,
+      anonymous: Boolean(row.anonymous),
+      cleanliness: Number(row.cleanliness),
+      busyness: row.busyness,
+      comment: row.comment ?? null,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at ?? null,
+      isMine:
+        viewerUsername !== null &&
+        row.author_username === viewerUsername
+    }));
+}
+
 const MAX_COMMENT_LENGTH = 500;
 
 // Optional review fields: a comment (trimmed; blank means none) and whether
@@ -270,5 +313,6 @@ module.exports = {
   getBathroomSummaries,
   getBathroomSummary,
   getLosAngelesDay,
+  listReviews,
   submitReview
 };

@@ -2,6 +2,7 @@ const express = require("express");
 const {
   getBathroomSummaries,
   getBathroomSummary,
+  listReviews,
   submitReview
 } = require("../services/reviewService");
 const {
@@ -19,7 +20,8 @@ function createBathroomRouter(
   {
     adminToken,
     adminName,
-    requireUser = (_request, _response, next) => next()
+    requireUser = (_request, _response, next) => next(),
+    optionalUser = (_request, _response, next) => next()
   }
 ) {
   const router = express.Router();
@@ -63,6 +65,24 @@ function createBathroomRouter(
         .json({ error: "Bathroom not found." });
     return response.json({ bathroom });
   });
+
+  router.get(
+    "/:bathroomId/reviews",
+    optionalUser,
+    (request, response, next) => {
+      try {
+        return response.json({
+          reviews: listReviews(
+            database,
+            request.params.bathroomId,
+            request.user?.username ?? null
+          )
+        });
+      } catch (error) {
+        return sendServiceError(error, response, next);
+      }
+    }
+  );
 
   router.post(
     "/:bathroomId/reviews",

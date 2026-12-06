@@ -173,3 +173,122 @@ test("an existing database without the new review columns is upgraded", async ()
   ]);
   legacy.close();
 });
+
+function getReviews(
+  apiUrl,
+  authorization,
+  bathroomId = BATHROOM
+) {
+  return fetch(`${apiUrl}/bathrooms/${bathroomId}/reviews`, {
+    headers: authorization
+      ? { Authorization: authorization }
+      : {}
+  });
+}
+
+function insertLegacyReview(database) {
+  database
+    .prepare(
+      `INSERT INTO reviews (bathroom_id, installation_id, review_day, cleanliness, busyness, created_at)
+       VALUES (?, 'legacy-install-01', '2026-01-01', 3, 'High', '2026-01-01T10:00:00.000Z')`
+    )
+    .run(BATHROOM);
+}
+
+test("the review list is newest first and hides anonymous authors", async () => {
+  await withApi(async (apiUrl, database) => {
+    insertLegacyReview(database);
+    await postReview(apiUrl, "lia", { comment: "Great." });
+    await postReview(apiUrl, "sam", {
+      anonymous: true,
+      cleanliness: 2,
+      busyness: "High"
+    });
+    const response = await getReviews(apiUrl, bearer("lia"));
+    assert.equal(response.status, 200);
+    const { reviews } = await response.json();
+    assert.deepEqual(
+      reviews.map((review) => ({
+        username: review.username,
+        anonymous: review.anonymous,
+        cleanliness: review.cleanliness,
+        busyness: review.busyness,
+        comment: review.comment,
+        isMine: review.isMine
+      })),
+      [
+        {
+          username: null,
+          anonymous: true,
+          cleanliness: 2,
+          busyness: "High",
+          comment: null,
+          isMine: false
+        },
+        {
+          username: "lia",
+          anonymous: false,
+          cleanliness: 4,
+          busyness: "Low",
+          comment: "Great.",
+          isMine: true
+        },
+        {
+          username: null,
+          anonymous: false,
+          cleanliness: 3,
+          busyness: "High",
+          comment: null,
+          isMine: false
+        }
+      ]
+    );
+    for (const review of reviews) {
+      assert.equal(typeof review.id, "number");
+      assert.ok(!Number.isNaN(Date.parse(review.createdAt)));
+      assert.equal(review.updatedAt, null);
+      assert.ok(!("installationId" in review));
+      assert.ok(!("installation_id" in review));
+      assert.ok(!("authorUsername" in review));
+    }
+    assert.ok(!JSON.stringify(reviews).includes("sam"));
+  });
+});
+
+test("an anonymous author sees their own review marked as theirs", async () => {
+  await withApi(async (apiUrl) => {
+    await postReview(apiUrl, "sam", { anonymous: true });
+    const { reviews } = await (
+      await getReviews(apiUrl, bearer("sam"))
+    ).json();
+    assert.equal(reviews[0].isMine, true);
+    assert.equal(reviews[0].username, null);
+  });
+});
+
+test("the review list works signed out or with a bad token", async () => {
+  await withApi(async (apiUrl) => {
+    await postReview(apiUrl, "lia", {});
+    for (const authorization of [
+      undefined,
+      "Bearer not-a-token"
+    ]) {
+      const response = await getReviews(apiUrl, authorization);
+      assert.equal(response.status, 200);
+      const { reviews } = await response.json();
+      assert.equal(reviews.length, 1);
+      assert.equal(reviews[0].isMine, false);
+    }
+  });
+});
+
+test("the review list is 404 for an unknown bathroom", async () => {
+  await withApi(async (apiUrl) => {
+    const response = await getReviews(
+      apiUrl,
+      undefined,
+      "nope"
+    );
+    assert.equal(response.status, 404);
+  });
+});
