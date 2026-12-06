@@ -79,3 +79,10 @@ test('labels for the banner and bottom bar', () => {
   assert.equal(maneuverIcon(4), 'flag-checkered');
   assert.equal(maneuverIcon(999), 'arrow-up');
 });
+
+test('route steps are parsed defensively from the API response', async () => {
+  const { parseRouteSteps } = await import('../src/navigation/progress.ts');
+  const good = { instruction: 'Walk north.', type: 2, distanceMeters: 120, durationSeconds: 90, startIndex: 0, endIndex: 3 };
+  assert.deepEqual(parseRouteSteps([good, { instruction: 5 }, null, { ...good, endIndex: 'x' }]), [good]);
+  assert.deepEqual(parseRouteSteps(undefined), []);
+});

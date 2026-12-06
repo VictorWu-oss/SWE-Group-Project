@@ -9,6 +9,7 @@ import type {
 } from './types';
 import { parseBathroom } from './types';
 import { resolveApiUrl } from './apiUrl';
+import { parseRouteSteps, type RouteStep } from '../navigation/progress';
 import { Platform } from 'react-native';
 import {
   ApiError,
@@ -24,6 +25,7 @@ export type WalkingRoute = {
   distanceMeters: number;
   durationSeconds: number;
   instructions: string[];
+  steps: RouteStep[];
 };
 
 const API_URL = resolveApiUrl(Platform.OS, process.env.EXPO_PUBLIC_API_URL);
@@ -92,7 +94,7 @@ function parseWalkingRoute(value: unknown): WalkingRoute {
     || !value.instructions.every((instruction) => typeof instruction === 'string')) {
     throw apiInvalidResponseError('Route service returned an invalid walking route.');
   }
-  return value as WalkingRoute;
+  return { ...(value as Omit<WalkingRoute, 'steps'>), steps: parseRouteSteps(value.steps) };
 }
 
 export async function fetchWalkingRoute(

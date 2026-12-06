@@ -125,3 +125,12 @@ const ICONS: Record<number, string> = {
 export function maneuverIcon(type: number) {
   return ICONS[type] ?? 'arrow-up';
 }
+
+// Older API responses have no steps; malformed entries are dropped.
+export function parseRouteSteps(value: unknown): RouteStep[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((step): step is RouteStep => typeof step === 'object' && step !== null
+    && typeof step.instruction === 'string'
+    && ['type', 'distanceMeters', 'durationSeconds', 'startIndex', 'endIndex']
+      .every((key) => typeof (step as Record<string, unknown>)[key] === 'number'));
+}

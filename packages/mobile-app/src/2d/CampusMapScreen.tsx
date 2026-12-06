@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Linking,
@@ -28,7 +28,10 @@ import {
   type BusynessFilter,
   type CleanlinessFilter,
 } from '../main/discovery';
-import { CampusMap } from './CampusMap';
+import { CampusMap, getBathroomMapLocation } from './CampusMap';
+import { NavigationView, type FollowMode } from '../navigation/NavigationView';
+import { useDeviceHeading } from '../navigation/useDeviceHeading';
+import { useNavigationTracking } from '../navigation/useNavigationTracking';
 import { BottomSheet } from './BottomSheet';
 import type { SheetDetent } from './sheetDetents';
 import { routeUpdateFor, selectedBathroomFor, type RouteUpdate } from './placeCard';
@@ -75,6 +78,37 @@ function restroomRoomLabel(name: string) {
 export function CampusMapScreen({ bathrooms }: Props) {
   const { installationId, accessToken, saveAccessToken, updateBathroom } = useAppData();
   const [sheetDetent, setSheetDetent] = useState<SheetDetent>('medium');
+  const [navTarget, setNavTarget] = useState<{
+    name: string;
+    destination: Coordinates;
+    origin: Coordinates;
+    route: WalkingRoute;
+  } | null>(null);
+  const [followMode, setFollowMode] = useState<FollowMode>('follow');
+  const navigating = navTarget !== null;
+  const tracking = useNavigationTracking({
+    active: navigating,
+    initialRoute: navTarget?.route ?? null,
+    initialLocation: navTarget?.origin ?? null,
+    destination: navTarget?.destination ?? null,
+  });
+  const { heading: deviceHeading, requestCompass } = useDeviceHeading(navigating);
+  const navHeading = deviceHeading ?? tracking.courseHeading;
+  const stopFollowing = useCallback(() => setFollowMode('free'), []);
+
+  async function handleCompassPress() {
+    if (followMode === 'free') setFollowMode('follow');
+    else if (followMode === 'follow') {
+      await requestCompass();
+      setFollowMode('heading');
+    } else setFollowMode('follow');
+  }
+
+  function endNavigation() {
+    setNavTarget(null);
+    setFollowMode('follow');
+    setWalkingRoute(null);
+  }
   const [search, setSearch] = useState('');
   const [location, setLocation] = useState<Coordinates | null>(null);
   const [locationStatus, setLocationStatus] = useState<LocationStatus>('idle');
@@ -235,12 +269,20 @@ export function CampusMapScreen({ bathrooms }: Props) {
     <View style={styles.screen}>
       <View style={styles.mapArea}>
         <CampusMap
-          bathrooms={visibleBathrooms}
+          bathrooms={navigating && selectedBathroom ? [selectedBathroom] : visibleBathrooms}
           location={location}
           selectedBathroomId={focusedBathroomId}
-          routeCoordinates={walkingRoute?.coordinates ?? null}
-          onSelectBathroom={selectBathroom}
+          routeCoordinates={(navigating ? tracking.route : walkingRoute)?.coordinates ?? null}
+          onSelectBathroom={navigating ? () => {} : selectBathroom}
+          navigation={navigating && navTarget ? {
+            location: tracking.location ?? navTarget.origin,
+            heading: navHeading,
+            follow: followMode !== 'free',
+            headingUp: followMode === 'heading',
+          } : null}
+          onUserPan={stopFollowing}
         />
+        {navigating ? null : (
         <View style={styles.searchBar}>
           <MaterialCommunityIcons name="magnify" size={20} color="#667085" />
           <TextInput
@@ -269,11 +311,26 @@ export function CampusMapScreen({ bathrooms }: Props) {
             </Pressable>
           ) : null}
         </View>
+        )}
+        {navigating ? null : (
         <View style={styles.mapTag}>
           <Text style={styles.mapTagText}>BUILDING-CENTER PINS</Text>
         </View>
+        )}
       </View>
 
+      {navigating && navTarget && tracking.route ? (
+        <NavigationView
+          route={tracking.route}
+          progress={tracking.progress}
+          destinationName={navTarget.name}
+          followMode={followMode}
+          error={tracking.error}
+          onCompassPress={() => { void handleCompassPress(); }}
+          onEnd={endNavigation}
+        />
+      ) : null}
+      {navigating ? null : (
       <BottomSheet
         detent={sheetDetent}
         onDetentChange={setSheetDetent}
@@ -353,6 +410,12 @@ export function CampusMapScreen({ bathrooms }: Props) {
             distanceLabel={selectedDistance !== null ? formatDistance(selectedDistance) : null}
             onRouteChange={handleRouteUpdate}
             onRequestExpand={() => setSheetDetent('large')}
+            onStartNavigation={({ origin, route }) => {
+              const destination = getBathroomMapLocation(selectedBathroom);
+              if (!destination) return;
+              setFollowMode('follow');
+              setNavTarget({ name: selectedBathroom.building, destination, origin, route });
+            }}
           />
         ) : (
           <>
@@ -548,12 +611,13 @@ export function CampusMapScreen({ bathrooms }: Props) {
           </>
         )}
       </BottomSheet>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F3F6FA' },
+  screen: { flex: 1, backgroundColor: '#F3F6FA', position: 'relative' },
   mapArea: { flex: 1, minHeight: 0, position: 'relative' },
   placeHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingBottom: 10 },
   nameLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
