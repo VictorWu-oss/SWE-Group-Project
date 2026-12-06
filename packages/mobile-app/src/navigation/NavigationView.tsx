@@ -88,8 +88,10 @@ export function NavigationView({
       </Pressable>
 
       <View style={styles.bottomBar}>
-        <View style={styles.stat}>
-          <Text style={styles.statValue}>{progress ? formatArrival(progress.arrival) : '--:--'}</Text>
+        <View style={[styles.stat, styles.arrivalStat]}>
+          <Text style={styles.statValue} numberOfLines={1}>
+            {progress ? formatArrival(progress.arrival) : '--:--'}
+          </Text>
           <Text style={styles.statLabel}>arrival</Text>
         </View>
         <View style={styles.stat}>
@@ -151,7 +153,8 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   stat: { flex: 1, alignItems: 'center' },
-  statValue: { color: '#101828', fontSize: 22, fontWeight: '800' },
+  arrivalStat: { flex: 1.6 },
+  statValue: { color: '#101828', fontSize: 20, fontWeight: '800' },
   statLabel: { color: '#667085', fontSize: 13, marginTop: 1 },
   endButton: {
     marginLeft: 8, paddingHorizontal: 22, paddingVertical: 12,
