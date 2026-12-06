@@ -50,8 +50,8 @@ jobs:
           action: "upload"
           ###### Repository/Build Configurations ######
           # For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
-          app_location: "./packages/react-frontend" # App source code path
+          app_location: "./packages/react-frontend/dist" # the built site (skip_app_build uploads this folder as-is)
           api_location: "" # Api source code path - optional
-          output_location: "dist" # Built app content directory - optional
+          output_location: "" # unused when skip_app_build is true
           skip_app_build: true # built above with VITE_API_URL set
           ###### End of Repository/Build Configurations ######
