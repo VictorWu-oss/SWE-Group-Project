@@ -1,0 +1,14 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/_expo/*",
+      "/assets/*",
+      "/favicon.ico",
+      "/metadata.json"
+    ]
+  },
+  "mimeTypes": {
+    ".json": "application/json"
+  }
+}
