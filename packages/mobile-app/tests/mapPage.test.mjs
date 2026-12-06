@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { makeMapHtml, parseMapMessage } from '../src/2d/mapPage.ts';
+
+test('parseMapMessage reads select messages from JSON strings and objects', () => {
+  assert.deepEqual(parseMapMessage('{"type":"select","id":"b1"}'), { type: 'select', id: 'b1' });
+  assert.deepEqual(parseMapMessage({ type: 'select', id: 'b1' }), { type: 'select', id: 'b1' });
+});
+
+test('parseMapMessage reads error messages', () => {
+  assert.deepEqual(parseMapMessage('{"type":"error"}'), { type: 'error' });
+});
+
+test('parseMapMessage ignores malformed or unknown messages', () => {
+  for (const value of ['not json', '[]', null, { type: 'select' }, { type: 'select', id: 5 }, { type: 'other' }]) {
+    assert.equal(parseMapMessage(value), null, `expected null for ${JSON.stringify(value)}`);
+  }
+});
+
+test('map page posts through a bridge that works in a WebView or an iframe', () => {
+  const html = makeMapHtml([], null, null, null);
+  assert.match(html, /window\.parent\.postMessage/);
+  assert.match(html, /window\.ReactNativeWebView/);
+  const directCalls = html.match(/window\.ReactNativeWebView\.postMessage\(/g) ?? [];
+  assert.equal(directCalls.length, 1, 'only the bridge calls ReactNativeWebView.postMessage');
+});
+
+test('map page escapes bathroom data that looks like closing script tags', () => {
+  const html = makeMapHtml([{
+    id: 'x', name: '</script><b>', building: 'Business Building (3)',
+    latitude: null, longitude: null,
+  }], null, null, null);
+  assert.ok(!html.includes('</script><b>'));
+});
+
+test('web map frame is sandboxed away from the app origin and fills its container', async () => {
+  const { webMapFrameProps } = await import('../src/2d/mapPage.ts');
+  const props = webMapFrameProps('<html></html>');
+  assert.equal(props.srcDoc, '<html></html>');
+  assert.equal(props.title, 'Campus map');
+  assert.equal(props.sandbox, 'allow-scripts', 'scripts only; no allow-same-origin, so the map cannot read app storage');
+  assert.equal(props.style.position, 'absolute');
+  assert.equal(props.style.inset, 0);
+  assert.equal(props.style.border, 0);
+});

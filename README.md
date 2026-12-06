@@ -18,8 +18,8 @@ text chat remain future work.
 | API (Render) | https://toilettracker.onrender.com/api/health |
 | React web client (Render) | https://toilettrackerweb.onrender.com |
 
-The web version of the Expo app shows the bathroom list, details, sign-in, and
-ratings. The interactive map is only available in the iOS and Android app.
+The web version of the Expo app shows the same campus map as the phone app,
+plus the bathroom list, details, directions, sign-in, and ratings.
 Share the Expo web URL (or a QR code of it) with anyone who should try the app:
 Expo Go development QR codes only open for the developer's own Expo account
 (see [Start The Mobile App](#start-the-mobile-app)).
