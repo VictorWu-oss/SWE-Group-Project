@@ -1,7 +1,8 @@
 # ToiletTracker
 
-ToiletTracker is an account-free mobile app for finding bathrooms on the
-Cal Poly SLO campus and sharing cleanliness and busyness reports. The first
+ToiletTracker is a mobile and web app for finding bathrooms on the Cal Poly
+SLO campus and sharing cleanliness and busyness reports. Anyone can browse
+bathrooms without an account; submitting a rating requires signing in. The first
 milestone includes the 2D map, search, synchronized directory filters,
 bathroom details, ratings, directions, operating-hours states, and maintenance
 reports. A campus safety-information label and filter are available for
@@ -9,11 +10,27 @@ bathrooms with verified source entries; the source is pending approval, so no
 safety locations are currently populated. A staff interface, 3D maps, and
 text chat remain future work.
 
+## Try It
+
+| What | URL |
+|---|---|
+| Expo app (web version, anyone can open it) | https://toilet-tracker-cal-poly.expo.app |
+| API (Render) | https://toilettracker.onrender.com/api/health |
+| React web client (Render) | https://toilettrackerweb.onrender.com |
+
+The web version of the Expo app shows the bathroom list, details, sign-in, and
+ratings. The interactive map is only available in the iOS and Android app.
+Share the Expo web URL (or a QR code of it) with anyone who should try the app:
+Expo Go development QR codes only open for the developer's own Expo account
+(see [Start The Mobile App](#start-the-mobile-app)).
+
 ## Requirements
 
 - Node.js 22.13 or newer (the API uses Node's built-in `node:sqlite`)
 - npm 10 or newer
 - Expo Go on a physical phone, or an iOS/Android simulator
+- An Expo account, signed in on both Expo Go and the Expo CLI
+  (`npx expo login`) to open a development server in Expo Go
 
 ## Install
 
@@ -25,11 +42,12 @@ npm install
 
 ## Bathroom Data
 
-Edit `packages/express-backend/data/bathrooms.seed.json` to enter bathrooms
-verified by the team. The checked-in records are **demo locations with
-unverified coordinates**. They are named `Demo Bathroom` in the app and are
-marked `demo: true`; they are not verified campus information. No ratings,
-hours, or busyness values are seeded. New bathrooms without reports show
+Bathrooms are listed in `packages/express-backend/data/bathrooms.seed.json`.
+The checked-in list has 53 all-gender restrooms from Cal Poly Facilities'
+[all-gender restroom map and list](https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf)
+(dated 2024-02-01), marked `directoryVerified: true` with that source. Map pins
+sit at building centers, not exact restroom entrances. No ratings, hours, or
+busyness values are seeded. New bathrooms without reports show
 "No reviews yet."
 
 Seed or update the local database from the repository root:
@@ -66,6 +84,14 @@ To use a different database file or port, create
 ```dotenv
 PORT=3000
 DATABASE_PATH=./data/toilet-tracker.sqlite
+JWT_SECRET=a-long-random-string
+```
+
+`JWT_SECRET` is required for sign-up, sign-in, and ratings; without it those
+endpoints return `503 Sign-in is not configured`. Generate one with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
 Directory verification and maintenance-status management are disabled until
@@ -103,7 +129,43 @@ different API, create `packages/react-frontend/.env`:
 VITE_API_URL=http://localhost:3000/api
 ```
 
+## Run The Expo App In A Browser
+
+The Expo app also runs on the web, which needs no Expo Go and no Expo login.
+With the API running, from `packages/mobile-app`:
+
+```bash
+npx expo start --web
+```
+
+This opens `http://localhost:8081`. The app calls `EXPO_PUBLIC_API_URL` on
+every platform (web included) and falls back to `http://localhost:3000/api`
+when it is not set.
+
+## Publish The Web Version (EAS Hosting)
+
+The public site at https://toilet-tracker-cal-poly.expo.app is published from
+your computer with EAS Hosting. From `packages/mobile-app`, set the API URL,
+export, and deploy (PowerShell shown; on macOS/Linux use
+`export EXPO_PUBLIC_API_URL=...`):
+
+```powershell
+$env:EXPO_PUBLIC_API_URL = "https://toilettracker.onrender.com/api"
+npx expo export -p web
+npx eas-cli@latest login
+npx eas-cli@latest deploy --prod
+```
+
+`EXPO_PUBLIC_API_URL` is baked into the exported bundle, so set it before
+`npx expo export`. Re-run these commands to publish changes; the site does not
+redeploy automatically when `main` changes.
+
 ## Start The Mobile App
+
+Expo Go only opens a development server when Expo Go and the Expo CLI are
+signed in to the same Expo account. Run `npx expo login` on the computer before
+`npm run dev:mobile`. Other people cannot open your development QR code; share
+the [published web version](#try-it) instead.
 
 ### Recommended: Expo Go with the hosted API
 
@@ -164,6 +226,9 @@ restart Expo so it reloads the setting.
 
 ### Mobile Setup Troubleshooting
 
+- **"You're signed in to Expo Go ... but not signed in to Expo CLI" or "You
+  need to be signed in to Expo Go and Expo CLI":** run `npx expo login` on the
+  computer with the same account as Expo Go, then restart Expo.
 - **Expo Go takes longer than expected or cannot load the bundle:** restart it
   with `npm run dev:mobile -- --tunnel -c`. Tunnel mode requires internet but
   avoids local Metro/firewall routing problems.
@@ -226,8 +291,10 @@ The API supports **Sign up** through `POST /api/auth/signup` and **Sign in**
 through `POST /api/auth/login`. A sign-up username must be 3–32 letters,
 numbers, dots, underscores, or hyphens; passwords must be 8–128 characters.
 Passwords are never stored or returned in plaintext; the API stores bcrypt
-hashes in SQLite. Successful authentication returns an expiring JWT bearer
-token, which clients send as an `Authorization` header when submitting reviews.
+hashes in SQLite. Successful sign-up and sign-in return
+`{ "token": "<JWT>", "user": { "username": "..." } }`. Clients send the token
+as an `Authorization: Bearer <JWT>` header when submitting reviews; browsing
+needs no token.
 Set a strong `JWT_SECRET` in the backend `.env` file (see
 `packages/express-backend/.env.example`), keep it out of source control, and
 use HTTPS in production. Protected requests return `401` for missing, invalid,
@@ -261,7 +328,8 @@ device's secure storage. The API stores reviews in SQLite and shares their
 aggregates with all app installations using that API database. A database
 unique constraint enforces at most one review per installation, bathroom,
 and `America/Los_Angeles` calendar day, including concurrent submissions.
-Reviews contain no account or personal profile fields.
+Submitting a review requires a signed-in account, but reviews are stored
+without the username or any other profile fields.
 
 This limits repeat submissions from one installation. It cannot guarantee
 one review per person: a person can use another installation or alter a
@@ -272,6 +340,21 @@ Busyness is the latest community report, not live occupancy. The app displays
 the report timestamp. Cleanliness averages and review counts are computed
 from saved submissions.
 
+## Deployment (Render)
+
+Both Render services deploy automatically on every push to `main`.
+
+| Service | Type | Settings |
+|---|---|---|
+| `ToiletTracker` | Web service | Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; environment variables `DATABASE_PATH` and `JWT_SECRET` |
+| `ToiletTrackerWeb` | Static site | Build `npm install && npm run build --workspace react-frontend`; publish `packages/react-frontend/dist`; environment variable `VITE_API_URL` |
+
+The API runs on Render's free plan, which has no persistent disk, so the SQLite
+database (accounts, ratings, maintenance reports) is reset on every deploy or
+restart. Add a Render persistent disk and point `DATABASE_PATH` at it, or move
+to a hosted database, before relying on stored data. Changing `JWT_SECRET`
+signs everyone out.
+
 ## Checks
 
 From the repository root:
@@ -281,9 +364,9 @@ npm test
 ```
 
 This runs backend persistence, directory, maintenance, validation,
-permission, and timezone/staleness tests; mobile discovery/filter/contract
-utility tests; existing web frontend lint/build checks; and the mobile
-TypeScript check.
+permission, authentication, and timezone/staleness tests; mobile
+discovery/filter/contract/API-URL utility tests; mobile UI tests; web frontend
+lint/build checks; and the mobile TypeScript check.
 
 ## Manual Mobile Smoke Test
 
@@ -316,7 +399,7 @@ TypeScript check.
 The physical-device Expo Go flow and external OpenStreetMap tile/CDN loading
 still require manual verification on a phone with the API host reachable over
 the LAN. In the detail screen, verify unknown hours/features are not presented
-as available. The checked-in bathroom coordinates are demo data and need
-replacement with team-verified information before representing the app as
-ready for campus navigation. See the [API contract](docs/api-contract.md) and
+as available. Bathroom pins use building-center coordinates, so verify
+entrances on site before representing the app as ready for turn-by-turn campus
+navigation. See the [API contract](docs/api-contract.md) and
 [branch flows/data limitations](docs/directory-safety-maintenance.md).
