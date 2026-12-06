@@ -126,7 +126,7 @@ window.onerror=()=>post({type:'error'});
 const navigation=${navigation ? 'true' : 'false'};
 const map=L.map('map',navigation?{zoomControl:false,attributionControl:true,rotate:true,rotateControl:false,touchRotate:false,bearing:0}:{zoomControl:false,attributionControl:true}).setView(center,navigation?18:(selectedId?18:16));
 map.on('dragstart',()=>post({type:'userpan'}));
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 L.control.zoom({position:'bottomright'}).addTo(map);
 // In navigation the route must live in the rotation add-on's rotating pane, or it
 // stays unrotated when the map turns heading-up.
@@ -194,15 +194,20 @@ export function parseMapMessage(data: unknown): MapMessage | null {
   return null;
 }
 
-// Props for the web iframe. `allow-scripts` without `allow-same-origin` gives the
-// map an opaque origin, so its script cannot read the app's storage or login token
-// (matching the isolation of the native WebView). Absolute fill avoids relying on
+// Props for the web iframe. It is deliberately NOT sandboxed: an opaque-origin
+// sandbox sends no Referer, and OpenStreetMap's tile usage policy blocks tile
+// requests without one. The page only renders JSON-escaped data (safeJson) and
+// never inserts bathroom text as HTML. Absolute fill avoids relying on
 // percentage heights inside React Native Web's flex layout.
 export function webMapFrameProps(html: string) {
   return {
     srcDoc: html,
     title: 'Campus map',
-    sandbox: 'allow-scripts',
     style: { position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, display: 'block' },
   } as const;
 }
+
+// The phone WebView loads the page from a string; giving it the app's public
+// web address means OpenStreetMap tile requests carry a Referer, as their tile
+// usage policy requires.
+export const MAP_PAGE_BASE_URL = 'https://toilet-tracker-cal-poly.expo.app/';

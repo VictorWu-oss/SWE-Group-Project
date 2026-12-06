@@ -3,7 +3,7 @@ import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-nativ
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { Bathroom, Coordinates } from '../main/types';
 import {
-  getBathroomMapLocation, makeMapHtml, parseMapMessage, webMapFrameProps,
+  getBathroomMapLocation, makeMapHtml, parseMapMessage, webMapFrameProps, MAP_PAGE_BASE_URL,
 } from './mapPage';
 
 export { getBathroomMapLocation };
@@ -101,7 +101,8 @@ export function CampusMap({
       <WebView
         ref={webViewRef}
         onLoadEnd={sendNavigation}
-        source={{ html }}
+        source={{ html, baseUrl: MAP_PAGE_BASE_URL }}
+        applicationNameForUserAgent="ToiletTracker/1.0 (Cal Poly campus restroom finder)"
         originWhitelist={['*']}
         javaScriptEnabled
         domStorageEnabled
