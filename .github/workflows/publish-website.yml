@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-      EXPO_PUBLIC_API_URL: https://toilettracker.onrender.com/api
+      EXPO_PUBLIC_API_URL: ${{ vars.API_URL }}
     steps:
       - name: Check the Expo token is set
         run: |

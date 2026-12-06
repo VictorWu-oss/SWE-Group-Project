@@ -14,16 +14,69 @@ text chat remain future work.
 
 | What | URL |
 |---|---|
-| Expo app (web version, anyone can open it) | https://toilet-tracker-cal-poly.expo.app |
-| API (Render) | https://toilettracker.onrender.com/api/health |
 | React web client (Azure Static Web Apps) | https://gray-island-04e78671e.5.azurestaticapps.net |
-| React web client (Render, older copy) | https://toilettrackerweb.onrender.com |
+| Expo app, web version (EAS Hosting) | https://toilet-tracker-cal-poly.expo.app |
 
-The web version of the Expo app shows the same campus map as the phone app,
-plus the bathroom list, details, directions, sign-in, and ratings.
-Share the Expo web URL (or a QR code of it) with anyone who should try the app:
-Expo Go development QR codes only open for the developer's own Expo account
-(see [Start The Mobile App](#start-the-mobile-app)).
+The hosted sites need a hosted API to show data. There is no hosted API right
+now (see [Deployment](#deployment-cicd)), so to use the app, run it locally
+with the [Quick Start](#quick-start-for-teammates) below.
+
+## Quick Start (For Teammates)
+
+Everything runs on your own computer: the API, its SQLite database, and the
+web or mobile app. No accounts or cloud services are needed.
+
+1. **Install Node.js 22.13 or newer** from https://nodejs.org (the API uses
+   Node's built-in `node:sqlite`). Check with `node --version`.
+2. **Clone and install** (keep the folder out of iCloud/OneDrive-synced
+   folders such as Desktop or Documents):
+
+   ```bash
+   git clone https://github.com/VictorWu-oss/SWE-Group-Project.git
+   cd SWE-Group-Project
+   npm install
+   ```
+
+3. **Configure the API.** Copy `packages/express-backend/.env.example` to
+   `packages/express-backend/.env` and set `JWT_SECRET` to a random value
+   (needed for sign-up, sign-in and ratings). Generate one with:
+
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+   ```
+
+4. **Start the API** (terminal 1, repository root). It creates and seeds the
+   database on first run:
+
+   ```bash
+   npm run dev:api
+   ```
+
+   Check http://localhost:3000/api/health shows `{"status":"ok"}`.
+
+5. **Start an app** (terminal 2, repository root), whichever you need:
+
+   | App | Command | Open |
+   |---|---|---|
+   | React web client | `npm run dev --workspace react-frontend` | http://localhost:5173 |
+   | Expo app in a browser | `npm run dev:mobile -- --web` | http://localhost:8081 |
+   | Expo app on a phone | see [Start The Mobile App](#start-the-mobile-app) | Expo Go |
+
+6. **Before opening a pull request**, run the same checks CI runs:
+
+   ```bash
+   npm run lint && npm run build && npm test
+   ```
+
+   `npm run format` fixes Prettier formatting problems.
+
+### Team workflow
+
+1. Create a branch from `main`, commit, push, and open a pull request.
+2. **CI Testing** runs automatically on the pull request (install, lint,
+   build, test). Fix anything it reports; the PR shows ✅ when it passes.
+3. Merge into `main`. CI runs again, and when it passes the React web client
+   redeploys to Azure and the Expo web version republishes automatically.
 
 ## Requirements
 
@@ -133,10 +186,10 @@ VITE_API_URL=http://localhost:3000/api
 ## Run The Expo App In A Browser
 
 The Expo app also runs on the web, which needs no Expo Go and no Expo login.
-With the API running, from `packages/mobile-app`:
+With the API running, from the repository root:
 
 ```bash
-npx expo start --web
+npm run dev:mobile -- --web
 ```
 
 This opens `http://localhost:8081`. The app calls `EXPO_PUBLIC_API_URL` on
@@ -149,14 +202,9 @@ Publishing is automatic: every merge into `main` runs the tests and then
 publishes https://toilet-tracker-cal-poly.expo.app (see
 `.github/workflows/publish-website.yml` and the repo's **Actions** tab). It
 uses the `EXPO_TOKEN` repository secret (an access token from
-https://expo.dev/settings/access-tokens). To publish again without a merge,
-open **Actions → Publish website → Run workflow**.
-
-Continuous integration (`.github/workflows/ci-testing.yml`) runs on every pull
-request and every push to `main`: `npm ci`, `npm run lint` (ESLint and a
-Prettier check), `npm run build`, then `npm test`, and shows ✅ or ❌. Run the
-same checks locally with `npm run lint && npm run build && npm test`; fix
-formatting with `npm run format`.
+https://expo.dev/settings/access-tokens) and the `API_URL` repository
+variable (see [Deployment](#deployment-cicd)). To publish again without a
+merge, open **Actions → Publish website → Run workflow**.
 
 To publish by hand from a computer instead:
 
@@ -164,7 +212,7 @@ From `packages/mobile-app`, set the API URL, export, and deploy (PowerShell
 shown; on macOS/Linux use `export EXPO_PUBLIC_API_URL=...`):
 
 ```powershell
-$env:EXPO_PUBLIC_API_URL = "https://toilettracker.onrender.com/api"
+$env:EXPO_PUBLIC_API_URL = "https://<your-hosted-api>/api"
 npx expo export -p web
 npx eas-cli@latest login
 npx eas-cli@latest deploy --prod
@@ -180,29 +228,9 @@ signed in to the same Expo account. Run `npx expo login` on the computer before
 `npm run dev:mobile`. Other people cannot open your development QR code; share
 the [published web version](#try-it) instead.
 
-### Recommended: Expo Go with the hosted API
+### Phone, simulator, or emulator
 
-For a physical phone, the simplest setup uses the deployed HTTPS API and an
-Expo tunnel. This avoids local-network, firewall, and iOS HTTPS-only issues.
-Create `packages/mobile-app/.env` with:
-
-```dotenv
-EXPO_PUBLIC_API_URL=https://toilettracker.onrender.com/api
-```
-
-From the repository root, start Expo with a fresh cache and tunnel:
-
-```bash
-npm run dev:mobile -- --tunnel -c
-```
-
-If Expo reports that port 8081 is already in use, allow it to use port 8082.
-Wait for the QR code, then scan it from Expo Go. Confirm the hosted API first
-from the phone browser at `https://toilettracker.onrender.com/api/health`.
-
-### Local API option
-
-With the API still running, configure the mobile API URL. For the iOS
+With the API running, configure the mobile API URL. For the iOS
 simulator, the default `http://localhost:3000/api` works. For the Android
 emulator, use `http://10.0.2.2:3000/api`. For a physical phone, replace the
 example address with the computer's Wi-Fi IP address.
@@ -245,8 +273,8 @@ restart Expo so it reloads the setting.
 - **Expo Go takes longer than expected or cannot load the bundle:** restart it
   with `npm run dev:mobile -- --tunnel -c`. Tunnel mode requires internet but
   avoids local Metro/firewall routing problems.
-- **Phone browser refuses a local `http://` API address:** use the hosted HTTPS
-  configuration above instead of a local IP address.
+- **Phone browser refuses a local `http://` API address:** make sure the
+  phone and computer are on the same Wi-Fi and the firewall allows port 3000.
 - **"Couldn't load bathrooms" on a phone:** the app is
   probably using `localhost`, which means the phone itself.
   Check that `packages/mobile-app/.env` exists and its IP
@@ -364,32 +392,28 @@ from saved submissions.
 
 ## Deployment (CI/CD)
 
-Every push to `main` first runs **CI Testing**
-(`.github/workflows/ci-testing.yml`: install, lint, build, test). Deployments
-happen only after that passes:
+Every pull request and every push to `main` runs **CI Testing**
+(`.github/workflows/ci-testing.yml`: `npm ci`, `npm run lint` with ESLint and
+Prettier, `npm run build`, `npm test`). Deployments run only after it passes
+on `main`:
 
-| What | Where | How it deploys |
+| What | Where | Workflow |
 |---|---|---|
-| React web client | Azure Static Web Apps (`toilettracker-web`, Free plan) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` runs when CI Testing succeeds on `main`, builds `packages/react-frontend` with `VITE_API_URL` pointing at the Render API, and uploads `dist` |
-| API | Render (`ToiletTracker`) | Render auto-deploy set to **After CI Checks Pass** |
-| Expo web app | EAS Hosting | `.github/workflows/publish-website.yml` (runs the tests itself before publishing) |
+| React web client | Azure Static Web Apps (`toilettracker-web`, Free plan, resource group `toilettracker-rg`) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` starts when CI Testing succeeds on `main`, builds `packages/react-frontend`, and uploads `dist` |
+| Expo app, web version | EAS Hosting | `.github/workflows/publish-website.yml` runs the tests, exports, and deploys |
 
-The API stays on Render because the Azure for Students subscription has no
-App Service quota (Free F1 and Basic B1 both report a limit of 0, and the
-automatic quota request was denied).
+Both hosted builds read the API address from the **`API_URL` repository
+variable** (GitHub → Settings → Secrets and variables → Actions → Variables),
+for example `https://example.com/api`. When it is not set they fall back to
+`http://localhost:3000/api`, which only works on the computer running the API.
 
-### Render
-
-| Service | Type | Settings |
-|---|---|---|
-| `ToiletTracker` | Web service | Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; environment variables `DATABASE_PATH` and `JWT_SECRET` |
-| `ToiletTrackerWeb` | Static site | Build `npm install && npm run build --workspace react-frontend`; publish `packages/react-frontend/dist`; environment variable `VITE_API_URL` |
-
-The API runs on Render's free plan, which has no persistent disk, so the SQLite
-database (accounts, ratings, maintenance reports) is reset on every deploy or
-restart. Add a Render persistent disk and point `DATABASE_PATH` at it, or move
-to a hosted database, before relying on stored data. Changing `JWT_SECRET`
-signs everyone out.
+**There is currently no hosted API.** The Express API needs a Node server:
+the Azure for Students subscription has no App Service quota (Free F1 and
+Basic B1 report a limit of 0, and the automatic quota request was denied), and
+the earlier Render services are suspended. To host it again, deploy
+`packages/express-backend` (start command `npm start`, env vars `JWT_SECRET`
+and optionally `DATABASE_PATH`) on any Node 22.13+ host, then set `API_URL`
+and re-run the two deploy workflows from the Actions tab.
 
 ## Checks
 
