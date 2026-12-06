@@ -45,6 +45,24 @@ function decodePolyline(shape, precision = 6) {
   return coordinates;
 }
 
+function finiteOr(value, fallback) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+// One turn-by-turn step for the navigation banner. Valhalla gives length in
+// kilometers and the step's range of points in the decoded route shape.
+function toStep(maneuver) {
+  const startIndex = Math.max(0, Math.round(finiteOr(maneuver.begin_shape_index, 0)));
+  return {
+    instruction: maneuver.instruction,
+    type: Math.round(finiteOr(maneuver.type, 0)),
+    distanceMeters: Math.round(finiteOr(maneuver.length, 0) * 1000),
+    durationSeconds: Math.round(finiteOr(maneuver.time, 0)),
+    startIndex,
+    endIndex: Math.max(startIndex, Math.round(finiteOr(maneuver.end_shape_index, startIndex))),
+  };
+}
+
 function createRoutingRouter({ routingFetch = fetch } = {}) {
   const router = express.Router();
 
@@ -81,14 +99,16 @@ function createRoutingRouter({ routingFetch = fetch } = {}) {
         return response.status(502).json({ error: 'Walking route service returned an invalid route.' });
       }
 
+      const steps = leg.maneuvers
+        .filter((maneuver) => typeof maneuver.instruction === 'string')
+        .map(toStep);
       return response.json({
         route: {
           coordinates: decodePolyline(leg.shape),
           distanceMeters: Math.round((routeBody.trip.summary?.length || 0) * 1000),
           durationSeconds: Math.round(routeBody.trip.summary?.time || 0),
-          instructions: leg.maneuvers
-            .filter((maneuver) => typeof maneuver.instruction === 'string')
-            .map((maneuver) => maneuver.instruction),
+          instructions: steps.map((step) => step.instruction),
+          steps,
         },
       });
     } catch (error) {
