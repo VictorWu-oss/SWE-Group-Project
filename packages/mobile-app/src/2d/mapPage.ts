@@ -128,7 +128,9 @@ const map=L.map('map',navigation?{zoomControl:false,attributionControl:true,rota
 map.on('dragstart',()=>post({type:'userpan'}));
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 L.control.zoom({position:'bottomright'}).addTo(map);
-const routePane=map.createPane('routePane');
+// In navigation the route must live in the rotation add-on's rotating pane, or it
+// stays unrotated when the map turns heading-up.
+const routePane=map.createPane('routePane',navigation&&map.getPane('rotatePane')?map.getPane('rotatePane'):undefined);
 routePane.style.zIndex=450;
 bathrooms.forEach((bathroom)=>{
   const active=bathroom.id===selectedId;
@@ -140,20 +142,23 @@ bathrooms.forEach((bathroom)=>{
 if(userLocation&&!navigation){L.marker([userLocation.latitude,userLocation.longitude],{icon:L.divIcon({className:'',html:'<div class="me-pin"></div>',iconSize:[19,19],iconAnchor:[9,9]})}).addTo(map)}
 // Live navigation updates from the app: move the walker's dot, point its
 // heading cone, follow them, and turn the map heading-up when asked.
-let navMarker=null;
+let navMarker=null; let lastBearing=null; let lastCenter=null;
 window.__ttNav=function(update){
   if(!update||!update.location)return;
   const latlng=[update.location.latitude,update.location.longitude];
   if(!navMarker){navMarker=L.marker(latlng,{interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="nav-me"><div class="cone"></div><div class="dot"></div></div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(map);}
   else{navMarker.setLatLng(latlng);}
   const heading=typeof update.heading==='number'&&isFinite(update.heading)?update.heading:null;
-  if(map.setBearing){map.setBearing(update.headingUp&&heading!==null?-heading:0);}
+  const bearing=update.headingUp&&heading!==null?-heading:0;
+  if(map.setBearing&&bearing!==lastBearing){map.setBearing(bearing);lastBearing=bearing;}
   const cone=navMarker.getElement()&&navMarker.getElement().querySelector('.cone');
   if(cone){
     if(heading===null){cone.style.display='none';}
     else{const bearing=map.getBearing?map.getBearing():0;cone.style.display='block';cone.style.transform='rotate('+(heading+bearing)+'deg)';}
   }
-  if(update.follow){map.setView(latlng,Math.max(map.getZoom(),18),{animate:true});}
+  const centerKey=latlng.join(',');
+  if(update.follow&&centerKey!==lastCenter){map.setView(latlng,Math.max(map.getZoom(),18),{animate:true});lastCenter=centerKey;}
+  if(!update.follow){lastCenter=null;}
 };
 window.addEventListener('message',(event)=>{
   if(event.source!==window.parent)return;

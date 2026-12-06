@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import * as Location from 'expo-location';
+import { shouldUpdateHeading } from './tracker';
 
 type OrientationEventWithCompass = DeviceOrientationEvent & { webkitCompassHeading?: number };
 type OrientationPermission = { requestPermission?: () => Promise<'granted' | 'denied'> };
@@ -8,7 +9,20 @@ type OrientationPermission = { requestPermission?: () => Promise<'granted' | 'de
 // Compass heading in degrees clockwise from north, or null when the device
 // has no compass (desktop) or access was refused.
 export function useDeviceHeading(active: boolean) {
-  const [heading, setHeading] = useState<number | null>(null);
+  const [heading, setHeadingState] = useState<number | null>(null);
+  const last = useRef<{ value: number | null; at: number }>({ value: null, at: 0 });
+  // Sensors fire ~60/s; only re-render for real turns, ~10 times a second.
+  const setHeading = useCallback((value: number | null) => {
+    if (value === null) {
+      last.current = { value: null, at: 0 };
+      setHeadingState(null);
+      return;
+    }
+    const now = Date.now();
+    if (!shouldUpdateHeading(last.current.value, value, last.current.at, now)) return;
+    last.current = { value, at: now };
+    setHeadingState(Math.round(value));
+  }, []);
 
   useEffect(() => {
     if (!active) {
@@ -46,7 +60,7 @@ export function useDeviceHeading(active: boolean) {
       window.removeEventListener('deviceorientationabsolute', handleOrientation);
       window.removeEventListener('deviceorientation', handleOrientation);
     };
-  }, [active]);
+  }, [active, setHeading]);
 
   // iOS Safari only allows compass access after a tap; call this from one.
   const requestCompass = useCallback(async () => {

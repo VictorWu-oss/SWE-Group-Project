@@ -59,3 +59,14 @@ test('the normal map page does not load the rotation add-on', () => {
 test('parseMapMessage reads userpan messages', () => {
   assert.deepEqual(parseMapMessage('{"type":"userpan"}'), { type: 'userpan' });
 });
+
+test('in navigation the route line is drawn in the rotating pane so it turns with the map', () => {
+  const html = makeMapHtml([], null, null, null, { navigation: true });
+  assert.match(html, /createPane\('routePane',\s*navigation&&map\.getPane\('rotatePane'\)/);
+});
+
+test('the map page only re-bears and re-centers when the values change', () => {
+  const html = makeMapHtml([], null, null, null, { navigation: true });
+  assert.match(html, /lastBearing/);
+  assert.match(html, /lastCenter/);
+});

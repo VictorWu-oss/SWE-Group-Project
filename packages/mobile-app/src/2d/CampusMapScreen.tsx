@@ -94,13 +94,17 @@ export function CampusMapScreen({ bathrooms }: Props) {
   });
   const { heading: deviceHeading, requestCompass } = useDeviceHeading(navigating);
   const navHeading = deviceHeading ?? tracking.courseHeading;
+  const navHeadingRef = useRef(navHeading);
+  navHeadingRef.current = navHeading;
   const stopFollowing = useCallback(() => setFollowMode('free'), []);
+  const ignoreSelect = useCallback(() => {}, []);
 
   async function handleCompassPress() {
     if (followMode === 'free') setFollowMode('follow');
     else if (followMode === 'follow') {
       await requestCompass();
-      setFollowMode('heading');
+      // Without a compass (desktop, or access refused) stay north-up.
+      setFollowMode(navHeadingRef.current === null ? 'follow' : 'heading');
     } else setFollowMode('follow');
   }
 
@@ -203,6 +207,10 @@ export function CampusMapScreen({ bathrooms }: Props) {
     [orderedBathrooms],
   );
   const selectedBathroom = selectedBathroomFor(bathrooms, selectedBathroomId);
+  const destinationOnly = useMemo(
+    () => (selectedBathroom ? [selectedBathroom] : []),
+    [selectedBathroom],
+  );
   const focusedBathroomId = selectedBathroom?.id ?? null;
   // Read by late directions callbacks, which may come from a card that is gone.
   const selectedIdRef = useRef<string | null>(null);
@@ -269,11 +277,11 @@ export function CampusMapScreen({ bathrooms }: Props) {
     <View style={styles.screen}>
       <View style={styles.mapArea}>
         <CampusMap
-          bathrooms={navigating && selectedBathroom ? [selectedBathroom] : visibleBathrooms}
+          bathrooms={navigating ? destinationOnly : visibleBathrooms}
           location={location}
           selectedBathroomId={focusedBathroomId}
           routeCoordinates={(navigating ? tracking.route : walkingRoute)?.coordinates ?? null}
-          onSelectBathroom={navigating ? () => {} : selectBathroom}
+          onSelectBathroom={navigating ? ignoreSelect : selectBathroom}
           navigation={navigating && navTarget ? {
             location: tracking.location ?? navTarget.origin,
             heading: navHeading,
