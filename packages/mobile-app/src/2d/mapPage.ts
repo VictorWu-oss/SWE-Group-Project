@@ -241,9 +241,14 @@ export function makeMapHtml(
   location: Coordinates | null,
   selectedId: string | null,
   routeCoordinates: Coordinates[] | null,
-  options: { navigation?: boolean } = {}
+  options: { navigation?: boolean; dark?: boolean } = {}
 ) {
   const navigation = options.navigation === true;
+  // Dark mode: invert the OpenStreetMap tiles (pins and controls keep their
+  // colors) so the map matches the dark sheet, like Apple Maps at night.
+  const darkCss = options.dark
+    ? "html,body,#map{background:#1c1c1e} .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9)}"
+    : "";
   // Directory entries represent rooms, while map pins represent their building centroid.
   const mapBathrooms = bathrooms.map((bathroom, index) => {
     const buildingLocation = getBathroomMapLocation(bathroom);
@@ -284,6 +289,7 @@ html,body,#map{height:100%;width:100%;margin:0;background:#e8edf2} .leaflet-cont
 .toilet-pin{width:34px;height:34px;border:2px solid #fff;border-radius:50%;background:#00b884;box-shadow:0 2px 8px #192a3a35;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700}
 .toilet-pin.active{background:#3478f6;transform:scale(1.12)} .me-pin{width:19px;height:19px;border:4px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80}
 .leaflet-control-attribution{font-size:8px!important} .leaflet-bottom{bottom:4px}
+${darkCss}
 .nav-me{position:relative;width:26px;height:26px} .nav-me .dot{position:absolute;left:4px;top:4px;width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80;box-sizing:border-box}
 .nav-me .cone{position:absolute;left:-17px;top:-30px;width:60px;height:60px;transform-origin:30px 43px;background:radial-gradient(circle at 50% 72%,#3478f6aa 0,#3478f600 70%);clip-path:polygon(50% 72%,18% 0,82% 0);display:none}
 </style></head><body><div id="map"></div>

@@ -23,7 +23,11 @@ const valid = {
 };
 
 test("parseReview accepts a valid review", () => {
-  assert.deepEqual(parseReview(valid), valid);
+  // canDelete defaults to isMine when the server omits it.
+  assert.deepEqual(parseReview(valid), {
+    ...valid,
+    canDelete: true
+  });
 });
 
 test("parseReview rejects malformed reviews", () => {

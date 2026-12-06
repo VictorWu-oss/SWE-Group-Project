@@ -24,6 +24,11 @@ import {
   webMapFrameProps,
   MAP_PAGE_BASE_URL
 } from "./mapPage";
+import {
+  useTheme,
+  useThemedStyles
+} from "../main/ThemeProvider";
+import type { Palette } from "../main/palette";
 
 export { getBathroomMapLocation };
 
@@ -53,6 +58,8 @@ export function CampusMap({
   navigation = null,
   onUserPan
 }: Props) {
+  const { colors, isDark } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const [mapError, setMapError] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const webViewRef = useRef<ComponentRef<
@@ -68,14 +75,15 @@ export function CampusMap({
         pageLocation,
         selectedBathroomId,
         routeCoordinates,
-        { navigation: navigating }
+        { navigation: navigating, dark: isDark }
       ),
     [
       bathrooms,
       pageLocation,
       selectedBathroomId,
       routeCoordinates,
-      navigating
+      navigating,
+      isDark
     ]
   );
   const latestNavigation = useRef(navigation);
@@ -179,7 +187,7 @@ export function CampusMap({
         renderLoading={() => (
           <ActivityIndicator
             style={styles.loading}
-            color="#3478F6"
+            color={colors.blue}
           />
         )}
         style={styles.webView}
@@ -189,37 +197,38 @@ export function CampusMap({
   );
 }
 
-const styles = StyleSheet.create({
-  mapFrame: {
-    flex: 1,
-    overflow: "hidden",
-    backgroundColor: "#E8EDF2"
-  },
-  webView: { flex: 1, backgroundColor: "transparent" },
-  loading: {
-    position: "absolute",
-    alignSelf: "center",
-    top: "48%",
-    zIndex: 1
-  },
-  mapError: {
-    position: "absolute",
-    left: 18,
-    right: 18,
-    bottom: 52,
-    padding: 12,
-    borderRadius: 12,
-    backgroundColor: "#fff"
-  },
-  mapErrorTitle: {
-    color: "#253143",
-    fontSize: 13,
-    fontWeight: "700"
-  },
-  mapErrorText: {
-    color: "#667085",
-    fontSize: 11,
-    lineHeight: 16,
-    marginTop: 4
-  }
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    mapFrame: {
+      flex: 1,
+      overflow: "hidden",
+      backgroundColor: colors.mapBackground
+    },
+    webView: { flex: 1, backgroundColor: "transparent" },
+    loading: {
+      position: "absolute",
+      alignSelf: "center",
+      top: "48%",
+      zIndex: 1
+    },
+    mapError: {
+      position: "absolute",
+      left: 18,
+      right: 18,
+      bottom: 52,
+      padding: 12,
+      borderRadius: 12,
+      backgroundColor: colors.card
+    },
+    mapErrorTitle: {
+      color: colors.label,
+      fontSize: 13,
+      fontWeight: "700"
+    },
+    mapErrorText: {
+      color: colors.secondaryLabel,
+      fontSize: 11,
+      lineHeight: 16,
+      marginTop: 4
+    }
+  });

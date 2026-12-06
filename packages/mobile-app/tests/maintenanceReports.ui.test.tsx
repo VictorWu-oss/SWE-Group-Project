@@ -6,17 +6,23 @@ import {
 } from "@testing-library/react-native";
 import { MaintenanceReportsSection } from "../src/rating/MaintenanceReportsSection";
 import {
+  deleteMaintenanceReport,
   fetchMaintenanceReports,
+  resolveMaintenanceReport,
   submitMaintenanceReport
 } from "../src/main/api";
 
 jest.mock("../src/main/api", () => ({
   fetchMaintenanceReports: jest.fn(),
-  submitMaintenanceReport: jest.fn()
+  submitMaintenanceReport: jest.fn(),
+  resolveMaintenanceReport: jest.fn(),
+  deleteMaintenanceReport: jest.fn()
 }));
 
 const fetchReportsMock = jest.mocked(fetchMaintenanceReports);
 const submitReportMock = jest.mocked(submitMaintenanceReport);
+const resolveReportMock = jest.mocked(resolveMaintenanceReport);
+const deleteReportMock = jest.mocked(deleteMaintenanceReport);
 
 const savedReport = {
   id: 21,
@@ -25,14 +31,20 @@ const savedReport = {
   description: "Paper towels are out.",
   status: "open" as const,
   createdAt: "2026-11-20T20:00:00.000Z",
-  updatedAt: "2026-11-20T20:00:00.000Z"
+  updatedAt: "2026-11-20T20:00:00.000Z",
+  resolvedAt: null,
+  resolvedBy: null,
+  canDelete: false
 };
 
-async function renderMaintenanceReports() {
+async function renderMaintenanceReports(
+  accessToken: string | null = null
+) {
   await render(
     <MaintenanceReportsSection
       bathroomId="bathroom-1"
       installationId="installation-12345678"
+      accessToken={accessToken}
     />
   );
 }
@@ -83,7 +95,8 @@ test("student submits a maintenance issue and sees confirmation and the new repo
     "bathroom-1",
     "installation-12345678",
     "supplies",
-    "Paper towels are out."
+    "Paper towels are out.",
+    null
   );
 });
 
@@ -128,4 +141,59 @@ test("student cannot submit a short description and sees recoverable API failure
     screen.getByText("No maintenance reports yet.")
   ).toBeTruthy();
   expect(submitReportMock).toHaveBeenCalledTimes(1);
+});
+
+test("a signed-in user marks an open report resolved; the card turns resolved", async () => {
+  const user = userEvent.setup();
+  fetchReportsMock.mockResolvedValue([savedReport]);
+  resolveReportMock.mockResolvedValue({
+    ...savedReport,
+    status: "resolved",
+    resolvedAt: "2026-11-21T20:00:00.000Z",
+    resolvedBy: "sam"
+  });
+  await renderMaintenanceReports("token-sam");
+
+  expect(
+    await screen.findByText("Needs attention")
+  ).toBeTruthy();
+  await user.press(screen.getByText("Mark resolved"));
+  expect(resolveReportMock).toHaveBeenCalledWith(
+    "bathroom-1",
+    21,
+    "token-sam"
+  );
+  expect(
+    await screen.findByText(/^Resolved .+ by sam$/)
+  ).toBeTruthy();
+  expect(screen.queryByText("Mark resolved")).toBeNull();
+});
+
+test("signed out, open reports show no resolve button", async () => {
+  fetchReportsMock.mockResolvedValue([savedReport]);
+  await renderMaintenanceReports(null);
+  expect(
+    await screen.findByText("Needs attention")
+  ).toBeTruthy();
+  expect(screen.queryByText("Mark resolved")).toBeNull();
+});
+
+test("an admin can delete a report", async () => {
+  const user = userEvent.setup();
+  fetchReportsMock.mockResolvedValue([
+    { ...savedReport, canDelete: true }
+  ]);
+  deleteReportMock.mockResolvedValue(undefined);
+  await renderMaintenanceReports("token-admin");
+  await user.press(
+    await screen.findByLabelText("Delete report")
+  );
+  expect(deleteReportMock).toHaveBeenCalledWith(
+    "bathroom-1",
+    21,
+    "token-admin"
+  );
+  expect(
+    await screen.findByText("No maintenance reports yet.")
+  ).toBeTruthy();
 });

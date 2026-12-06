@@ -16,7 +16,7 @@ import {
   TextInput,
   View
 } from "react-native";
-import { cardShadow, colors, radius } from "../main/theme";
+import { cardShadow, radius } from "../main/theme";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import type { Bathroom, Coordinates } from "../main/types";
@@ -52,6 +52,12 @@ import {
 import { BathroomDetailsScreen } from "../rating/BathroomDetailsScreen";
 import { useAppData } from "../main/AppProvider";
 import type { WalkingRoute } from "../main/api";
+import {
+  useTheme,
+  useThemedStyles
+} from "../main/ThemeProvider";
+import type { Palette } from "../main/palette";
+import { AccountPanel } from "../main/AccountPanel";
 
 type Props = {
   bathrooms: Bathroom[];
@@ -94,6 +100,8 @@ function restroomRoomLabel(name: string) {
 }
 
 export function CampusMapScreen({ bathrooms }: Props) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const {
     installationId,
     accessToken,
@@ -102,6 +110,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
   } = useAppData();
   const [sheetDetent, setSheetDetent] =
     useState<SheetDetent>("medium");
+  const [accountOpen, setAccountOpen] = useState(false);
   const [navTarget, setNavTarget] = useState<{
     name: string;
     destination: Coordinates;
@@ -423,7 +432,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                 <MaterialCommunityIcons
                   name="close-circle"
                   size={19}
-                  color="#667085"
+                  color={colors.secondaryLabel}
                 />
               </Pressable>
             ) : null}
@@ -493,7 +502,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                   <MaterialCommunityIcons
                     name="close"
                     size={18}
-                    color="#475467"
+                    color={colors.secondaryLabel}
                   />
                 </Pressable>
               </View>
@@ -514,6 +523,25 @@ export function CampusMapScreen({ bathrooms }: Props) {
                   </View>
                   <Pressable
                     accessibilityRole="button"
+                    accessibilityLabel={
+                      accessToken
+                        ? "Open your account"
+                        : "Sign in or open account"
+                    }
+                    onPress={() => setAccountOpen(true)}
+                    style={styles.accountButton}>
+                    <MaterialCommunityIcons
+                      name={
+                        accessToken
+                          ? "account-circle"
+                          : "account-circle-outline"
+                      }
+                      size={30}
+                      color={colors.blue}
+                    />
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
                     accessibilityLabel="Use my current location"
                     accessibilityHint={locationDescription}
                     accessibilityState={{
@@ -529,7 +557,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                     {locationStatus === "loading" ? (
                       <ActivityIndicator
                         size="small"
-                        color="#3478F6"
+                        color={colors.blue}
                       />
                     ) : (
                       <MaterialCommunityIcons
@@ -539,7 +567,11 @@ export function CampusMapScreen({ bathrooms }: Props) {
                             : "map-marker-off-outline"
                         }
                         size={16}
-                        color={location ? "#3478F6" : "#667085"}
+                        color={
+                          location
+                            ? colors.blue
+                            : colors.secondaryLabel
+                        }
                       />
                     )}
                     <Text style={styles.locationText}>
@@ -826,7 +858,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                   <MaterialCommunityIcons
                     name="map-search-outline"
                     size={28}
-                    color="#98A2B3"
+                    color={colors.tertiaryLabel}
                   />
                   <Text style={styles.emptyTitle}>
                     No bathrooms found
@@ -872,7 +904,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                           <MaterialCommunityIcons
                             name="toilet"
                             size={17}
-                            color="#00A978"
+                            color={colors.greenText}
                           />
                         </View>
                         <View style={styles.rowText}>
@@ -928,7 +960,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                             <MaterialCommunityIcons
                               name="star"
                               size={13}
-                              color="#E89A18"
+                              color={colors.star}
                             />
                             <Text style={styles.ratingValue}>
                               {item.bathroom.averageCleanliness?.toFixed(
@@ -946,265 +978,286 @@ export function CampusMapScreen({ bathrooms }: Props) {
           )}
         </BottomSheet>
       )}
+      <AccountPanel
+        visible={accountOpen}
+        onClose={() => setAccountOpen(false)}
+        onOpenBathroom={(bathroomId) => {
+          setAccountOpen(false);
+          selectBathroom(bathroomId);
+        }}
+      />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: "#F3F6FA",
-    position: "relative"
-  },
-  mapArea: { flex: 1, minHeight: 0, position: "relative" },
-  placeHeader: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 12,
-    paddingBottom: 10
-  },
-  nameLine: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6
-  },
-  nameText: { flexShrink: 1 },
-  walkLabel: {
-    flexShrink: 0,
-    overflow: "hidden",
-    color: "#126B4B",
-    backgroundColor: "#E7F6EF",
-    borderRadius: 8,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    fontSize: 11,
-    fontWeight: "700"
-  },
-  walkLabelOff: {
-    color: "#667085",
-    backgroundColor: "#F2F4F7"
-  },
-  placeWalkLabel: {
-    alignSelf: "flex-start",
-    marginTop: 6,
-    fontSize: 12
-  },
-  placeTitle: {
-    color: colors.label,
-    fontSize: 24,
-    fontWeight: "700"
-  },
-  placeSubtitle: {
-    color: colors.secondaryLabel,
-    fontSize: 14,
-    marginTop: 3
-  },
-  closeButton: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: "#EEF0F3",
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  searchBar: {
-    position: "absolute",
-    top: 12,
-    left: 16,
-    right: 16,
-    height: 46,
-    borderRadius: radius.control + 2,
-    backgroundColor: colors.card,
-    paddingHorizontal: 12,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    elevation: 4,
-    shadowColor: "#000",
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 }
-  },
-  searchInput: {
-    flex: 1,
-    color: colors.label,
-    fontSize: 17,
-    paddingVertical: 0,
-    // Web: no browser focus box around the field (the caret shows focus).
-    ...(Platform.OS === "web"
-      ? ({ outlineStyle: "none", outlineWidth: 0 } as object)
-      : null)
-  },
-  mapTag: {
-    position: "absolute",
-    left: 16,
-    bottom: 12,
-    backgroundColor: "#fff",
-    borderRadius: 14,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    elevation: 2
-  },
-  mapTagText: {
-    fontSize: 12,
-    fontWeight: "800",
-    letterSpacing: 0.6,
-    color: "#475467"
-  },
-  panelHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 12,
-    gap: 8
-  },
-  headerText: { flex: 1 },
-  panelTitle: {
-    fontSize: 22,
-    lineHeight: 28,
-    fontWeight: "700",
-    color: colors.label
-  },
-  panelSubtitle: {
-    fontSize: 13,
-    color: colors.secondaryLabel,
-    marginTop: 2
-  },
-  locationButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-    paddingHorizontal: 9,
-    paddingVertical: 8,
-    backgroundColor: colors.fill,
-    borderRadius: radius.pill
-  },
-  locationText: { fontSize: 13, color: colors.label },
-  permissionNote: {
-    color: "#667085",
-    fontSize: 13,
-    marginTop: -7,
-    marginBottom: 7
-  },
-  filters: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 6,
-    marginBottom: 10,
-    flexShrink: 0
-  },
-  filterChip: {
-    borderRadius: radius.pill,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    backgroundColor: colors.card,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.separator,
-    ...cardShadow
-  },
-  filterSelected: {
-    backgroundColor: colors.blue,
-    borderColor: colors.blue
-  },
-  filterText: {
-    color: colors.label,
-    fontSize: 13,
-    fontWeight: "500"
-  },
-  filterTextSelected: { color: "#FFFFFF", fontWeight: "600" },
-  clearFilters: { paddingHorizontal: 6, paddingVertical: 5 },
-  clearFiltersText: {
-    color: "#225CC2",
-    fontSize: 12,
-    fontWeight: "600"
-  },
-  listContent: { paddingBottom: 12 },
-  buildingHeader: {
-    color: colors.secondaryLabel,
-    fontSize: 13,
-    fontWeight: "600",
-    textTransform: "uppercase",
-    letterSpacing: 0.3,
-    marginTop: 7,
-    marginBottom: 6,
-    paddingHorizontal: 2
-  },
-  bathroomRow: {
-    minHeight: 62,
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    borderColor: "transparent",
-    backgroundColor: colors.card,
-    marginBottom: 8,
-    gap: 12,
-    ...cardShadow
-  },
-  rowSelected: {
-    borderColor: colors.blue,
-    backgroundColor: colors.blueTint
-  },
-  rowPressed: { backgroundColor: colors.groupedBackground },
-  pinIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: "#E7FBF4",
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  rowText: { flex: 1, gap: 3 },
-  bathroomName: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: colors.label
-  },
-  buildingName: { fontSize: 14, color: colors.secondaryLabel },
-  verifiedText: {
-    fontSize: 11,
-    color: "#126B4B",
-    fontWeight: "600"
-  },
-  unverifiedText: {
-    fontSize: 11,
-    color: "#8D5812",
-    fontWeight: "600"
-  },
-  safetyAvailableText: {
-    fontSize: 11,
-    color: "#225CC2",
-    fontWeight: "700"
-  },
-  rowMeta: { alignItems: "flex-end", gap: 3 },
-  ratingLine: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 2
-  },
-  ratingValue: {
-    color: "#475467",
-    fontSize: 13,
-    fontWeight: "600"
-  },
-  emptyState: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 7,
-    paddingBottom: 12
-  },
-  emptyTitle: {
-    color: "#263244",
-    fontWeight: "700",
-    fontSize: 16
-  },
-  emptyText: {
-    color: "#667085",
-    fontSize: 14,
-    textAlign: "center"
-  }
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: colors.groupedBackground,
+      position: "relative"
+    },
+    mapArea: { flex: 1, minHeight: 0, position: "relative" },
+    placeHeader: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: 12,
+      paddingBottom: 10
+    },
+    nameLine: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6
+    },
+    nameText: { flexShrink: 1 },
+    walkLabel: {
+      flexShrink: 0,
+      overflow: "hidden",
+      color: colors.greenText,
+      backgroundColor: colors.greenTint,
+      borderRadius: 8,
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+      fontSize: 11,
+      fontWeight: "700"
+    },
+    walkLabelOff: {
+      color: colors.secondaryLabel,
+      backgroundColor: colors.fill
+    },
+    placeWalkLabel: {
+      alignSelf: "flex-start",
+      marginTop: 6,
+      fontSize: 12
+    },
+    placeTitle: {
+      color: colors.label,
+      fontSize: 24,
+      fontWeight: "700"
+    },
+    placeSubtitle: {
+      color: colors.secondaryLabel,
+      fontSize: 14,
+      marginTop: 3
+    },
+    closeButton: {
+      width: 30,
+      height: 30,
+      borderRadius: 15,
+      backgroundColor: colors.fill,
+      alignItems: "center",
+      justifyContent: "center"
+    },
+    searchBar: {
+      position: "absolute",
+      top: 12,
+      left: 16,
+      right: 16,
+      height: 46,
+      borderRadius: radius.control + 2,
+      backgroundColor: colors.card,
+      paddingHorizontal: 12,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      elevation: 4,
+      shadowColor: "#000",
+      shadowOpacity: 0.12,
+      shadowRadius: 12,
+      shadowOffset: { width: 0, height: 4 }
+    },
+    searchInput: {
+      flex: 1,
+      color: colors.label,
+      fontSize: 17,
+      paddingVertical: 0,
+      // Web: no browser focus box around the field (the caret shows focus).
+      ...(Platform.OS === "web"
+        ? ({ outlineStyle: "none", outlineWidth: 0 } as object)
+        : null)
+    },
+    mapTag: {
+      position: "absolute",
+      left: 16,
+      bottom: 12,
+      backgroundColor: colors.card,
+      borderRadius: 14,
+      paddingHorizontal: 10,
+      paddingVertical: 6,
+      elevation: 2
+    },
+    mapTagText: {
+      fontSize: 12,
+      fontWeight: "800",
+      letterSpacing: 0.6,
+      color: colors.secondaryLabel
+    },
+    panelHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: 12,
+      gap: 8
+    },
+    headerText: { flex: 1 },
+    panelTitle: {
+      fontSize: 22,
+      lineHeight: 28,
+      fontWeight: "700",
+      color: colors.label
+    },
+    panelSubtitle: {
+      fontSize: 13,
+      color: colors.secondaryLabel,
+      marginTop: 2
+    },
+    locationButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 5,
+      paddingHorizontal: 9,
+      paddingVertical: 8,
+      backgroundColor: colors.fill,
+      borderRadius: radius.pill
+    },
+    accountButton: {
+      width: 36,
+      height: 36,
+      alignItems: "center",
+      justifyContent: "center"
+    },
+    locationText: { fontSize: 13, color: colors.label },
+    permissionNote: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      marginTop: -7,
+      marginBottom: 7
+    },
+    filters: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: 6,
+      marginBottom: 10,
+      flexShrink: 0
+    },
+    filterChip: {
+      borderRadius: radius.pill,
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      backgroundColor: colors.card,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.separator,
+      ...cardShadow
+    },
+    filterSelected: {
+      backgroundColor: colors.blue,
+      borderColor: colors.blue
+    },
+    filterText: {
+      color: colors.label,
+      fontSize: 13,
+      fontWeight: "500"
+    },
+    filterTextSelected: {
+      color: colors.onBlue,
+      fontWeight: "600"
+    },
+    clearFilters: { paddingHorizontal: 6, paddingVertical: 5 },
+    clearFiltersText: {
+      color: colors.blue,
+      fontSize: 12,
+      fontWeight: "600"
+    },
+    listContent: { paddingBottom: 12 },
+    buildingHeader: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      fontWeight: "600",
+      textTransform: "uppercase",
+      letterSpacing: 0.3,
+      marginTop: 7,
+      marginBottom: 6,
+      paddingHorizontal: 2
+    },
+    bathroomRow: {
+      minHeight: 62,
+      flexDirection: "row",
+      alignItems: "center",
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      borderRadius: radius.card,
+      borderWidth: 1,
+      borderColor: "transparent",
+      backgroundColor: colors.card,
+      marginBottom: 8,
+      gap: 12,
+      ...cardShadow
+    },
+    rowSelected: {
+      borderColor: colors.blue,
+      backgroundColor: colors.blueTint
+    },
+    rowPressed: { backgroundColor: colors.groupedBackground },
+    pinIcon: {
+      width: 34,
+      height: 34,
+      borderRadius: 17,
+      backgroundColor: colors.greenTint,
+      alignItems: "center",
+      justifyContent: "center"
+    },
+    rowText: { flex: 1, gap: 3 },
+    bathroomName: {
+      fontSize: 17,
+      fontWeight: "600",
+      color: colors.label
+    },
+    buildingName: {
+      fontSize: 14,
+      color: colors.secondaryLabel
+    },
+    verifiedText: {
+      fontSize: 11,
+      color: colors.greenText,
+      fontWeight: "600"
+    },
+    unverifiedText: {
+      fontSize: 11,
+      color: colors.orangeText,
+      fontWeight: "600"
+    },
+    safetyAvailableText: {
+      fontSize: 11,
+      color: colors.blue,
+      fontWeight: "700"
+    },
+    rowMeta: { alignItems: "flex-end", gap: 3 },
+    ratingLine: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 2
+    },
+    ratingValue: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      fontWeight: "600"
+    },
+    emptyState: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 7,
+      paddingBottom: 12
+    },
+    emptyTitle: {
+      color: colors.label,
+      fontWeight: "700",
+      fontSize: 16
+    },
+    emptyText: {
+      color: colors.secondaryLabel,
+      fontSize: 14,
+      textAlign: "center"
+    }
+  });

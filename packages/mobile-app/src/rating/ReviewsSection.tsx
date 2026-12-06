@@ -19,7 +19,7 @@ import type {
   Busyness,
   CleanlinessRating
 } from "../main/types";
-import { cardShadow, colors, radius } from "../main/theme";
+import { cardShadow, radius } from "../main/theme";
 import {
   COMMENT_LIMIT,
   commentCounter,
@@ -29,6 +29,11 @@ import {
   reviewsButtonLabel,
   type Review
 } from "./reviews";
+import {
+  useTheme,
+  useThemedStyles
+} from "../main/ThemeProvider";
+import type { Palette } from "../main/palette";
 
 type Props = {
   bathroomId: string;
@@ -52,6 +57,8 @@ export function Stars({
   size?: number;
   onChange?: (value: CleanlinessRating) => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.stars}>
       {([1, 2, 3, 4, 5] as const).map((star) => {
@@ -89,6 +96,7 @@ export function BusynessPicker({
   value: Busyness | null;
   onChange: (value: Busyness) => void;
 }) {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.busynessRow}>
       {busynessOptions.map((option) => (
@@ -124,6 +132,8 @@ export function CommentField({
   onChange: (value: string) => void;
   onFocus?: () => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const counter = commentCounter(value);
   return (
     <View>
@@ -158,6 +168,8 @@ export function AnonymousToggle({
   value: boolean;
   onChange: (value: boolean) => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.toggleRow}>
       <View style={styles.toggleText}>
@@ -195,6 +207,8 @@ function ReviewEditor({
   }) => void;
   onCancel: () => void;
 }) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const [cleanliness, setCleanliness] =
     useState<CleanlinessRating>(review.cleanliness);
   const [busyness, setBusyness] = useState<Busyness>(
@@ -239,7 +253,7 @@ function ReviewEditor({
             (saving || overLimit) && styles.disabled
           ]}>
           {saving ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={colors.onBlue} />
           ) : (
             <Text style={styles.primaryButtonText}>Save</Text>
           )}
@@ -257,6 +271,8 @@ export function ReviewsSection({
   refreshKey,
   onBathroomUpdated
 }: Props) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const [open, setOpen] = useState(false);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(false);
@@ -409,7 +425,7 @@ export function ReviewsSection({
                       {review.comment}
                     </Text>
                   ) : null}
-                  {review.isMine && accessToken ? (
+                  {review.canDelete && accessToken ? (
                     confirmDeleteId === review.id ? (
                       <View style={styles.confirmRow}>
                         <Text style={styles.confirmText}>
@@ -444,20 +460,26 @@ export function ReviewsSection({
                       </View>
                     ) : (
                       <View style={styles.ownerActions}>
+                        {review.isMine ? (
+                          <Pressable
+                            accessibilityRole="button"
+                            accessibilityLabel="Edit your review"
+                            onPress={() => {
+                              setConfirmDeleteId(null);
+                              setEditingId(review.id);
+                            }}>
+                            <Text style={styles.linkText}>
+                              Edit
+                            </Text>
+                          </Pressable>
+                        ) : null}
                         <Pressable
                           accessibilityRole="button"
-                          accessibilityLabel="Edit your review"
-                          onPress={() => {
-                            setConfirmDeleteId(null);
-                            setEditingId(review.id);
-                          }}>
-                          <Text style={styles.linkText}>
-                            Edit
-                          </Text>
-                        </Pressable>
-                        <Pressable
-                          accessibilityRole="button"
-                          accessibilityLabel="Delete your review"
+                          accessibilityLabel={
+                            review.isMine
+                              ? "Delete your review"
+                              : "Delete review (admin)"
+                          }
                           onPress={() =>
                             setConfirmDeleteId(review.id)
                           }>
@@ -481,186 +503,195 @@ export function ReviewsSection({
   );
 }
 
-const styles = StyleSheet.create({
-  section: { marginTop: 14 },
-  seeReviews: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    minHeight: 48,
-    paddingHorizontal: 14,
-    borderRadius: radius.card,
-    backgroundColor: colors.card,
-    ...cardShadow
-  },
-  seeReviewsText: {
-    flex: 1,
-    color: colors.blue,
-    fontSize: 17,
-    fontWeight: "600"
-  },
-  seeReviewsEmpty: { color: colors.tertiaryLabel },
-  list: { marginTop: 10, gap: 10 },
-  reviewCard: {
-    padding: 14,
-    borderRadius: radius.card,
-    backgroundColor: colors.card,
-    gap: 8,
-    ...cardShadow
-  },
-  reviewHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10
-  },
-  avatar: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: colors.groupedBackground,
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  reviewHeaderText: { flex: 1 },
-  author: {
-    color: colors.label,
-    fontSize: 15,
-    fontWeight: "600"
-  },
-  date: {
-    color: colors.tertiaryLabel,
-    fontSize: 13,
-    marginTop: 1
-  },
-  ratingRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10
-  },
-  stars: { flexDirection: "row", gap: 2, alignItems: "center" },
-  busynessPill: {
-    overflow: "hidden",
-    color: colors.secondaryLabel,
-    backgroundColor: colors.groupedBackground,
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    fontSize: 12,
-    fontWeight: "600"
-  },
-  comment: {
-    color: colors.label,
-    fontSize: 15,
-    lineHeight: 21
-  },
-  ownerActions: { flexDirection: "row", gap: 18, marginTop: 2 },
-  confirmRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 16,
-    marginTop: 2
-  },
-  confirmText: { flex: 1, color: colors.label, fontSize: 14 },
-  linkText: {
-    color: colors.blue,
-    fontSize: 15,
-    fontWeight: "600"
-  },
-  deleteText: {
-    color: colors.red,
-    fontSize: 15,
-    fontWeight: "600"
-  },
-  empty: { color: colors.secondaryLabel, fontSize: 14 },
-  error: { color: colors.red, fontSize: 14 },
-  editor: { gap: 12 },
-  editorActions: {
-    flexDirection: "row",
-    justifyContent: "flex-end",
-    gap: 10
-  },
-  primaryButton: {
-    minWidth: 88,
-    minHeight: 40,
-    borderRadius: radius.control,
-    backgroundColor: colors.blue,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 16
-  },
-  primaryButtonText: {
-    color: "#fff",
-    fontSize: 15,
-    fontWeight: "600"
-  },
-  secondaryButton: {
-    minHeight: 40,
-    borderRadius: radius.control,
-    backgroundColor: colors.fill,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 16
-  },
-  secondaryButtonText: {
-    color: colors.label,
-    fontSize: 15,
-    fontWeight: "600"
-  },
-  disabled: { opacity: 0.45 },
-  busynessRow: {
-    flexDirection: "row",
-    backgroundColor: colors.fill,
-    borderRadius: radius.control,
-    padding: 2
-  },
-  segment: {
-    flex: 1,
-    minHeight: 34,
-    borderRadius: radius.control - 2,
-    alignItems: "center",
-    justifyContent: "center"
-  },
-  segmentSelected: {
-    backgroundColor: colors.card,
-    ...cardShadow
-  },
-  segmentText: {
-    color: colors.label,
-    fontSize: 14,
-    fontWeight: "500"
-  },
-  segmentTextSelected: { fontWeight: "700" },
-  commentInput: {
-    minHeight: 76,
-    borderRadius: radius.control,
-    backgroundColor: colors.groupedBackground,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    color: colors.label,
-    fontSize: 16,
-    textAlignVertical: "top"
-  },
-  counter: {
-    alignSelf: "flex-end",
-    marginTop: 4,
-    color: colors.tertiaryLabel,
-    fontSize: 12
-  },
-  counterOver: { color: colors.red, fontWeight: "700" },
-  toggleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12
-  },
-  toggleText: { flex: 1 },
-  toggleTitle: {
-    color: colors.label,
-    fontSize: 16,
-    fontWeight: "500"
-  },
-  toggleNote: {
-    color: colors.secondaryLabel,
-    fontSize: 13,
-    marginTop: 1
-  }
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    section: { marginTop: 14 },
+    seeReviews: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      minHeight: 48,
+      paddingHorizontal: 14,
+      borderRadius: radius.card,
+      backgroundColor: colors.card,
+      ...cardShadow
+    },
+    seeReviewsText: {
+      flex: 1,
+      color: colors.blue,
+      fontSize: 17,
+      fontWeight: "600"
+    },
+    seeReviewsEmpty: { color: colors.tertiaryLabel },
+    list: { marginTop: 10, gap: 10 },
+    reviewCard: {
+      padding: 14,
+      borderRadius: radius.card,
+      backgroundColor: colors.card,
+      gap: 8,
+      ...cardShadow
+    },
+    reviewHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10
+    },
+    avatar: {
+      width: 32,
+      height: 32,
+      borderRadius: 16,
+      backgroundColor: colors.groupedBackground,
+      alignItems: "center",
+      justifyContent: "center"
+    },
+    reviewHeaderText: { flex: 1 },
+    author: {
+      color: colors.label,
+      fontSize: 15,
+      fontWeight: "600"
+    },
+    date: {
+      color: colors.tertiaryLabel,
+      fontSize: 13,
+      marginTop: 1
+    },
+    ratingRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10
+    },
+    stars: {
+      flexDirection: "row",
+      gap: 2,
+      alignItems: "center"
+    },
+    busynessPill: {
+      overflow: "hidden",
+      color: colors.secondaryLabel,
+      backgroundColor: colors.groupedBackground,
+      borderRadius: 8,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+      fontSize: 12,
+      fontWeight: "600"
+    },
+    comment: {
+      color: colors.label,
+      fontSize: 15,
+      lineHeight: 21
+    },
+    ownerActions: {
+      flexDirection: "row",
+      gap: 18,
+      marginTop: 2
+    },
+    confirmRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 16,
+      marginTop: 2
+    },
+    confirmText: { flex: 1, color: colors.label, fontSize: 14 },
+    linkText: {
+      color: colors.blue,
+      fontSize: 15,
+      fontWeight: "600"
+    },
+    deleteText: {
+      color: colors.red,
+      fontSize: 15,
+      fontWeight: "600"
+    },
+    empty: { color: colors.secondaryLabel, fontSize: 14 },
+    error: { color: colors.red, fontSize: 14 },
+    editor: { gap: 12 },
+    editorActions: {
+      flexDirection: "row",
+      justifyContent: "flex-end",
+      gap: 10
+    },
+    primaryButton: {
+      minWidth: 88,
+      minHeight: 40,
+      borderRadius: radius.control,
+      backgroundColor: colors.blue,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 16
+    },
+    primaryButtonText: {
+      color: colors.onBlue,
+      fontSize: 15,
+      fontWeight: "600"
+    },
+    secondaryButton: {
+      minHeight: 40,
+      borderRadius: radius.control,
+      backgroundColor: colors.fill,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: 16
+    },
+    secondaryButtonText: {
+      color: colors.label,
+      fontSize: 15,
+      fontWeight: "600"
+    },
+    disabled: { opacity: 0.45 },
+    busynessRow: {
+      flexDirection: "row",
+      backgroundColor: colors.fill,
+      borderRadius: radius.control,
+      padding: 2
+    },
+    segment: {
+      flex: 1,
+      minHeight: 34,
+      borderRadius: radius.control - 2,
+      alignItems: "center",
+      justifyContent: "center"
+    },
+    segmentSelected: {
+      backgroundColor: colors.card,
+      ...cardShadow
+    },
+    segmentText: {
+      color: colors.label,
+      fontSize: 14,
+      fontWeight: "500"
+    },
+    segmentTextSelected: { fontWeight: "700" },
+    commentInput: {
+      minHeight: 76,
+      borderRadius: radius.control,
+      backgroundColor: colors.groupedBackground,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      color: colors.label,
+      fontSize: 16,
+      textAlignVertical: "top"
+    },
+    counter: {
+      alignSelf: "flex-end",
+      marginTop: 4,
+      color: colors.tertiaryLabel,
+      fontSize: 12
+    },
+    counterOver: { color: colors.red, fontWeight: "700" },
+    toggleRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12
+    },
+    toggleText: { flex: 1 },
+    toggleTitle: {
+      color: colors.label,
+      fontSize: 16,
+      fontWeight: "500"
+    },
+    toggleNote: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      marginTop: 1
+    }
+  });

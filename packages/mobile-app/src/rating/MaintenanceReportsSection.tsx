@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   ActivityIndicator,
   Pressable,
@@ -13,14 +14,24 @@ import type {
   MaintenanceReportStatus
 } from "../main/types";
 import {
+  deleteMaintenanceReport,
   fetchMaintenanceReports,
+  resolveMaintenanceReport,
   submitMaintenanceReport
 } from "../main/api";
-import { cardShadow, colors, radius } from "../main/theme";
+import { reportTone, resolvedLabel } from "../main/account";
+import { cardShadow, radius } from "../main/theme";
+import {
+  useTheme,
+  useThemedStyles
+} from "../main/ThemeProvider";
+import type { Palette } from "../main/palette";
 
 type Props = {
   bathroomId: string;
   installationId: string;
+  // Signed-in users can mark reports resolved; admins can delete them.
+  accessToken?: string | null;
 };
 
 const categories: MaintenanceCategory[] = [
@@ -48,8 +59,11 @@ function formatUpdatedAt(timestamp: string) {
 
 export function MaintenanceReportsSection({
   bathroomId,
-  installationId
+  installationId,
+  accessToken = null
 }: Props) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const [reports, setReports] = useState<MaintenanceReport[]>(
     []
   );
@@ -61,12 +75,68 @@ export function MaintenanceReportsSection({
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState("");
   const [reload, setReload] = useState(0);
+  const [busyReportId, setBusyReportId] = useState<
+    number | null
+  >(null);
+  const [actionError, setActionError] = useState("");
+
+  async function resolve(report: MaintenanceReport) {
+    if (!accessToken) return;
+    setBusyReportId(report.id);
+    setActionError("");
+    try {
+      const updated = await resolveMaintenanceReport(
+        bathroomId,
+        report.id,
+        accessToken
+      );
+      setReports((current) =>
+        current.map((item) =>
+          item.id === updated.id
+            ? { ...updated, canDelete: item.canDelete }
+            : item
+        )
+      );
+    } catch (error) {
+      setActionError(
+        error instanceof Error
+          ? error.message
+          : "The report could not be updated."
+      );
+    } finally {
+      setBusyReportId(null);
+    }
+  }
+
+  async function remove(report: MaintenanceReport) {
+    if (!accessToken) return;
+    setBusyReportId(report.id);
+    setActionError("");
+    try {
+      await deleteMaintenanceReport(
+        bathroomId,
+        report.id,
+        accessToken
+      );
+      setReports((current) =>
+        current.filter((item) => item.id !== report.id)
+      );
+    } catch (error) {
+      setActionError(
+        error instanceof Error
+          ? error.message
+          : "The report could not be deleted."
+      );
+    } finally {
+      setBusyReportId(null);
+    }
+  }
 
   useEffect(() => {
     let active = true;
     setReports([]);
     setLoadError("");
-    fetchMaintenanceReports(bathroomId)
+    fetchMaintenanceReports(bathroomId, accessToken)
       .then((result) => {
         if (active) setReports(result);
       })
@@ -82,7 +152,7 @@ export function MaintenanceReportsSection({
     return () => {
       active = false;
     };
-  }, [bathroomId, reload]);
+  }, [bathroomId, reload, accessToken]);
 
   async function submit() {
     if (
@@ -99,7 +169,8 @@ export function MaintenanceReportsSection({
         bathroomId,
         installationId,
         category,
-        description
+        description,
+        accessToken
       );
       setReports((current) => [report, ...current]);
       setDescription("");
@@ -155,7 +226,7 @@ export function MaintenanceReportsSection({
         value={description}
         onChangeText={setDescription}
         placeholder="Describe the issue (5–500 characters)"
-        placeholderTextColor="#858FA0"
+        placeholderTextColor={colors.tertiaryLabel}
         multiline
         maxLength={500}
         accessibilityLabel="Maintenance issue description"
@@ -179,7 +250,7 @@ export function MaintenanceReportsSection({
             styles.disabled
         ]}>
         {submitting ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={colors.onBlue} />
         ) : (
           <Text style={styles.submitText}>
             Submit maintenance report
@@ -223,157 +294,279 @@ export function MaintenanceReportsSection({
             : "No maintenance reports yet."}
         </Text>
       ) : (
-        reports.map((report) => (
-          <View key={report.id} style={styles.reportRow}>
-            <View style={styles.reportHeader}>
-              <Text style={styles.reportCategory}>
-                {report.category.charAt(0).toUpperCase() +
-                  report.category.slice(1)}
+        reports.map((report) => {
+          const tone = reportTone(report.status);
+          return (
+            <View
+              key={report.id}
+              style={[
+                styles.reportRow,
+                tone === "problem" && styles.reportProblem,
+                tone === "resolved" && styles.reportResolved
+              ]}>
+              <View style={styles.reportHeader}>
+                <MaterialCommunityIcons
+                  name={
+                    tone === "resolved"
+                      ? "check-circle"
+                      : tone === "problem"
+                        ? "alert-circle"
+                        : "minus-circle"
+                  }
+                  size={20}
+                  color={
+                    tone === "resolved"
+                      ? colors.greenText
+                      : tone === "problem"
+                        ? colors.redText
+                        : colors.tertiaryLabel
+                  }
+                />
+                <Text style={styles.reportCategory}>
+                  {report.category.charAt(0).toUpperCase() +
+                    report.category.slice(1)}
+                </Text>
+                <Text
+                  style={[
+                    styles.statusPill,
+                    tone === "problem" && styles.statusProblem,
+                    tone === "resolved" && styles.statusResolved
+                  ]}>
+                  {statusLabels[report.status]}
+                </Text>
+              </View>
+              <Text style={styles.reportText}>
+                {report.description}
               </Text>
-              <Text style={styles.statusPill}>
-                {statusLabels[report.status]}
+              <Text style={styles.reportDate}>
+                Reported {formatUpdatedAt(report.createdAt)}
               </Text>
+              {tone === "resolved" ? (
+                <Text style={styles.resolvedText}>
+                  {resolvedLabel(report) ||
+                    `Resolved ${formatUpdatedAt(report.updatedAt)}`}
+                </Text>
+              ) : tone === "problem" ? (
+                <Text style={styles.problemText}>
+                  Needs attention
+                </Text>
+              ) : null}
+              <View style={styles.reportActions}>
+                {tone === "problem" && accessToken ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    disabled={busyReportId === report.id}
+                    onPress={() => void resolve(report)}
+                    style={styles.resolveButton}>
+                    <MaterialCommunityIcons
+                      name="check"
+                      size={16}
+                      color={colors.onBlue}
+                    />
+                    <Text style={styles.resolveText}>
+                      Mark resolved
+                    </Text>
+                  </Pressable>
+                ) : null}
+                {report.canDelete && accessToken ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Delete report"
+                    disabled={busyReportId === report.id}
+                    onPress={() => void remove(report)}>
+                    <Text style={styles.deleteText}>
+                      Delete
+                    </Text>
+                  </Pressable>
+                ) : null}
+              </View>
             </View>
-            <Text style={styles.reportText}>
-              {report.description}
-            </Text>
-            <Text style={styles.reportDate}>
-              Updated {formatUpdatedAt(report.updatedAt)}
-            </Text>
-          </View>
-        ))
+          );
+        })
       )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  sectionCard: {
-    marginTop: 18,
-    padding: 14,
-    borderRadius: radius.card,
-    backgroundColor: colors.groupedBackground
-  },
-  sectionTitle: {
-    color: colors.label,
-    fontSize: 20,
-    fontWeight: "700",
-    marginBottom: 8
-  },
-  sectionNote: {
-    color: "#667085",
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 5
-  },
-  categoryOptions: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 7,
-    marginTop: 10
-  },
-  categoryChip: {
-    borderWidth: 1,
-    borderColor: "#D5DCE6",
-    borderRadius: 16,
-    paddingHorizontal: 10,
-    paddingVertical: 7
-  },
-  categoryText: {
-    color: "#475467",
-    fontSize: 13,
-    fontWeight: "600",
-    textTransform: "capitalize"
-  },
-  selected: {
-    backgroundColor: "#EAF1FF",
-    borderColor: "#3478F6"
-  },
-  selectedText: { color: "#225CC2" },
-  input: {
-    minHeight: 92,
-    textAlignVertical: "top",
-    padding: 12,
-    borderWidth: 1,
-    borderColor: "#D5DCE6",
-    borderRadius: 12,
-    backgroundColor: "#fff",
-    color: "#263244",
-    fontSize: 15,
-    marginTop: 12
-  },
-  submitButton: {
-    minHeight: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#3478F6",
-    borderRadius: 14,
-    marginTop: 16
-  },
-  disabled: { opacity: 0.48 },
-  submitText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "700"
-  },
-  successText: {
-    color: "#126B4B",
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 14
-  },
-  errorText: {
-    color: "#B42318",
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 14
-  },
-  retryButton: {
-    alignSelf: "flex-start",
-    paddingVertical: 8,
-    paddingRight: 10
-  },
-  retryText: {
-    color: "#225CC2",
-    fontSize: 13,
-    fontWeight: "600"
-  },
-  reportRow: {
-    marginTop: 10,
-    padding: 14,
-    borderRadius: radius.card,
-    backgroundColor: colors.card,
-    gap: 6,
-    ...cardShadow
-  },
-  reportHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 8
-  },
-  reportCategory: {
-    color: colors.label,
-    fontSize: 17,
-    fontWeight: "600"
-  },
-  statusPill: {
-    overflow: "hidden",
-    color: colors.blue,
-    backgroundColor: colors.blueTint,
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    fontSize: 12,
-    fontWeight: "700"
-  },
-  reportText: {
-    color: colors.label,
-    fontSize: 15,
-    lineHeight: 21
-  },
-  reportDate: {
-    color: colors.tertiaryLabel,
-    fontSize: 13
-  }
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    sectionCard: {
+      marginTop: 18,
+      padding: 14,
+      borderRadius: radius.card,
+      backgroundColor: colors.groupedBackground
+    },
+    sectionTitle: {
+      color: colors.label,
+      fontSize: 20,
+      fontWeight: "700",
+      marginBottom: 8
+    },
+    sectionNote: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: 5
+    },
+    categoryOptions: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 7,
+      marginTop: 10
+    },
+    categoryChip: {
+      borderWidth: 1,
+      borderColor: colors.separator,
+      borderRadius: 16,
+      paddingHorizontal: 10,
+      paddingVertical: 7
+    },
+    categoryText: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      fontWeight: "600",
+      textTransform: "capitalize"
+    },
+    selected: {
+      backgroundColor: colors.blueTint,
+      borderColor: colors.blue
+    },
+    selectedText: { color: colors.blue },
+    input: {
+      minHeight: 92,
+      textAlignVertical: "top",
+      padding: 12,
+      borderWidth: 1,
+      borderColor: colors.separator,
+      borderRadius: 12,
+      backgroundColor: colors.card,
+      color: colors.label,
+      fontSize: 15,
+      marginTop: 12
+    },
+    submitButton: {
+      minHeight: 48,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: colors.blue,
+      borderRadius: 14,
+      marginTop: 16
+    },
+    disabled: { opacity: 0.48 },
+    submitText: {
+      color: colors.onBlue,
+      fontSize: 16,
+      fontWeight: "700"
+    },
+    successText: {
+      color: colors.greenText,
+      fontSize: 14,
+      lineHeight: 20,
+      marginTop: 14
+    },
+    errorText: {
+      color: colors.redText,
+      fontSize: 14,
+      lineHeight: 20,
+      marginTop: 14
+    },
+    retryButton: {
+      alignSelf: "flex-start",
+      paddingVertical: 8,
+      paddingRight: 10
+    },
+    retryText: {
+      color: colors.blue,
+      fontSize: 13,
+      fontWeight: "600"
+    },
+    reportProblem: {
+      backgroundColor: colors.redTint,
+      borderColor: colors.redBorder
+    },
+    reportResolved: {
+      backgroundColor: colors.greenTint,
+      borderColor: colors.greenBorder
+    },
+    statusProblem: {
+      color: colors.redText,
+      backgroundColor: colors.card
+    },
+    statusResolved: {
+      color: colors.greenText,
+      backgroundColor: colors.card
+    },
+    resolvedText: {
+      color: colors.greenText,
+      fontSize: 14,
+      fontWeight: "600"
+    },
+    problemText: {
+      color: colors.redText,
+      fontSize: 14,
+      fontWeight: "600"
+    },
+    reportActions: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 18,
+      marginTop: 2
+    },
+    resolveButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+      backgroundColor: colors.greenText,
+      borderRadius: radius.control,
+      paddingHorizontal: 12,
+      paddingVertical: 8
+    },
+    resolveText: {
+      color: colors.onBlue,
+      fontSize: 14,
+      fontWeight: "700"
+    },
+    deleteText: {
+      color: colors.red,
+      fontSize: 15,
+      fontWeight: "600"
+    },
+    reportRow: {
+      marginTop: 10,
+      padding: 14,
+      borderRadius: radius.card,
+      backgroundColor: colors.card,
+      gap: 6,
+      ...cardShadow
+    },
+    reportHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8
+    },
+    reportCategory: {
+      flex: 1,
+      color: colors.label,
+      fontSize: 17,
+      fontWeight: "600"
+    },
+    statusPill: {
+      overflow: "hidden",
+      color: colors.blue,
+      backgroundColor: colors.blueTint,
+      borderRadius: 8,
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      fontSize: 12,
+      fontWeight: "700"
+    },
+    reportText: {
+      color: colors.label,
+      fontSize: 15,
+      lineHeight: 21
+    },
+    reportDate: {
+      color: colors.tertiaryLabel,
+      fontSize: 13
+    }
+  });

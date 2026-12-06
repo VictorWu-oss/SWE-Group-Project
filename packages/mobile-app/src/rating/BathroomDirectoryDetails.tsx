@@ -6,6 +6,11 @@ import {
 } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import type { Bathroom } from "../main/types";
+import {
+  useTheme,
+  useThemedStyles
+} from "../main/ThemeProvider";
+import type { Palette } from "../main/palette";
 
 type Props = {
   bathroom: Bathroom;
@@ -72,6 +77,7 @@ function DirectoryFeatureList({
   values: Record<string, boolean | null> | null;
   description?: string;
 }) {
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.sectionCard}>
       <Text style={styles.sectionTitle}>{title}</Text>
@@ -93,6 +99,8 @@ export function BathroomDirectoryDetails({
   onOpenDirections,
   showDirections = true
 }: Props) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <>
       <Text style={styles.directoryStatus}>
@@ -164,7 +172,7 @@ export function BathroomDirectoryDetails({
             <MaterialCommunityIcons
               name="directions"
               size={20}
-              color="#fff"
+              color={colors.onBlue}
             />
             <Text style={styles.directionsText}>
               Get directions
@@ -252,88 +260,93 @@ export function BathroomDirectoryDetails({
   );
 }
 
-const styles = StyleSheet.create({
-  pressed: { opacity: 0.7 },
-  directoryStatus: {
-    color: "#667085",
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 10
-  },
-  hoursCard: {
-    marginTop: 16,
-    padding: 14,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 14,
-    shadowColor: "#000",
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2
-  },
-  sectionCard: {
-    marginTop: 18,
-    padding: 14,
-    borderRadius: 14,
-    backgroundColor: "#FFFFFF",
-    shadowColor: "#000",
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2
-  },
-  sectionTitle: {
-    color: "#253143",
-    fontSize: 16,
-    fontWeight: "700",
-    marginBottom: 8
-  },
-  sectionNote: {
-    color: "#667085",
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 5
-  },
-  openState: {
-    color: "#475467",
-    fontSize: 15,
-    fontWeight: "700",
-    marginBottom: 7
-  },
-  openStateOpen: { color: "#126B4B" },
-  openStateClosed: { color: "#9B2C23" },
-  hoursLine: { color: "#475467", fontSize: 13, lineHeight: 19 },
-  featureLine: {
-    color: "#344054",
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 4
-  },
-  safetyEntry: {
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "#D5DCE6",
-    paddingTop: 8,
-    marginTop: 8
-  },
-  directionsButton: {
-    minHeight: 46,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    backgroundColor: "#16845D",
-    borderRadius: 12,
-    marginTop: 12
-  },
-  directionsText: {
-    color: "#fff",
-    fontSize: 15,
-    fontWeight: "700"
-  },
-  errorText: {
-    color: "#B42318",
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 14
-  }
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    pressed: { opacity: 0.7 },
+    directoryStatus: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: 10
+    },
+    hoursCard: {
+      marginTop: 16,
+      padding: 14,
+      backgroundColor: colors.card,
+      borderRadius: 14,
+      shadowColor: "#000",
+      shadowOpacity: 0.08,
+      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 2 },
+      elevation: 2
+    },
+    sectionCard: {
+      marginTop: 18,
+      padding: 14,
+      borderRadius: 14,
+      backgroundColor: colors.card,
+      shadowColor: "#000",
+      shadowOpacity: 0.08,
+      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 2 },
+      elevation: 2
+    },
+    sectionTitle: {
+      color: colors.label,
+      fontSize: 16,
+      fontWeight: "700",
+      marginBottom: 8
+    },
+    sectionNote: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: 5
+    },
+    openState: {
+      color: colors.secondaryLabel,
+      fontSize: 15,
+      fontWeight: "700",
+      marginBottom: 7
+    },
+    openStateOpen: { color: colors.greenText },
+    openStateClosed: { color: colors.redText },
+    hoursLine: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      lineHeight: 19
+    },
+    featureLine: {
+      color: colors.label,
+      fontSize: 14,
+      lineHeight: 20,
+      marginTop: 4
+    },
+    safetyEntry: {
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.separator,
+      paddingTop: 8,
+      marginTop: 8
+    },
+    directionsButton: {
+      minHeight: 46,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+      backgroundColor: colors.greenText,
+      borderRadius: 12,
+      marginTop: 12
+    },
+    directionsText: {
+      color: colors.onBlue,
+      fontSize: 15,
+      fontWeight: "700"
+    },
+    errorText: {
+      color: colors.redText,
+      fontSize: 14,
+      lineHeight: 20,
+      marginTop: 14
+    }
+  });

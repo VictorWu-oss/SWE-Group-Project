@@ -16,6 +16,12 @@ import {
 import { Platform } from "react-native";
 import { parseReview, type Review } from "../rating/reviews";
 import {
+  parseMe,
+  parseMyReview,
+  type Me,
+  type MyReview
+} from "./account";
+import {
   ApiError,
   apiHttpError,
   apiInvalidResponseError,
@@ -351,15 +357,34 @@ function parseMaintenanceReport(
     description: value.description,
     status: value.status as MaintenanceReportStatus,
     createdAt: value.createdAt,
-    updatedAt: value.updatedAt
+    updatedAt: value.updatedAt,
+    resolvedAt:
+      typeof value.resolvedAt === "string"
+        ? value.resolvedAt
+        : null,
+    resolvedBy:
+      typeof value.resolvedBy === "string"
+        ? value.resolvedBy
+        : null,
+    canDelete: value.canDelete === true,
+    ...(typeof value.bathroomName === "string"
+      ? { bathroomName: value.bathroomName }
+      : {})
   };
 }
 
+const authHeaders = (accessToken: string | null | undefined) =>
+  accessToken
+    ? { headers: { Authorization: `Bearer ${accessToken}` } }
+    : {};
+
 export async function fetchMaintenanceReports(
-  bathroomId: string
+  bathroomId: string,
+  accessToken: string | null = null
 ): Promise<MaintenanceReport[]> {
   const body = await request(
-    `/bathrooms/${encodeURIComponent(bathroomId)}/maintenance-reports`
+    `/bathrooms/${encodeURIComponent(bathroomId)}/maintenance-reports`,
+    authHeaders(accessToken)
   );
   const reports = responseField(body, "reports");
   if (!Array.isArray(reports)) {
@@ -374,11 +399,13 @@ export async function submitMaintenanceReport(
   bathroomId: string,
   installationId: string,
   category: MaintenanceCategory,
-  description: string
+  description: string,
+  accessToken: string | null = null
 ): Promise<MaintenanceReport> {
   const body = await request(
     `/bathrooms/${encodeURIComponent(bathroomId)}/maintenance-reports`,
     {
+      ...authHeaders(accessToken),
       method: "POST",
       body: JSON.stringify({
         installationId,
@@ -388,4 +415,71 @@ export async function submitMaintenanceReport(
     }
   );
   return parseMaintenanceReport(responseField(body, "report"));
+}
+
+export async function resolveMaintenanceReport(
+  bathroomId: string,
+  reportId: number,
+  accessToken: string
+): Promise<MaintenanceReport> {
+  const body = await request(
+    `/bathrooms/${encodeURIComponent(bathroomId)}/maintenance-reports/${reportId}/resolve`,
+    { ...authHeaders(accessToken), method: "POST" }
+  );
+  return parseMaintenanceReport(responseField(body, "report"));
+}
+
+export async function deleteMaintenanceReport(
+  bathroomId: string,
+  reportId: number,
+  accessToken: string
+): Promise<void> {
+  await request(
+    `/bathrooms/${encodeURIComponent(bathroomId)}/maintenance-reports/${reportId}`,
+    { ...authHeaders(accessToken), method: "DELETE" }
+  );
+}
+
+export async function fetchMe(
+  accessToken: string
+): Promise<Me> {
+  return parseMe(
+    await request("/auth/me", authHeaders(accessToken))
+  );
+}
+
+export async function fetchMyReviews(
+  accessToken: string
+): Promise<MyReview[]> {
+  const reviews = responseField(
+    await request("/me/reviews", authHeaders(accessToken)),
+    "reviews"
+  );
+  if (!Array.isArray(reviews))
+    throw apiInvalidResponseError("Invalid review list.");
+  return reviews.map(parseMyReview);
+}
+
+export async function fetchMyReports(
+  accessToken: string
+): Promise<MaintenanceReport[]> {
+  const reports = responseField(
+    await request("/me/reports", authHeaders(accessToken)),
+    "reports"
+  );
+  if (!Array.isArray(reports))
+    throw apiInvalidResponseError("Invalid report list.");
+  return reports.map(parseMaintenanceReport);
+}
+
+export async function deleteAccount(
+  accessToken: string,
+  username: string,
+  password: string
+): Promise<void> {
+  await request("/auth/account", {
+    ...authHeaders(accessToken),
+    method: "DELETE",
+    body: JSON.stringify({ username, password })
+  });
 }
