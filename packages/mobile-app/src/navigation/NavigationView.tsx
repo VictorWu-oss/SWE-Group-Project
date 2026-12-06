@@ -43,6 +43,7 @@ export function NavigationView({
 
   return (
     <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+      <View pointerEvents="box-none" style={styles.topArea}>
       <View style={styles.banner} accessibilityRole="header" accessibilityLiveRegion="polite">
         <MaterialCommunityIcons
           name={(arrived ? 'flag-checkered' : maneuverIcon(step?.type ?? 0)) as keyof typeof MaterialCommunityIcons.glyphMap}
@@ -73,6 +74,7 @@ export function NavigationView({
         </View>
       ) : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
+      </View>
 
       <Pressable
         accessibilityRole="button"
@@ -116,8 +118,8 @@ export function NavigationView({
 }
 
 const styles = StyleSheet.create({
+  topArea: { position: 'absolute', top: 12, left: 12, right: 12 },
   banner: {
-    position: 'absolute', top: 12, left: 12, right: 12,
     flexDirection: 'row', alignItems: 'center', gap: 14,
     paddingHorizontal: 16, paddingVertical: 14,
     borderRadius: 18, backgroundColor: '#1C1C1E',
@@ -128,13 +130,13 @@ const styles = StyleSheet.create({
   bannerDistance: { color: '#fff', fontSize: 28, fontWeight: '800' },
   bannerInstruction: { color: '#fff', fontSize: 17, fontWeight: '600', marginTop: 2 },
   thenBar: {
-    position: 'absolute', top: 112, left: 24, right: 24,
+    marginHorizontal: 12,
     paddingHorizontal: 14, paddingVertical: 8,
     borderBottomLeftRadius: 14, borderBottomRightRadius: 14, backgroundColor: '#2C2C2E',
   },
   thenText: { color: '#E5E5EA', fontSize: 14, fontWeight: '600' },
   error: {
-    position: 'absolute', top: 160, left: 24, right: 24, padding: 10, borderRadius: 12,
+    marginTop: 8, padding: 10, borderRadius: 12,
     backgroundColor: '#FEF3F2', color: '#B42318', fontSize: 13,
   },
   compassButton: {
