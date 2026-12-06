@@ -18,6 +18,7 @@ import {
   filterAndSortBathrooms,
   formatDistance,
   formatWalkLabel,
+  groupByBuilding,
   locationHelp,
   type LocationState,
   hasVerifiedCampusSafetyInfo,
@@ -184,18 +185,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
     || amenities.length > 0
     || verifiedCampusSafetyInfo
     || sort !== 'recommended';
-  const bathroomSections = useMemo(() => {
-    const byBuilding = new Map<string, typeof orderedBathrooms>();
-    orderedBathrooms.forEach((item) => {
-      const building = item.bathroom.building || 'Other locations';
-      const entries = byBuilding.get(building) ?? [];
-      entries.push(item);
-      byBuilding.set(building, entries);
-    });
-    return [...byBuilding.entries()]
-      .sort(([first], [second]) => first.localeCompare(second))
-      .map(([title, data]) => ({ title, data }));
-  }, [orderedBathrooms]);
+  const bathroomSections = useMemo(() => groupByBuilding(orderedBathrooms), [orderedBathrooms]);
 
   function clearFilters() {
     setCleanlinessFilter('any');

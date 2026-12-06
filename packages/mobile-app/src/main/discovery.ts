@@ -160,3 +160,14 @@ export function locationHelp(
     ? 'Location is turned off for this app. Open Settings, find Expo Go (or ToiletTracker), tap Location, and choose While Using the App.'
     : 'Location is turned off for this app. Open Settings, then Apps, find Expo Go (or ToiletTracker), and allow Location under Permissions.';
 }
+
+// Groups results under building headers in the order the results are already
+// sorted (A-Z by default, or by distance/rating when chosen).
+export function groupByBuilding<T extends { bathroom: { building: string } }>(results: T[]) {
+  const byBuilding = new Map<string, T[]>();
+  results.forEach((item) => {
+    const building = item.bathroom.building || 'Other locations';
+    byBuilding.set(building, [...(byBuilding.get(building) ?? []), item]);
+  });
+  return [...byBuilding.entries()].map(([title, data]) => ({ title, data }));
+}

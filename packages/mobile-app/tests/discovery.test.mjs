@@ -327,3 +327,17 @@ test('distance falls back to the building-center pin when a bathroom has no coor
   assert.notEqual(first.distanceKilometers, null);
   assert.ok(first.distanceKilometers < 0.1, `expected under 100 m, got ${first.distanceKilometers}`);
 });
+
+test('building groups keep the chosen sort order instead of re-sorting A-Z', async () => {
+  const { groupByBuilding } = await import('../src/main/discovery.ts');
+  const results = [
+    { bathroom: { id: '1', building: 'Zeta Hall' }, distanceKilometers: 0.1 },
+    { bathroom: { id: '2', building: 'Alpha Hall' }, distanceKilometers: 0.5 },
+    { bathroom: { id: '3', building: 'Zeta Hall' }, distanceKilometers: 0.1 },
+    { bathroom: { id: '4', building: '' }, distanceKilometers: 0.9 },
+  ];
+  assert.deepEqual(
+    groupByBuilding(results).map(({ title, data }) => [title, data.map(({ bathroom }) => bathroom.id)]),
+    [['Zeta Hall', ['1', '3']], ['Alpha Hall', ['2']], ['Other locations', ['4']]],
+  );
+});
