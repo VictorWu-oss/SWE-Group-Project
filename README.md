@@ -14,8 +14,8 @@ text chat remain future work.
 
 | What | URL |
 |---|---|
-| Expo app, web version (EAS Hosting) | https://toilet-tracker-cal-poly.expo.app |
-| React web client (Azure Static Web Apps) | https://gray-island-04e78671e.5.azurestaticapps.net |
+| ToiletTracker web app (Azure Static Web Apps) | https://gray-island-04e78671e.5.azurestaticapps.net |
+| Same app, mirror (EAS Hosting) | https://toilet-tracker-cal-poly.expo.app |
 | API (Render) | https://toilettracker.onrender.com/api/health |
 
 The hosted API is on Render's free plan: it sleeps after 15 minutes without
@@ -78,8 +78,8 @@ web or mobile app. No accounts or cloud services are needed.
 2. **CI Testing** runs automatically on the pull request (install, lint,
    build, test). Fix anything it reports; the PR shows ✅ when it passes.
 3. Merge into `main`. CI runs again, and when it passes the API redeploys on
-   Render, the React web client redeploys to Azure, and the Expo web version
-   republishes, all automatically.
+   Render, and the web app redeploys to Azure and EAS Hosting, all
+   automatically.
 
 ## Requirements
 
@@ -403,8 +403,11 @@ on `main`:
 | What | Where | How it deploys |
 |---|---|---|
 | API | Render web service `ToiletTracker` (free plan) | Render auto-deploy set to **After CI Checks Pass**. Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; env vars `JWT_SECRET` (and optionally `DATABASE_PATH`) |
-| React web client | Azure Static Web Apps (`toilettracker-web`, Free plan, resource group `toilettracker-rg`) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` starts when CI Testing succeeds on `main`, builds `packages/react-frontend`, and uploads `dist` |
-| Expo app, web version | EAS Hosting | `.github/workflows/publish-website.yml` runs the tests, exports, and deploys |
+| Web app (the Expo app's web build) | Azure Static Web Apps (`toilettracker-web`, Free plan, resource group `toilettracker-rg`) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` starts when CI Testing succeeds on `main`, runs `npx expo export -p web` in `packages/mobile-app`, and uploads `dist` (`public/staticwebapp.config.json` sends direct links such as `/bathroom/<id>` to the app) |
+| Same web app, mirror | EAS Hosting | `.github/workflows/publish-website.yml` runs the tests, exports, and deploys |
+
+The older React web client (`packages/react-frontend`) is no longer deployed;
+CI still lints, builds and tests it, and it still runs locally.
 
 Both hosted web builds read the API address from the **`API_URL` repository
 variable** (GitHub → Settings → Secrets and variables → Actions → Variables),
