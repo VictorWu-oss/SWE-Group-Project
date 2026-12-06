@@ -1,3 +1,4 @@
+const { assertCleanText } = require("./moderation");
 const CATEGORIES = [
   "cleanliness",
   "supplies",
@@ -33,6 +34,7 @@ function validateMaintenanceDescription(description) {
       "Description must contain between 5 and 500 characters."
     );
   }
+  assertCleanText(trimmed);
   return trimmed;
 }
 

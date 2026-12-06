@@ -1,5 +1,6 @@
 const cors = require("cors");
 const express = require("express");
+const { rateLimit } = require("express-rate-limit");
 const {
   createBathroomRouter
 } = require("./routes/bathroomRoutes");
@@ -19,13 +20,55 @@ function createApiApp(
     adminName = process.env.ADMIN_DISPLAY_NAME ||
       "authorized administrator",
     routingFetch,
-    tokenSecret = process.env.JWT_SECRET
+    tokenSecret = process.env.JWT_SECRET,
+    allowedOrigins = process.env.ALLOWED_ORIGINS,
+    rateLimits = {}
   } = {}
 ) {
   const requireUser = createRequireUser(tokenSecret);
   const optionalUser = createOptionalUser(tokenSecret);
   const app = express();
-  app.use(cors());
+  // Render (and most hosts) put one proxy in front of the app; trust it so
+  // rate limits apply to each visitor's IP, not the proxy's.
+  app.set("trust proxy", 1);
+  app.use(cors({ origin: createOriginCheck(allowedOrigins) }));
+
+  // Per-IP limits: sign-in/sign-up/account deletion are tight (password
+  // guessing); writes are looser. Reads are not limited.
+  const tooMany = (message) => ({
+    windowMs: 15 * 60 * 1000,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { error: message }
+  });
+  const authLimiter = rateLimit({
+    ...tooMany(
+      "Too many sign-in attempts. Try again in 15 minutes."
+    ),
+    limit: rateLimits.auth ?? 10
+  });
+  const writeLimiter = rateLimit({
+    ...tooMany(
+      "Too many changes in a short time. Try again in a few minutes."
+    ),
+    limit: rateLimits.writes ?? 30
+  });
+  app.use(
+    [
+      "/api/auth/login",
+      "/api/auth/signup",
+      "/api/auth/account"
+    ],
+    (request, response, next) =>
+      request.method === "POST" || request.method === "DELETE"
+        ? authLimiter(request, response, next)
+        : next()
+  );
+  app.use("/api/bathrooms", (request, response, next) =>
+    request.method === "GET"
+      ? next()
+      : writeLimiter(request, response, next)
+  );
   app.use(express.json({ limit: "16kb" }));
   app.get("/api/health", (_request, response) =>
     response.json({ status: "ok" })
@@ -58,4 +101,32 @@ function createApiApp(
   return app;
 }
 
-module.exports = { createApiApp };
+// Browsers may call the API only from the app's own sites and local
+// development. Requests without an Origin header (the phone app, curl,
+// server-to-server) are not browser cross-site requests and are allowed.
+const defaultOrigins = [
+  "https://gray-island-04e78671e.5.azurestaticapps.net",
+  "https://toilet-tracker-cal-poly.expo.app"
+];
+
+function createOriginCheck(extraOrigins = "") {
+  const allowed = new Set([
+    ...defaultOrigins,
+    ...String(extraOrigins || "")
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+  ]);
+  return (origin, callback) => {
+    if (
+      !origin ||
+      allowed.has(origin) ||
+      /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+    ) {
+      return callback(null, origin || true);
+    }
+    return callback(null, false);
+  };
+}
+
+module.exports = { createApiApp, createOriginCheck };

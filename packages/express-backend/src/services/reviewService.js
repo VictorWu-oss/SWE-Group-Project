@@ -6,6 +6,7 @@ const losAngelesDate = new Intl.DateTimeFormat("en-US", {
 });
 const { mapDirectoryBathroom } = require("./directoryService");
 const { isUniqueConstraintError } = require("../db/database");
+const { assertCleanText } = require("./moderation");
 const busynessLevels = ["Low", "Medium", "High"];
 
 function getLosAngelesDay(date = new Date()) {
@@ -410,6 +411,7 @@ function validateReviewExtras(input) {
       { statusCode: 400 }
     );
   }
+  assertCleanText(trimmed);
   return { comment: trimmed || null, anonymous };
 }
 
