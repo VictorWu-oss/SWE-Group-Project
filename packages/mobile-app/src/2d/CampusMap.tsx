@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { Bathroom, Coordinates } from '../main/types';
-import { getBathroomMapLocation, makeMapHtml, parseMapMessage } from './mapPage';
+import {
+  getBathroomMapLocation, makeMapHtml, parseMapMessage, webMapFrameProps,
+} from './mapPage';
 
 export { getBathroomMapLocation };
 
@@ -51,12 +53,7 @@ export function CampusMap({
   if (Platform.OS === 'web') {
     return (
       <View style={styles.mapFrame}>
-        <iframe
-          ref={iframeRef}
-          srcDoc={html}
-          title="Campus map"
-          style={{ border: 0, width: '100%', height: '100%', display: 'block' }}
-        />
+        <iframe ref={iframeRef} {...webMapFrameProps(html)} />
         {mapErrorCard}
       </View>
     );

@@ -32,3 +32,14 @@ test('map page escapes bathroom data that looks like closing script tags', () =>
   }], null, null, null);
   assert.ok(!html.includes('</script><b>'));
 });
+
+test('web map frame is sandboxed away from the app origin and fills its container', async () => {
+  const { webMapFrameProps } = await import('../src/2d/mapPage.ts');
+  const props = webMapFrameProps('<html></html>');
+  assert.equal(props.srcDoc, '<html></html>');
+  assert.equal(props.title, 'Campus map');
+  assert.equal(props.sandbox, 'allow-scripts', 'scripts only; no allow-same-origin, so the map cannot read app storage');
+  assert.equal(props.style.position, 'absolute');
+  assert.equal(props.style.inset, 0);
+  assert.equal(props.style.border, 0);
+});

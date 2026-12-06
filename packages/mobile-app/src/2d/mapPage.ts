@@ -159,3 +159,16 @@ export function parseMapMessage(data: unknown): MapMessage | null {
   if (type === 'error') return { type: 'error' };
   return null;
 }
+
+// Props for the web iframe. `allow-scripts` without `allow-same-origin` gives the
+// map an opaque origin, so its script cannot read the app's storage or login token
+// (matching the isolation of the native WebView). Absolute fill avoids relying on
+// percentage heights inside React Native Web's flex layout.
+export function webMapFrameProps(html: string) {
+  return {
+    srcDoc: html,
+    title: 'Campus map',
+    sandbox: 'allow-scripts',
+    style: { position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, display: 'block' },
+  } as const;
+}
