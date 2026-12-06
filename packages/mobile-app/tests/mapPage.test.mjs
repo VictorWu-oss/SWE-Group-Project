@@ -33,15 +33,14 @@ test('map page escapes bathroom data that looks like closing script tags', () =>
   assert.ok(!html.includes('</script><b>'));
 });
 
-test('web map frame is sandboxed away from the app origin and fills its container', async () => {
+test('web map frame is not sandboxed, so OpenStreetMap tile requests carry a Referer', async () => {
   const { webMapFrameProps } = await import('../src/2d/mapPage.ts');
   const props = webMapFrameProps('<html></html>');
   assert.equal(props.srcDoc, '<html></html>');
   assert.equal(props.title, 'Campus map');
-  assert.equal(props.sandbox, 'allow-scripts', 'scripts only; no allow-same-origin, so the map cannot read app storage');
+  assert.equal('sandbox' in props, false, 'an opaque-origin sandbox sends no Referer and OSM blocks the tiles');
   assert.equal(props.style.position, 'absolute');
   assert.equal(props.style.inset, 0);
-  assert.equal(props.style.border, 0);
 });
 
 test('navigation map page loads leaflet-rotate and accepts live updates', () => {
@@ -69,4 +68,15 @@ test('the map page only re-bears and re-centers when the values change', () => {
   const html = makeMapHtml([], null, null, null, { navigation: true });
   assert.match(html, /lastBearing/);
   assert.match(html, /lastCenter/);
+});
+
+test('tiles come from the canonical OpenStreetMap address', () => {
+  const html = makeMapHtml([], null, null, null);
+  assert.match(html, /https:\/\/tile\.openstreetmap\.org\/\{z\}\/\{x\}\/\{y\}\.png/);
+  assert.doesNotMatch(html, /\{s\}\.tile\.openstreetmap\.org/);
+});
+
+test('the phone map page has a web address so its tile requests carry a Referer', async () => {
+  const { MAP_PAGE_BASE_URL } = await import('../src/2d/mapPage.ts');
+  assert.match(MAP_PAGE_BASE_URL, /^https:\/\/toilet-tracker-cal-poly\.expo\.app\/$/);
 });
