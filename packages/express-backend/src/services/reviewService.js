@@ -223,6 +223,167 @@ function listReviews(
     }));
 }
 
+class ReviewNotFoundError extends Error {
+  constructor() {
+    super("Review not found.");
+    this.name = "ReviewNotFoundError";
+    this.statusCode = 404;
+  }
+}
+
+class ReviewForbiddenError extends Error {
+  constructor() {
+    super("You can only change your own reviews.");
+    this.name = "ReviewForbiddenError";
+    this.statusCode = 403;
+  }
+}
+
+function findOwnReview(
+  database,
+  bathroomId,
+  reviewId,
+  username
+) {
+  const review = database
+    .prepare(
+      "SELECT id, author_username FROM reviews WHERE id = ? AND bathroom_id = ?"
+    )
+    .get(Number(reviewId), bathroomId);
+  if (!review) throw new ReviewNotFoundError();
+  if (
+    !review.author_username ||
+    review.author_username !== username
+  ) {
+    throw new ReviewForbiddenError();
+  }
+  return review;
+}
+
+// The bathroom shows the busyness of its most recent report; after an edit or
+// delete that is the newest remaining review (by its latest change), or none.
+function refreshBathroomBusyness(database, bathroomId) {
+  const latest = database
+    .prepare(
+      `
+    SELECT busyness, COALESCE(updated_at, created_at) AS reported_at
+    FROM reviews
+    WHERE bathroom_id = ?
+    ORDER BY reported_at DESC, id DESC
+    LIMIT 1
+  `
+    )
+    .get(bathroomId);
+  database
+    .prepare(
+      "UPDATE bathrooms SET busyness = ?, busyness_reported_at = ? WHERE id = ?"
+    )
+    .run(
+      latest ? latest.busyness : null,
+      latest ? latest.reported_at : null,
+      bathroomId
+    );
+}
+
+function updateReview(
+  database,
+  {
+    bathroomId,
+    reviewId,
+    username,
+    input,
+    installationId = ""
+  },
+  now = new Date()
+) {
+  const review = findOwnReview(
+    database,
+    bathroomId,
+    reviewId,
+    username
+  );
+  if (
+    typeof input !== "object" ||
+    input === null ||
+    Array.isArray(input)
+  ) {
+    throw Object.assign(
+      new Error("A review request body is required."),
+      { statusCode: 400 }
+    );
+  }
+  const { cleanliness, busyness } = validateRatingFields(input);
+  const { comment, anonymous } = validateReviewExtras(input);
+  database
+    .prepare(
+      `
+    UPDATE reviews
+    SET cleanliness = ?, busyness = ?, comment = ?, anonymous = ?, updated_at = ?
+    WHERE id = ?
+  `
+    )
+    .run(
+      cleanliness,
+      busyness,
+      comment,
+      anonymous ? 1 : 0,
+      now.toISOString(),
+      review.id
+    );
+  refreshBathroomBusyness(database, bathroomId);
+  return getBathroomSummary(
+    database,
+    bathroomId,
+    installationId,
+    now
+  );
+}
+
+function deleteReview(
+  database,
+  { bathroomId, reviewId, username, installationId = "" },
+  now = new Date()
+) {
+  const review = findOwnReview(
+    database,
+    bathroomId,
+    reviewId,
+    username
+  );
+  database
+    .prepare("DELETE FROM reviews WHERE id = ?")
+    .run(review.id);
+  refreshBathroomBusyness(database, bathroomId);
+  return getBathroomSummary(
+    database,
+    bathroomId,
+    installationId,
+    now
+  );
+}
+
+function validateRatingFields({ cleanliness, busyness }) {
+  if (
+    !Number.isInteger(cleanliness) ||
+    cleanliness < 1 ||
+    cleanliness > 5
+  ) {
+    throw Object.assign(
+      new Error(
+        "Cleanliness must be a whole number from 1 to 5."
+      ),
+      { statusCode: 400 }
+    );
+  }
+  if (!busynessLevels.includes(busyness)) {
+    throw Object.assign(
+      new Error("Busyness must be Low, Medium, or High."),
+      { statusCode: 400 }
+    );
+  }
+  return { cleanliness, busyness };
+}
+
 const MAX_COMMENT_LENGTH = 500;
 
 // Optional review fields: a comment (trimmed; blank means none) and whether
@@ -310,9 +471,11 @@ function validateReviewInput(input) {
 module.exports = {
   BathroomNotFoundError,
   ReviewConflictError,
+  deleteReview,
   getBathroomSummaries,
   getBathroomSummary,
   getLosAngelesDay,
   listReviews,
-  submitReview
+  submitReview,
+  updateReview
 };

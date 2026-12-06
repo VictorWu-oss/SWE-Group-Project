@@ -292,3 +292,174 @@ test("the review list is 404 for an unknown bathroom", async () => {
     assert.equal(response.status, 404);
   });
 });
+
+function changeReview(
+  apiUrl,
+  method,
+  reviewId,
+  authorization,
+  body
+) {
+  return fetch(
+    `${apiUrl}/bathrooms/${BATHROOM}/reviews/${reviewId}`,
+    {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        ...(authorization
+          ? { Authorization: authorization }
+          : {})
+      },
+      body: body ? JSON.stringify(body) : undefined
+    }
+  );
+}
+
+async function reviewIdFor(apiUrl, username) {
+  const { reviews } = await (
+    await getReviews(apiUrl, bearer(username))
+  ).json();
+  return reviews.find((review) => review.isMine).id;
+}
+
+test("the author can edit their review, including comment and anonymity", async () => {
+  await withApi(async (apiUrl) => {
+    await postReview(apiUrl, "lia", { comment: "Okay." });
+    const id = await reviewIdFor(apiUrl, "lia");
+    const response = await changeReview(
+      apiUrl,
+      "PATCH",
+      id,
+      bearer("lia"),
+      {
+        cleanliness: 2,
+        busyness: "High",
+        comment: "Out of soap now.",
+        anonymous: true
+      }
+    );
+    assert.equal(response.status, 200);
+    const { bathroom } = await response.json();
+    assert.equal(bathroom.averageCleanliness, 2);
+    assert.equal(bathroom.busyness, "High");
+    const { reviews } = await (
+      await getReviews(apiUrl, bearer("lia"))
+    ).json();
+    assert.equal(reviews[0].comment, "Out of soap now.");
+    assert.equal(reviews[0].anonymous, true);
+    assert.equal(reviews[0].username, null);
+    assert.equal(reviews[0].isMine, true);
+    assert.ok(!Number.isNaN(Date.parse(reviews[0].updatedAt)));
+  });
+});
+
+test("an edit validates its fields", async () => {
+  await withApi(async (apiUrl) => {
+    await postReview(apiUrl, "lia", {});
+    const id = await reviewIdFor(apiUrl, "lia");
+    for (const body of [
+      { cleanliness: 9, busyness: "Low" },
+      { cleanliness: 3, busyness: "Packed" },
+      {
+        cleanliness: 3,
+        busyness: "Low",
+        comment: "z".repeat(501)
+      }
+    ]) {
+      const response = await changeReview(
+        apiUrl,
+        "PATCH",
+        id,
+        bearer("lia"),
+        body
+      );
+      assert.equal(response.status, 400);
+    }
+  });
+});
+
+test("only the author can edit or delete; signed out is 401", async () => {
+  await withApi(async (apiUrl, database) => {
+    await postReview(apiUrl, "lia", {});
+    const id = await reviewIdFor(apiUrl, "lia");
+    const edit = { cleanliness: 1, busyness: "High" };
+    assert.equal(
+      (
+        await changeReview(
+          apiUrl,
+          "PATCH",
+          id,
+          bearer("sam"),
+          edit
+        )
+      ).status,
+      403
+    );
+    assert.equal(
+      (await changeReview(apiUrl, "DELETE", id, bearer("sam")))
+        .status,
+      403
+    );
+    assert.equal(
+      (await changeReview(apiUrl, "PATCH", id, undefined, edit))
+        .status,
+      401
+    );
+    assert.equal(
+      (await changeReview(apiUrl, "DELETE", id, undefined))
+        .status,
+      401
+    );
+    assert.equal(
+      (
+        await changeReview(
+          apiUrl,
+          "DELETE",
+          9999,
+          bearer("lia")
+        )
+      ).status,
+      404
+    );
+    assert.equal(
+      database
+        .prepare("SELECT COUNT(*) AS n FROM reviews")
+        .get().n,
+      1
+    );
+  });
+});
+
+test("older reviews without an author cannot be edited or deleted", async () => {
+  await withApi(async (apiUrl, database) => {
+    insertLegacyReview(database);
+    const { id } = database
+      .prepare("SELECT id FROM reviews")
+      .get();
+    assert.equal(
+      (await changeReview(apiUrl, "DELETE", id, bearer("lia")))
+        .status,
+      403
+    );
+  });
+});
+
+test("deleting the newest review falls back to the previous busyness", async () => {
+  await withApi(async (apiUrl) => {
+    await postReview(apiUrl, "lia", { busyness: "Low" });
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await postReview(apiUrl, "sam", { busyness: "High" });
+    const samId = await reviewIdFor(apiUrl, "sam");
+    const afterFirst = await (
+      await changeReview(apiUrl, "DELETE", samId, bearer("sam"))
+    ).json();
+    assert.equal(afterFirst.bathroom.busyness, "Low");
+    assert.equal(afterFirst.bathroom.reviewCount, 1);
+    const liaId = await reviewIdFor(apiUrl, "lia");
+    const afterAll = await (
+      await changeReview(apiUrl, "DELETE", liaId, bearer("lia"))
+    ).json();
+    assert.equal(afterAll.bathroom.busyness, null);
+    assert.equal(afterAll.bathroom.reviewCount, 0);
+  });
+});
