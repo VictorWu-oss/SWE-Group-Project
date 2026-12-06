@@ -1,5 +1,5 @@
-const jwt = require('jsonwebtoken');
-const { verifyAccessToken } = require('./token');
+const jwt = require("jsonwebtoken");
+const { verifyAccessToken } = require("./token");
 
 // Reusable middleware for routes that require a signed-in user.
 // Expects "Authorization: Bearer <JWT>" and sets request.user on success.
@@ -7,18 +7,27 @@ const { verifyAccessToken } = require('./token');
 function createRequireUser(tokenSecret) {
   return function requireUser(request, response, next) {
     if (!tokenSecret) {
-      return response.status(503).json({ error: 'Sign-in is not configured.' });
+      return response
+        .status(503)
+        .json({ error: "Sign-in is not configured." });
     }
 
-    const authorization = request.get('authorization');
+    const authorization = request.get("authorization");
     if (!authorization) {
-      return response.status(401).json({ error: 'Sign in to continue.' });
+      return response
+        .status(401)
+        .json({ error: "Sign in to continue." });
     }
 
-    const parts = authorization.split(' ');
-    if (parts.length !== 2 || parts[0] !== 'Bearer' || !parts[1]) {
+    const parts = authorization.split(" ");
+    if (
+      parts.length !== 2 ||
+      parts[0] !== "Bearer" ||
+      !parts[1]
+    ) {
       return response.status(401).json({
-        error: 'Authorization header must use the format "Bearer <token>".',
+        error:
+          'Authorization header must use the format "Bearer <token>".'
       });
     }
 
@@ -28,9 +37,13 @@ function createRequireUser(tokenSecret) {
       return next();
     } catch (error) {
       if (error instanceof jwt.TokenExpiredError) {
-        return response.status(401).json({ error: 'Your session has expired. Sign in again.' });
+        return response.status(401).json({
+          error: "Your session has expired. Sign in again."
+        });
       }
-      return response.status(401).json({ error: 'Your sign-in token is invalid. Sign in again.' });
+      return response.status(401).json({
+        error: "Your sign-in token is invalid. Sign in again."
+      });
     }
   };
 }

@@ -1,4 +1,9 @@
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentRef
+} from "react";
 import {
   ActivityIndicator,
   Modal,
@@ -7,10 +12,10 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View,
-} from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import * as Location from 'expo-location';
+  View
+} from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import * as Location from "expo-location";
 import {
   ApiError,
   fetchBathroom,
@@ -18,12 +23,20 @@ import {
   signIn,
   signUp,
   submitBathroomReview,
-  type WalkingRoute,
-} from '../main/api';
-import type { Bathroom, Busyness, CleanlinessRating, Coordinates } from '../main/types';
-import { BathroomDirectoryDetails } from './BathroomDirectoryDetails';
-import { MaintenanceReportsSection } from './MaintenanceReportsSection';
-import { CampusMap, getBathroomMapLocation } from '../2d/CampusMap';
+  type WalkingRoute
+} from "../main/api";
+import type {
+  Bathroom,
+  Busyness,
+  CleanlinessRating,
+  Coordinates
+} from "../main/types";
+import { BathroomDirectoryDetails } from "./BathroomDirectoryDetails";
+import { MaintenanceReportsSection } from "./MaintenanceReportsSection";
+import {
+  CampusMap,
+  getBathroomMapLocation
+} from "../2d/CampusMap";
 
 type Props = {
   bathroom: Bathroom;
@@ -35,7 +48,7 @@ type Props = {
   // 'sheet' renders inside the home screen's bottom sheet (Apple Maps-style
   // place card): the parent draws the title and close button, and walking
   // routes go to the main map through onRouteChange.
-  variant?: 'page' | 'sheet';
+  variant?: "page" | "sheet";
   distanceLabel?: string | null;
   onRouteChange?: (update: {
     bathroomId: string;
@@ -45,19 +58,28 @@ type Props = {
   // Sheet only: ask the parent to expand so the keyboard doesn't cover inputs.
   onRequestExpand?: () => void;
   // Sheet only: start live turn-by-turn navigation along the previewed route.
-  onStartNavigation?: (start: { origin: Coordinates; route: WalkingRoute }) => void;
+  onStartNavigation?: (start: {
+    origin: Coordinates;
+    route: WalkingRoute;
+  }) => void;
 };
 
 const cleanlinessOptions = [1, 2, 3, 4, 5] as const;
-const busynessOptions: Busyness[] = ['Low', 'Medium', 'High'];
+const busynessOptions: Busyness[] = ["Low", "Medium", "High"];
 
 function formatReportedAt(timestamp: string | null) {
   if (!timestamp) return null;
-  return new Date(timestamp).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  return new Date(timestamp).toLocaleString([], {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
 }
 
 function restroomRoomLabel(name: string) {
-  return name.replace(/^All-gender restrooms?\s*·\s*/i, '') || 'Room information unavailable';
+  return (
+    name.replace(/^All-gender restrooms?\s*·\s*/i, "") ||
+    "Room information unavailable"
+  );
 }
 
 export function BathroomDetailsScreen({
@@ -67,60 +89,81 @@ export function BathroomDetailsScreen({
   onClose,
   onBathroomUpdated,
   onAuthenticated,
-  variant = 'page',
+  variant = "page",
   distanceLabel = null,
   onRouteChange,
   onRequestExpand,
-  onStartNavigation,
+  onStartNavigation
 }: Props) {
-  const inSheet = variant === 'sheet';
+  const inSheet = variant === "sheet";
   // Directions requests can finish after this card was closed or swapped.
   const mounted = useRef(true);
-  useEffect(() => () => { mounted.current = false; }, []);
-  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(
+    () => () => {
+      mounted.current = false;
+    },
+    []
+  );
+  const scrollRef =
+    useRef<ComponentRef<typeof ScrollView>>(null);
   const ratingY = useRef(0);
-  const [cleanliness, setCleanliness] = useState<CleanlinessRating | null>(null);
-  const [busyness, setBusyness] = useState<Busyness | null>(null);
+  const [cleanliness, setCleanliness] =
+    useState<CleanlinessRating | null>(null);
+  const [busyness, setBusyness] = useState<Busyness | null>(
+    null
+  );
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [authenticating, setAuthenticating] = useState(false);
-  const [directionError, setDirectionError] = useState('');
+  const [directionError, setDirectionError] = useState("");
   const [routeLoading, setRouteLoading] = useState(false);
-  const [routeOrigin, setRouteOrigin] = useState<Coordinates | null>(null);
-  const [walkingRoute, setWalkingRoute] = useState<WalkingRoute | null>(null);
+  const [routeOrigin, setRouteOrigin] =
+    useState<Coordinates | null>(null);
+  const [walkingRoute, setWalkingRoute] =
+    useState<WalkingRoute | null>(null);
   const [routeVisible, setRouteVisible] = useState(false);
 
   async function handleSubmit() {
-    if (cleanliness === null || busyness === null || submitting) return;
+    if (cleanliness === null || busyness === null || submitting)
+      return;
     setSubmitting(true);
-    setError('');
+    setError("");
     try {
       const updated = await submitBathroomReview(
         bathroom.id,
         installationId,
         cleanliness,
         busyness,
-        accessToken || '',
+        accessToken || ""
       );
       onBathroomUpdated(updated);
       setCleanliness(null);
       setBusyness(null);
-      setSuccessMessage('Thanks. Your rating was saved and the bathroom summary is up to date.');
+      setSuccessMessage(
+        "Thanks. Your rating was saved and the bathroom summary is up to date."
+      );
     } catch (submitError) {
-      const message = submitError instanceof Error
-        ? submitError.message
-        : 'Your review could not be saved.';
+      const message =
+        submitError instanceof Error
+          ? submitError.message
+          : "Your review could not be saved.";
       setError(message);
-      if (submitError instanceof ApiError && submitError.status === 409) {
+      if (
+        submitError instanceof ApiError &&
+        submitError.status === 409
+      ) {
         try {
-          onBathroomUpdated(await fetchBathroom(bathroom.id, installationId));
+          onBathroomUpdated(
+            await fetchBathroom(bathroom.id, installationId)
+          );
         } catch (refreshError) {
-          const refreshMessage = refreshError instanceof Error
-            ? refreshError.message
-            : 'Bathroom details could not be refreshed.';
+          const refreshMessage =
+            refreshError instanceof Error
+              ? refreshError.message
+              : "Bathroom details could not be refreshed.";
           setError(`${message} ${refreshMessage}`);
         }
       }
@@ -129,64 +172,93 @@ export function BathroomDetailsScreen({
     }
   }
 
-  async function handleAuthentication(action: 'signin' | 'signup') {
+  async function handleAuthentication(
+    action: "signin" | "signup"
+  ) {
     if (authenticating) return;
     setAuthenticating(true);
-    setError('');
+    setError("");
     try {
-      const token = action === 'signup'
-        ? await signUp(username, password)
-        : await signIn(username, password);
+      const token =
+        action === "signup"
+          ? await signUp(username, password)
+          : await signIn(username, password);
       await onAuthenticated(token);
-      setPassword('');
-      setSuccessMessage(action === 'signup'
-        ? 'Account created. You can now submit a rating.'
-        : 'Signed in. You can now submit a rating.');
+      setPassword("");
+      setSuccessMessage(
+        action === "signup"
+          ? "Account created. You can now submit a rating."
+          : "Signed in. You can now submit a rating."
+      );
     } catch (authenticationError) {
-      setError(authenticationError instanceof Error
-        ? authenticationError.message
-        : 'Unable to sign in right now.');
+      setError(
+        authenticationError instanceof Error
+          ? authenticationError.message
+          : "Unable to sign in right now."
+      );
     } finally {
       setAuthenticating(false);
     }
   }
 
-  const reportedAt = formatReportedAt(bathroom.busynessReportedAt);
+  const reportedAt = formatReportedAt(
+    bathroom.busynessReportedAt
+  );
 
   async function openDirections() {
     const destination = getBathroomMapLocation(bathroom);
     if (!destination) {
-      setDirectionError('Directions are unavailable because this building has no destination coordinates yet.');
+      setDirectionError(
+        "Directions are unavailable because this building has no destination coordinates yet."
+      );
       return;
     }
-    setDirectionError('');
+    setDirectionError("");
     setRouteLoading(true);
     try {
-      let permission = await Location.getForegroundPermissionsAsync();
-      if (permission.status !== 'granted' && permission.canAskAgain) {
-        permission = await Location.requestForegroundPermissionsAsync();
+      let permission =
+        await Location.getForegroundPermissionsAsync();
+      if (
+        permission.status !== "granted" &&
+        permission.canAskAgain
+      ) {
+        permission =
+          await Location.requestForegroundPermissionsAsync();
       }
-      if (permission.status !== 'granted') {
-        setDirectionError(permission.canAskAgain
-          ? 'Location access is required to create a walking route from your current position.'
-          : 'Location access is turned off. Enable Location for Expo Go in your device settings, then try again.');
+      if (permission.status !== "granted") {
+        setDirectionError(
+          permission.canAskAgain
+            ? "Location access is required to create a walking route from your current position."
+            : "Location access is turned off. Enable Location for Expo Go in your device settings, then try again."
+        );
         return;
       }
       const position = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
+        accuracy: Location.Accuracy.Balanced
       });
       const origin = {
         latitude: position.coords.latitude,
-        longitude: position.coords.longitude,
+        longitude: position.coords.longitude
       };
-      const route = await fetchWalkingRoute(origin, destination);
+      const route = await fetchWalkingRoute(
+        origin,
+        destination
+      );
       if (!mounted.current) return;
       setRouteOrigin(origin);
       setWalkingRoute(route);
-      if (onRouteChange) onRouteChange({ bathroomId: bathroom.id, origin, route });
+      if (onRouteChange)
+        onRouteChange({
+          bathroomId: bathroom.id,
+          origin,
+          route
+        });
       else setRouteVisible(true);
     } catch {
-      if (mounted.current) setDirectionError('A walking route could not be found right now. Please try again.');
+      if (mounted.current)
+        setDirectionError(
+          "A walking route could not be found right now. Please try again."
+        );
     } finally {
       if (mounted.current) setRouteLoading(false);
     }
@@ -199,9 +271,12 @@ export function BathroomDetailsScreen({
     onRouteChange?.({ bathroomId: bathroom.id, route: null });
   }
 
-  const hoursLabel = bathroom.openStatus === 'open'
-    ? 'Open'
-    : bathroom.openStatus === 'closed' ? 'Closed' : 'Unknown';
+  const hoursLabel =
+    bathroom.openStatus === "open"
+      ? "Open"
+      : bathroom.openStatus === "closed"
+        ? "Closed"
+        : "Unknown";
   const routeMinutes = walkingRoute
     ? Math.max(1, Math.round(walkingRoute.durationSeconds / 60))
     : null;
@@ -209,17 +284,30 @@ export function BathroomDetailsScreen({
   return (
     <View style={styles.screen}>
       <Modal
-        visible={routeVisible && walkingRoute !== null && routeOrigin !== null}
+        visible={
+          routeVisible &&
+          walkingRoute !== null &&
+          routeOrigin !== null
+        }
         animationType="slide"
-        onRequestClose={cancelRoute}
-      >
+        onRequestClose={cancelRoute}>
         <View style={styles.routeModal}>
           <View style={styles.routeModalHeader}>
             <View>
-              <Text style={styles.routeModalTitle}>Walking route</Text>
+              <Text style={styles.routeModalTitle}>
+                Walking route
+              </Text>
               {walkingRoute ? (
                 <Text style={styles.routeModalSubtitle}>
-                  {Math.round(walkingRoute.distanceMeters)} m · about {Math.max(1, Math.round(walkingRoute.durationSeconds / 60))} min walk
+                  {Math.round(walkingRoute.distanceMeters)} m ·
+                  about{" "}
+                  {Math.max(
+                    1,
+                    Math.round(
+                      walkingRoute.durationSeconds / 60
+                    )
+                  )}{" "}
+                  min walk
                 </Text>
               ) : null}
             </View>
@@ -227,9 +315,13 @@ export function BathroomDetailsScreen({
               accessibilityRole="button"
               accessibilityLabel="Cancel walking route"
               onPress={cancelRoute}
-              style={({ pressed }) => [styles.cancelRouteButton, pressed && styles.pressed]}
-            >
-              <Text style={styles.cancelRouteText}>Cancel route</Text>
+              style={({ pressed }) => [
+                styles.cancelRouteButton,
+                pressed && styles.pressed
+              ]}>
+              <Text style={styles.cancelRouteText}>
+                Cancel route
+              </Text>
             </Pressable>
           </View>
           {walkingRoute && routeOrigin ? (
@@ -243,36 +335,48 @@ export function BathroomDetailsScreen({
               />
             </View>
           ) : null}
-          <ScrollView contentContainerStyle={styles.routeInstructions}>
-            {walkingRoute?.instructions.map((instruction, index) => (
-              <Text key={`${instruction}-${index}`} style={styles.routeInstruction}>
-                {index + 1}. {instruction}
-              </Text>
-            ))}
+          <ScrollView
+            contentContainerStyle={styles.routeInstructions}>
+            {walkingRoute?.instructions.map(
+              (instruction, index) => (
+                <Text
+                  key={`${instruction}-${index}`}
+                  style={styles.routeInstruction}>
+                  {index + 1}. {instruction}
+                </Text>
+              )
+            )}
           </ScrollView>
         </View>
       </Modal>
       {inSheet ? null : (
-      <View style={styles.navigation}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Back to bathroom map"
-          onPress={onClose}
-          style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}
-        >
-          <MaterialCommunityIcons name="arrow-left" size={21} color="#475467" />
-          <Text style={styles.backText}>Map</Text>
-        </Pressable>
-      </View>
+        <View style={styles.navigation}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Back to bathroom map"
+            onPress={onClose}
+            style={({ pressed }) => [
+              styles.backButton,
+              pressed && styles.pressed
+            ]}>
+            <MaterialCommunityIcons
+              name="arrow-left"
+              size={21}
+              color="#475467"
+            />
+            <Text style={styles.backText}>Map</Text>
+          </Pressable>
+        </View>
       )}
       <ScrollView
         ref={scrollRef}
         style={styles.scroll}
-        contentContainerStyle={inSheet ? styles.sheetContent : styles.content}
+        contentContainerStyle={
+          inSheet ? styles.sheetContent : styles.content
+        }
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={!inSheet}
-        automaticallyAdjustKeyboardInsets
-      >
+        automaticallyAdjustKeyboardInsets>
         {inSheet ? (
           <>
             <View style={styles.actionRow}>
@@ -280,64 +384,129 @@ export function BathroomDetailsScreen({
                 accessibilityRole="button"
                 accessibilityLabel={`Walking directions to ${bathroom.building}`}
                 disabled={routeLoading}
-                onPress={() => { void openDirections(); }}
-                style={({ pressed }) => [styles.primaryAction, pressed && styles.pressed]}
-              >
-                {routeLoading
-                  ? <ActivityIndicator size="small" color="#fff" />
-                  : <MaterialCommunityIcons name="walk" size={18} color="#fff" />}
+                onPress={() => {
+                  void openDirections();
+                }}
+                style={({ pressed }) => [
+                  styles.primaryAction,
+                  pressed && styles.pressed
+                ]}>
+                {routeLoading ? (
+                  <ActivityIndicator
+                    size="small"
+                    color="#fff"
+                  />
+                ) : (
+                  <MaterialCommunityIcons
+                    name="walk"
+                    size={18}
+                    color="#fff"
+                  />
+                )}
                 <Text style={styles.primaryActionText}>
-                  {routeLoading ? 'Finding route…' : routeMinutes ? `${routeMinutes} min` : 'Directions'}
+                  {routeLoading
+                    ? "Finding route…"
+                    : routeMinutes
+                      ? `${routeMinutes} min`
+                      : "Directions"}
                 </Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Rate this bathroom"
-                onPress={() => scrollRef.current?.scrollTo({ y: ratingY.current, animated: true })}
-                style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}
-              >
-                <MaterialCommunityIcons name="star-outline" size={18} color="#225CC2" />
-                <Text style={styles.secondaryActionText}>Rate</Text>
+                onPress={() =>
+                  scrollRef.current?.scrollTo({
+                    y: ratingY.current,
+                    animated: true
+                  })
+                }
+                style={({ pressed }) => [
+                  styles.secondaryAction,
+                  pressed && styles.pressed
+                ]}>
+                <MaterialCommunityIcons
+                  name="star-outline"
+                  size={18}
+                  color="#225CC2"
+                />
+                <Text style={styles.secondaryActionText}>
+                  Rate
+                </Text>
               </Pressable>
             </View>
-            {directionError ? <Text style={styles.errorText}>{directionError}</Text> : null}
+            {directionError ? (
+              <Text style={styles.errorText}>
+                {directionError}
+              </Text>
+            ) : null}
             {walkingRoute ? (
               <View style={styles.routeSummary}>
                 <View style={styles.routeSummaryHeader}>
                   <Text style={styles.routeSummaryTitle}>
-                    {Math.round(walkingRoute.distanceMeters)} m · about {routeMinutes} min walk
+                    {Math.round(walkingRoute.distanceMeters)} m
+                    · about {routeMinutes} min walk
                   </Text>
-                  <Pressable accessibilityRole="button" onPress={cancelRoute} hitSlop={8}>
-                    <Text style={styles.endRouteText}>End route</Text>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={cancelRoute}
+                    hitSlop={8}>
+                    <Text style={styles.endRouteText}>
+                      End route
+                    </Text>
                   </Pressable>
                 </View>
                 {onStartNavigation && routeOrigin ? (
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`Start walking navigation to ${bathroom.building}`}
-                    onPress={() => onStartNavigation({ origin: routeOrigin, route: walkingRoute })}
-                    style={({ pressed }) => [styles.goButton, pressed && styles.pressed]}
-                  >
+                    onPress={() =>
+                      onStartNavigation({
+                        origin: routeOrigin,
+                        route: walkingRoute
+                      })
+                    }
+                    style={({ pressed }) => [
+                      styles.goButton,
+                      pressed && styles.pressed
+                    ]}>
                     <Text style={styles.goText}>Go</Text>
                   </Pressable>
                 ) : null}
-                {walkingRoute.instructions.map((instruction, index) => (
-                  <Text key={`${instruction}-${index}`} style={styles.routeInstruction}>
-                    {index + 1}. {instruction}
-                  </Text>
-                ))}
+                {walkingRoute.instructions.map(
+                  (instruction, index) => (
+                    <Text
+                      key={`${instruction}-${index}`}
+                      style={styles.routeInstruction}>
+                      {index + 1}. {instruction}
+                    </Text>
+                  )
+                )}
               </View>
             ) : null}
             <View style={styles.infoStrip}>
               {[
-                ['HOURS', hoursLabel],
-                ['CLEANLINESS', bathroom.averageCleanliness ? `★ ${bathroom.averageCleanliness.toFixed(1)}` : 'No ratings'],
-                ['BUSYNESS', bathroom.busyness ?? 'No reports'],
-                ['DISTANCE', distanceLabel ?? '—'],
+                ["HOURS", hoursLabel],
+                [
+                  "CLEANLINESS",
+                  bathroom.averageCleanliness
+                    ? `★ ${bathroom.averageCleanliness.toFixed(1)}`
+                    : "No ratings"
+                ],
+                ["BUSYNESS", bathroom.busyness ?? "No reports"],
+                ["DISTANCE", distanceLabel ?? "—"]
               ].map(([label, value], index) => (
-                <View key={label} style={[styles.infoCell, index > 0 && styles.infoCellDivider]}>
+                <View
+                  key={label}
+                  style={[
+                    styles.infoCell,
+                    index > 0 && styles.infoCellDivider
+                  ]}>
                   <Text style={styles.infoLabel}>{label}</Text>
-                  <Text style={styles.infoValue} numberOfLines={1}>{value}</Text>
+                  <Text
+                    style={styles.infoValue}
+                    numberOfLines={1}>
+                    {value}
+                  </Text>
                 </View>
               ))}
             </View>
@@ -345,63 +514,90 @@ export function BathroomDetailsScreen({
         ) : (
           <>
             <Text style={styles.kicker}>BATHROOM DETAILS</Text>
-            <Text style={styles.title}>{bathroom.building}</Text>
+            <Text style={styles.title}>
+              {bathroom.building}
+            </Text>
             <Text style={styles.building}>
-              All-gender restroom · {restroomRoomLabel(bathroom.name)}
+              All-gender restroom ·{" "}
+              {restroomRoomLabel(bathroom.name)}
             </Text>
           </>
         )}
 
         {bathroom.demo ? (
-          <Text style={styles.demoLabel}>DEMO LOCATION | VERIFY BEFORE USE</Text>
+          <Text style={styles.demoLabel}>
+            DEMO LOCATION | VERIFY BEFORE USE
+          </Text>
         ) : null}
         <BathroomDirectoryDetails
           bathroom={bathroom}
-          directionError={inSheet ? '' : directionError}
-          onOpenDirections={() => { void openDirections(); }}
+          directionError={inSheet ? "" : directionError}
+          onOpenDirections={() => {
+            void openDirections();
+          }}
           showDirections={!inSheet}
         />
-        {routeLoading && !inSheet
-          ? <ActivityIndicator size="small" color="#3478F6" style={styles.routeLoading} />
-          : null}
+        {routeLoading && !inSheet ? (
+          <ActivityIndicator
+            size="small"
+            color="#3478F6"
+            style={styles.routeLoading}
+          />
+        ) : null}
 
         <View
           style={styles.summaryRow}
-          onLayout={(event) => { ratingY.current = event.nativeEvent.layout.y; }}
-        >
+          onLayout={(event) => {
+            ratingY.current = event.nativeEvent.layout.y;
+          }}>
           <View style={styles.summaryCell}>
             <View style={styles.summaryValueRow}>
-              <MaterialCommunityIcons name="star" size={17} color="#E89A18" />
+              <MaterialCommunityIcons
+                name="star"
+                size={17}
+                color="#E89A18"
+              />
               <Text style={styles.summaryValue}>
-                {bathroom.averageCleanliness?.toFixed(1) ?? 'N/A'}
+                {bathroom.averageCleanliness?.toFixed(1) ??
+                  "N/A"}
               </Text>
             </View>
             <Text style={styles.summaryCaption}>
-              {bathroom.reviewCount ? `${bathroom.reviewCount} reviews` : 'No reviews yet'}
+              {bathroom.reviewCount
+                ? `${bathroom.reviewCount} reviews`
+                : "No reviews yet"}
             </Text>
           </View>
           <View style={styles.summaryDivider} />
           <View style={styles.summaryCell}>
-            <Text style={styles.busynessValue}>{bathroom.busyness || 'Not reported'}</Text>
-            <Text style={styles.summaryCaption}>Community busyness</Text>
+            <Text style={styles.busynessValue}>
+              {bathroom.busyness || "Not reported"}
+            </Text>
+            <Text style={styles.summaryCaption}>
+              Community busyness
+            </Text>
           </View>
         </View>
 
         <Text style={styles.freshness}>
-          {bathroom.busynessStatus === 'stale'
-            ? `Stale community report from ${reportedAt || 'an unknown time'} | not live occupancy`
-            : bathroom.busynessStatus === 'current' && reportedAt
+          {bathroom.busynessStatus === "stale"
+            ? `Stale community report from ${reportedAt || "an unknown time"} | not live occupancy`
+            : bathroom.busynessStatus === "current" &&
+                reportedAt
               ? `Last reported ${reportedAt} | may be outdated; not live occupancy`
               : bathroom.busyness
-                ? 'Community report freshness is unavailable | not live occupancy'
-                : 'No busyness reports yet | not live occupancy'}
+                ? "Community report freshness is unavailable | not live occupancy"
+                : "No busyness reports yet | not live occupancy"}
         </Text>
 
         {!accessToken ? (
           <View style={styles.form}>
-            <Text style={styles.formTitle}>Sign in to submit a rating</Text>
+            <Text style={styles.formTitle}>
+              Sign in to submit a rating
+            </Text>
             <Text style={styles.sectionNote}>
-              Create an account or sign in. Your password is stored as a secure hash.
+              Create an account or sign in. Your password is
+              stored as a secure hash.
             </Text>
             <TextInput
               value={username}
@@ -426,110 +622,177 @@ export function BathroomDetailsScreen({
               <Pressable
                 accessibilityRole="button"
                 disabled={authenticating}
-                onPress={() => { void handleAuthentication('signin'); }}
-                style={[styles.authButton, authenticating && styles.submitDisabled]}
-              >
-                <Text style={styles.authButtonText}>Sign in</Text>
+                onPress={() => {
+                  void handleAuthentication("signin");
+                }}
+                style={[
+                  styles.authButton,
+                  authenticating && styles.submitDisabled
+                ]}>
+                <Text style={styles.authButtonText}>
+                  Sign in
+                </Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 disabled={authenticating}
-                onPress={() => { void handleAuthentication('signup'); }}
-                style={[styles.authButton, styles.secondaryAuthButton, authenticating && styles.submitDisabled]}
-              >
-                <Text style={styles.secondaryAuthButtonText}>Create account</Text>
+                onPress={() => {
+                  void handleAuthentication("signup");
+                }}
+                style={[
+                  styles.authButton,
+                  styles.secondaryAuthButton,
+                  authenticating && styles.submitDisabled
+                ]}>
+                <Text style={styles.secondaryAuthButtonText}>
+                  Create account
+                </Text>
               </Pressable>
             </View>
           </View>
         ) : bathroom.reviewedToday ? (
           <View style={styles.alreadyReviewed}>
-            <MaterialCommunityIcons name="check-circle-outline" size={19} color="#16845D" />
+            <MaterialCommunityIcons
+              name="check-circle-outline"
+              size={19}
+              color="#16845D"
+            />
             <Text style={styles.alreadyReviewedText}>
-              You&apos;ve submitted today&apos;s review for this bathroom.
+              You&apos;ve submitted today&apos;s review for this
+              bathroom.
             </Text>
           </View>
         ) : (
           <View style={styles.form}>
-            <Text style={styles.formTitle}>Rate cleanliness</Text>
+            <Text style={styles.formTitle}>
+              Rate cleanliness
+            </Text>
             <View style={styles.stars}>
               {cleanlinessOptions.map((value) => (
                 <Pressable
                   key={value}
                   onPress={() => setCleanliness(value)}
                   accessibilityRole="radio"
-                  accessibilityState={{ selected: cleanliness === value }}
+                  accessibilityState={{
+                    selected: cleanliness === value
+                  }}
                   accessibilityLabel={`${value} out of 5 cleanliness`}
-                  style={styles.starButton}
-                >
+                  style={styles.starButton}>
                   <MaterialCommunityIcons
-                    name={cleanliness !== null && value <= cleanliness ? 'star' : 'star-outline'}
+                    name={
+                      cleanliness !== null &&
+                      value <= cleanliness
+                        ? "star"
+                        : "star-outline"
+                    }
                     size={30}
-                    color={cleanliness !== null && value <= cleanliness ? '#E89A18' : '#C2CAD4'}
+                    color={
+                      cleanliness !== null &&
+                      value <= cleanliness
+                        ? "#E89A18"
+                        : "#C2CAD4"
+                    }
                   />
                 </Pressable>
               ))}
               <Text style={styles.ratingHint}>
-                {cleanliness === null ? 'Tap a star' : `${cleanliness}/5`}
+                {cleanliness === null
+                  ? "Tap a star"
+                  : `${cleanliness}/5`}
               </Text>
             </View>
 
-            <Text style={[styles.formTitle, styles.busynessHeading]}>Report busyness</Text>
+            <Text
+              style={[
+                styles.formTitle,
+                styles.busynessHeading
+              ]}>
+              Report busyness
+            </Text>
             <View style={styles.busynessOptions}>
               {busynessOptions.map((option) => (
                 <Pressable
                   key={option}
                   accessibilityRole="radio"
-                  accessibilityState={{ selected: busyness === option }}
+                  accessibilityState={{
+                    selected: busyness === option
+                  }}
                   accessibilityLabel={`${option} busyness`}
                   onPress={() => setBusyness(option)}
                   style={[
                     styles.busynessOption,
-                    busyness === option && styles.busynessSelected,
-                  ]}
-                >
+                    busyness === option &&
+                      styles.busynessSelected
+                  ]}>
                   <Text
                     style={[
                       styles.busynessOptionText,
-                      busyness === option && styles.busynessSelectedText,
-                    ]}
-                  >
+                      busyness === option &&
+                        styles.busynessSelectedText
+                    ]}>
                     {option}
                   </Text>
                 </Pressable>
               ))}
             </View>
             <Text style={styles.formNote}>
-              Reports are anonymous and limited to one per bathroom each calendar day on this
-              installation.
+              Reports are anonymous and limited to one per
+              bathroom each calendar day on this installation.
             </Text>
             {cleanliness === null || busyness === null ? (
-              <Text style={styles.sectionNote}>Choose a cleanliness rating and busyness level to submit.</Text>
+              <Text style={styles.sectionNote}>
+                Choose a cleanliness rating and busyness level
+                to submit.
+              </Text>
             ) : null}
           </View>
         )}
 
-        {error ? <Text accessibilityRole="alert" style={styles.errorText}>{error}</Text> : null}
+        {error ? (
+          <Text
+            accessibilityRole="alert"
+            style={styles.errorText}>
+            {error}
+          </Text>
+        ) : null}
         {successMessage ? (
-          <Text accessibilityRole="alert" style={styles.successText}>{successMessage}</Text>
+          <Text
+            accessibilityRole="alert"
+            style={styles.successText}>
+            {successMessage}
+          </Text>
         ) : null}
         {!bathroom.reviewedToday ? (
           <Pressable
             accessibilityRole="button"
-            disabled={cleanliness === null || busyness === null || submitting}
-            onPress={() => { void handleSubmit(); }}
+            disabled={
+              cleanliness === null ||
+              busyness === null ||
+              submitting
+            }
+            onPress={() => {
+              void handleSubmit();
+            }}
             style={[
               styles.submitButton,
-              (cleanliness === null || busyness === null || submitting) && styles.submitDisabled,
-            ]}
-          >
-            {submitting
-              ? <ActivityIndicator color="#fff" />
-              : <Text style={styles.submitText}>Submit review</Text>}
+              (cleanliness === null ||
+                busyness === null ||
+                submitting) &&
+                styles.submitDisabled
+            ]}>
+            {submitting ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.submitText}>
+                Submit review
+              </Text>
+            )}
           </Pressable>
         ) : null}
         <Text style={styles.privacyNote}>
-          No account needed. One review per installation per bathroom per LA calendar day; this
-          limits repeats, but can&apos;t guarantee one review per person.
+          No account needed. One review per installation per
+          bathroom per LA calendar day; this limits repeats, but
+          can&apos;t guarantee one review per person.
         </Text>
 
         <MaintenanceReportsSection
@@ -543,160 +806,350 @@ export function BathroomDetailsScreen({
 
 const styles = StyleSheet.create({
   sheetContent: { paddingBottom: 32 },
-  actionRow: { flexDirection: 'row', gap: 10, marginTop: 4 },
+  actionRow: { flexDirection: "row", gap: 10, marginTop: 4 },
   primaryAction: {
-    flex: 1, minHeight: 46, borderRadius: 12, backgroundColor: '#3478F6',
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7,
+    flex: 1,
+    minHeight: 46,
+    borderRadius: 12,
+    backgroundColor: "#3478F6",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7
   },
-  primaryActionText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  primaryActionText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "700"
+  },
   secondaryAction: {
-    minHeight: 46, paddingHorizontal: 18, borderRadius: 12, backgroundColor: '#EEF3FB',
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+    minHeight: 46,
+    paddingHorizontal: 18,
+    borderRadius: 12,
+    backgroundColor: "#EEF3FB",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6
   },
-  secondaryActionText: { color: '#225CC2', fontSize: 16, fontWeight: '700' },
-  routeSummary: { marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: '#F3F6FA', gap: 4 },
-  routeSummaryHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
+  secondaryActionText: {
+    color: "#225CC2",
+    fontSize: 16,
+    fontWeight: "700"
+  },
+  routeSummary: {
+    marginTop: 12,
+    padding: 12,
+    borderRadius: 12,
+    backgroundColor: "#F3F6FA",
+    gap: 4
+  },
+  routeSummaryHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 4
+  },
   goButton: {
-    minHeight: 46, borderRadius: 12, backgroundColor: '#16A34A',
-    alignItems: 'center', justifyContent: 'center', marginVertical: 6,
+    minHeight: 46,
+    borderRadius: 12,
+    backgroundColor: "#16A34A",
+    alignItems: "center",
+    justifyContent: "center",
+    marginVertical: 6
   },
-  goText: { color: '#fff', fontSize: 18, fontWeight: '800' },
-  routeSummaryTitle: { color: '#101828', fontSize: 15, fontWeight: '700' },
-  endRouteText: { color: '#B42318', fontSize: 14, fontWeight: '600' },
+  goText: { color: "#fff", fontSize: 18, fontWeight: "800" },
+  routeSummaryTitle: {
+    color: "#101828",
+    fontSize: 15,
+    fontWeight: "700"
+  },
+  endRouteText: {
+    color: "#B42318",
+    fontSize: 14,
+    fontWeight: "600"
+  },
   infoStrip: {
-    flexDirection: 'row', marginTop: 14, paddingVertical: 10,
-    borderTopWidth: 1, borderBottomWidth: 1, borderColor: '#EAECF0',
+    flexDirection: "row",
+    marginTop: 14,
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: "#EAECF0"
   },
   infoCell: { flex: 1, paddingHorizontal: 6 },
-  infoCellDivider: { borderLeftWidth: 1, borderLeftColor: '#EAECF0' },
-  infoLabel: { color: '#667085', fontSize: 10, fontWeight: '700', letterSpacing: 0.4 },
-  infoValue: { color: '#101828', fontSize: 14, fontWeight: '600', marginTop: 3 },
-  screen: { flex: 1, backgroundColor: '#fff' },
+  infoCellDivider: {
+    borderLeftWidth: 1,
+    borderLeftColor: "#EAECF0"
+  },
+  infoLabel: {
+    color: "#667085",
+    fontSize: 10,
+    fontWeight: "700",
+    letterSpacing: 0.4
+  },
+  infoValue: {
+    color: "#101828",
+    fontSize: 14,
+    fontWeight: "600",
+    marginTop: 3
+  },
+  screen: { flex: 1, backgroundColor: "#fff" },
   navigation: {
     height: 54,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: 16,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E4E7EC',
+    borderBottomColor: "#E4E7EC"
   },
-  backButton: { flexDirection: 'row', alignItems: 'center', gap: 7, alignSelf: 'flex-start', padding: 6 },
-  backText: { color: '#475467', fontSize: 14, fontWeight: '600' },
+  backButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    alignSelf: "flex-start",
+    padding: 6
+  },
+  backText: {
+    color: "#475467",
+    fontSize: 14,
+    fontWeight: "600"
+  },
   pressed: { opacity: 0.7 },
   scroll: { flex: 1 },
-  content: { paddingHorizontal: 22, paddingTop: 22, paddingBottom: 28 },
-  kicker: { color: '#667085', fontSize: 12, fontWeight: '800', letterSpacing: 1 },
-  title: { color: '#17212F', fontSize: 28, fontWeight: '700', marginTop: 8 },
-  building: { color: '#667085', fontSize: 17, marginTop: 3 },
+  content: {
+    paddingHorizontal: 22,
+    paddingTop: 22,
+    paddingBottom: 28
+  },
+  kicker: {
+    color: "#667085",
+    fontSize: 12,
+    fontWeight: "800",
+    letterSpacing: 1
+  },
+  title: {
+    color: "#17212F",
+    fontSize: 28,
+    fontWeight: "700",
+    marginTop: 8
+  },
+  building: { color: "#667085", fontSize: 17, marginTop: 3 },
   demoLabel: {
-    alignSelf: 'flex-start',
-    color: '#8C5B0B',
-    backgroundColor: '#FFF4D8',
+    alignSelf: "flex-start",
+    color: "#8C5B0B",
+    backgroundColor: "#FFF4D8",
     paddingHorizontal: 9,
     paddingVertical: 6,
     borderRadius: 8,
     fontSize: 12,
-    fontWeight: '800',
+    fontWeight: "800",
     letterSpacing: 0.35,
-    marginTop: 14,
+    marginTop: 14
   },
   summaryRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginTop: 20,
     paddingVertical: 16,
     paddingHorizontal: 12,
-    backgroundColor: '#F6F8FB',
-    borderRadius: 14,
+    backgroundColor: "#F6F8FB",
+    borderRadius: 14
   },
-  summaryCell: { flex: 1, alignItems: 'center', gap: 4 },
-  summaryValueRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  summaryValue: { color: '#263244', fontSize: 19, fontWeight: '700' },
-  summaryCaption: { color: '#667085', fontSize: 13 },
-  summaryDivider: { width: 1, backgroundColor: '#E2E7EF', marginHorizontal: 8 },
-  busynessValue: { color: '#263244', fontSize: 15, fontWeight: '700', marginVertical: 2 },
-  freshness: { color: '#475467', fontSize: 14, marginTop: 12, lineHeight: 20 },
+  summaryCell: { flex: 1, alignItems: "center", gap: 4 },
+  summaryValueRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4
+  },
+  summaryValue: {
+    color: "#263244",
+    fontSize: 19,
+    fontWeight: "700"
+  },
+  summaryCaption: { color: "#667085", fontSize: 13 },
+  summaryDivider: {
+    width: 1,
+    backgroundColor: "#E2E7EF",
+    marginHorizontal: 8
+  },
+  busynessValue: {
+    color: "#263244",
+    fontSize: 15,
+    fontWeight: "700",
+    marginVertical: 2
+  },
+  freshness: {
+    color: "#475467",
+    fontSize: 14,
+    marginTop: 12,
+    lineHeight: 20
+  },
   alreadyReviewed: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
-    backgroundColor: '#EAF8F1',
+    backgroundColor: "#EAF8F1",
     padding: 12,
     borderRadius: 12,
-    marginTop: 20,
+    marginTop: 20
   },
-  alreadyReviewedText: { flex: 1, color: '#126B4B', fontSize: 15, lineHeight: 21 },
+  alreadyReviewedText: {
+    flex: 1,
+    color: "#126B4B",
+    fontSize: 15,
+    lineHeight: 21
+  },
   form: { marginTop: 24 },
-  formTitle: { color: '#253143', fontSize: 16, fontWeight: '700' },
+  formTitle: {
+    color: "#253143",
+    fontSize: 16,
+    fontWeight: "700"
+  },
   authInput: {
     borderWidth: 1,
-    borderColor: '#D0D5DD',
+    borderColor: "#D0D5DD",
     borderRadius: 8,
-    color: '#17212F',
+    color: "#17212F",
     fontSize: 16,
     marginTop: 12,
     paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingVertical: 10
   },
-  authActions: { flexDirection: 'row', gap: 10, marginTop: 12 },
-  authButton: { backgroundColor: '#225CC2', borderRadius: 8, paddingHorizontal: 14, paddingVertical: 10 },
-  authButtonText: { color: '#fff', fontWeight: '700' },
-  secondaryAuthButton: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#225CC2' },
-  secondaryAuthButtonText: { color: '#225CC2', fontWeight: '700' },
-  stars: { flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 4 },
+  authActions: { flexDirection: "row", gap: 10, marginTop: 12 },
+  authButton: {
+    backgroundColor: "#225CC2",
+    borderRadius: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 10
+  },
+  authButtonText: { color: "#fff", fontWeight: "700" },
+  secondaryAuthButton: {
+    backgroundColor: "#fff",
+    borderWidth: 1,
+    borderColor: "#225CC2"
+  },
+  secondaryAuthButtonText: {
+    color: "#225CC2",
+    fontWeight: "700"
+  },
+  stars: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 10,
+    gap: 4
+  },
   starButton: { padding: 3 },
-  ratingHint: { color: '#667085', fontSize: 14, marginLeft: 8 },
+  ratingHint: { color: "#667085", fontSize: 14, marginLeft: 8 },
   busynessHeading: { marginTop: 24 },
-  busynessOptions: { flexDirection: 'row', gap: 9, marginTop: 10 },
+  busynessOptions: {
+    flexDirection: "row",
+    gap: 9,
+    marginTop: 10
+  },
   busynessOption: {
     minWidth: 74,
-    alignItems: 'center',
+    alignItems: "center",
     borderWidth: 1,
-    borderColor: '#D5DCE6',
+    borderColor: "#D5DCE6",
     borderRadius: 18,
     paddingHorizontal: 15,
-    paddingVertical: 9,
+    paddingVertical: 9
   },
-  busynessSelected: { backgroundColor: '#EAF1FF', borderColor: '#3478F6' },
-  busynessOptionText: { color: '#475467', fontSize: 14, fontWeight: '600' },
-  busynessSelectedText: { color: '#225CC2' },
-  formNote: { color: '#667085', fontSize: 13, lineHeight: 19, marginTop: 16 },
-  errorText: { color: '#B42318', fontSize: 14, lineHeight: 20, marginTop: 14 },
-  successText: { color: '#126B4B', fontSize: 14, lineHeight: 20, marginTop: 14 },
-  sectionNote: { color: '#667085', fontSize: 13, lineHeight: 19, marginTop: 5 },
+  busynessSelected: {
+    backgroundColor: "#EAF1FF",
+    borderColor: "#3478F6"
+  },
+  busynessOptionText: {
+    color: "#475467",
+    fontSize: 14,
+    fontWeight: "600"
+  },
+  busynessSelectedText: { color: "#225CC2" },
+  formNote: {
+    color: "#667085",
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 16
+  },
+  errorText: {
+    color: "#B42318",
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: 14
+  },
+  successText: {
+    color: "#126B4B",
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: 14
+  },
+  sectionNote: {
+    color: "#667085",
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 5
+  },
   submitButton: {
     minHeight: 48,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#3478F6',
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#3478F6",
     borderRadius: 14,
-    marginTop: 22,
+    marginTop: 22
   },
   submitDisabled: { opacity: 0.48 },
-  submitText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  privacyNote: { color: '#667085', fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 15 },
+  submitText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "700"
+  },
+  privacyNote: {
+    color: "#667085",
+    fontSize: 12,
+    lineHeight: 18,
+    textAlign: "center",
+    marginTop: 15
+  },
   routeLoading: { marginTop: 14 },
-  routeModal: { flex: 1, backgroundColor: '#fff' },
+  routeModal: { flex: 1, backgroundColor: "#fff" },
   routeModalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 18,
     paddingTop: 58,
     paddingBottom: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E4E7EC',
+    borderBottomColor: "#E4E7EC"
   },
-  routeModalTitle: { color: '#17212F', fontSize: 20, fontWeight: '700' },
-  routeModalSubtitle: { color: '#667085', fontSize: 14, marginTop: 3 },
+  routeModalTitle: {
+    color: "#17212F",
+    fontSize: 20,
+    fontWeight: "700"
+  },
+  routeModalSubtitle: {
+    color: "#667085",
+    fontSize: 14,
+    marginTop: 3
+  },
   cancelRouteButton: {
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: '#D0D5DD',
+    borderColor: "#D0D5DD",
     borderRadius: 9,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff"
   },
-  cancelRouteText: { color: '#475467', fontSize: 14, fontWeight: '700' },
+  cancelRouteText: {
+    color: "#475467",
+    fontSize: 14,
+    fontWeight: "700"
+  },
   routeFullMap: { flex: 1, minHeight: 320 },
   routeInstructions: { padding: 18, paddingBottom: 28 },
-  routeInstruction: { color: '#475467', fontSize: 13, lineHeight: 19, marginTop: 6 },
+  routeInstruction: {
+    color: "#475467",
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 6
+  }
 });

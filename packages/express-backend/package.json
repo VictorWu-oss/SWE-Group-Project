@@ -9,7 +9,8 @@
     "seed": "node --env-file-if-exists=.env scripts/seed.js",
     "test": "node --test",
     "test:unit": "node --test tests/reviewService.test.js tests/maintenanceService.test.js tests/hours.test.js",
-    "test:system": "node --test tests/api.test.js tests/authApi.test.js tests/directoryApi.test.js tests/discoveryApi.test.js tests/maintenanceApi.test.js tests/routingApi.test.js"
+    "test:system": "node --test tests/api.test.js tests/authApi.test.js tests/directoryApi.test.js tests/discoveryApi.test.js tests/maintenanceApi.test.js tests/routingApi.test.js",
+    "lint": "eslint . && prettier --check . --ignore-path ../../.prettierignore"
   },
   "author": "",
   "license": "ISC",
@@ -23,6 +24,7 @@
     "@eslint/compat": "^2.1.1",
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.11.0"
+    "eslint": "^10.11.0",
+    "globals": "^17.15.0"
   }
 }

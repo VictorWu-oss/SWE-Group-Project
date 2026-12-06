@@ -5,20 +5,23 @@ import type {
   MaintenanceCategory,
   MaintenanceReport,
   MaintenanceReportStatus,
-  Coordinates,
-} from './types';
-import { parseBathroom } from './types';
-import { resolveApiUrl } from './apiUrl';
-import { parseRouteSteps, type RouteStep } from '../navigation/progress';
-import { Platform } from 'react-native';
+  Coordinates
+} from "./types";
+import { parseBathroom } from "./types";
+import { resolveApiUrl } from "./apiUrl";
+import {
+  parseRouteSteps,
+  type RouteStep
+} from "../navigation/progress";
+import { Platform } from "react-native";
 import {
   ApiError,
   apiHttpError,
   apiInvalidResponseError,
   apiTimeoutError,
-  apiUnreachableError,
-} from './apiErrors';
-export { ApiError } from './apiErrors';
+  apiUnreachableError
+} from "./apiErrors";
+export { ApiError } from "./apiErrors";
 
 export type WalkingRoute = {
   coordinates: Coordinates[];
@@ -28,13 +31,25 @@ export type WalkingRoute = {
   steps: RouteStep[];
 };
 
-const API_URL = resolveApiUrl(Platform.OS, process.env.EXPO_PUBLIC_API_URL);
+const API_URL = resolveApiUrl(
+  Platform.OS,
+  process.env.EXPO_PUBLIC_API_URL
+);
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+function isRecord(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
 }
 
-async function request(path: string, options?: RequestInit): Promise<unknown> {
+async function request(
+  path: string,
+  options?: RequestInit
+): Promise<unknown> {
   let response: Response;
   const endpoint = `${API_URL}${path}`;
   const controller = new AbortController();
@@ -43,13 +58,21 @@ async function request(path: string, options?: RequestInit): Promise<unknown> {
     response = await fetch(endpoint, {
       ...options,
       signal: options?.signal || controller.signal,
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...options?.headers },
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        ...options?.headers
+      }
     });
   } catch (error) {
-    if (error instanceof DOMException && error.name === 'AbortError') {
+    if (
+      error instanceof DOMException &&
+      error.name === "AbortError"
+    ) {
       throw apiTimeoutError(API_URL, endpoint);
     }
-    const detail = error instanceof Error ? ` ${error.message}` : '';
+    const detail =
+      error instanceof Error ? ` ${error.message}` : "";
     throw apiUnreachableError(API_URL, endpoint, detail);
   } finally {
     clearTimeout(timeout);
@@ -60,15 +83,19 @@ async function request(path: string, options?: RequestInit): Promise<unknown> {
     body = await response.json();
   } catch {
     if (response.ok) {
-      throw apiInvalidResponseError('Bathroom service returned an invalid response.', response.status);
+      throw apiInvalidResponseError(
+        "Bathroom service returned an invalid response.",
+        response.status
+      );
     }
     body = null;
   }
 
   if (!response.ok) {
-    const message = isRecord(body) && typeof body.error === 'string'
-      ? body.error
-      : `Bathroom service request failed (${response.status}).`;
+    const message =
+      isRecord(body) && typeof body.error === "string"
+        ? body.error
+        : `Bathroom service request failed (${response.status}).`;
     throw apiHttpError(message, response.status, endpoint);
   }
 
@@ -77,60 +104,76 @@ async function request(path: string, options?: RequestInit): Promise<unknown> {
 
 function responseField(body: unknown, field: string): unknown {
   if (!isRecord(body) || !(field in body)) {
-    throw apiInvalidResponseError('Bathroom service returned an invalid response.');
+    throw apiInvalidResponseError(
+      "Bathroom service returned an invalid response."
+    );
   }
   return body[field];
 }
 
 function parseWalkingRoute(value: unknown): WalkingRoute {
-  if (!isRecord(value)
-    || !Array.isArray(value.coordinates)
-    || !value.coordinates.every((coordinate) => isRecord(coordinate)
-      && typeof coordinate.latitude === 'number'
-      && typeof coordinate.longitude === 'number')
-    || typeof value.distanceMeters !== 'number'
-    || typeof value.durationSeconds !== 'number'
-    || !Array.isArray(value.instructions)
-    || !value.instructions.every((instruction) => typeof instruction === 'string')) {
-    throw apiInvalidResponseError('Route service returned an invalid walking route.');
+  if (
+    !isRecord(value) ||
+    !Array.isArray(value.coordinates) ||
+    !value.coordinates.every(
+      (coordinate) =>
+        isRecord(coordinate) &&
+        typeof coordinate.latitude === "number" &&
+        typeof coordinate.longitude === "number"
+    ) ||
+    typeof value.distanceMeters !== "number" ||
+    typeof value.durationSeconds !== "number" ||
+    !Array.isArray(value.instructions) ||
+    !value.instructions.every(
+      (instruction) => typeof instruction === "string"
+    )
+  ) {
+    throw apiInvalidResponseError(
+      "Route service returned an invalid walking route."
+    );
   }
-  return { ...(value as Omit<WalkingRoute, 'steps'>), steps: parseRouteSteps(value.steps) };
+  return {
+    ...(value as Omit<WalkingRoute, "steps">),
+    steps: parseRouteSteps(value.steps)
+  };
 }
 
 export async function fetchWalkingRoute(
   origin: Coordinates,
-  destination: Coordinates,
+  destination: Coordinates
 ): Promise<WalkingRoute> {
-  const body = await request('/routes/walking', {
-    method: 'POST',
-    body: JSON.stringify({ origin, destination }),
+  const body = await request("/routes/walking", {
+    method: "POST",
+    body: JSON.stringify({ origin, destination })
   });
-  return parseWalkingRoute(responseField(body, 'route'));
+  return parseWalkingRoute(responseField(body, "route"));
 }
 
 export async function fetchBathrooms(
   installationId: string,
-  search = '',
+  search = ""
 ): Promise<Bathroom[]> {
   const query = new URLSearchParams({ installationId });
-  if (search.trim()) query.set('search', search.trim());
+  if (search.trim()) query.set("search", search.trim());
   const body = await request(`/bathrooms?${query.toString()}`);
-  const value = responseField(body, 'bathrooms');
+  const value = responseField(body, "bathrooms");
   if (!Array.isArray(value)) {
-    throw apiInvalidResponseError('Bathroom service returned an invalid bathroom list.');
+    throw apiInvalidResponseError(
+      "Bathroom service returned an invalid bathroom list."
+    );
   }
   return value.map(parseBathroom);
 }
 
 export async function fetchBathroom(
   bathroomId: string,
-  installationId: string,
+  installationId: string
 ): Promise<Bathroom> {
   const query = new URLSearchParams({ installationId });
   const body = await request(
-    `/bathrooms/${encodeURIComponent(bathroomId)}?${query.toString()}`,
+    `/bathrooms/${encodeURIComponent(bathroomId)}?${query.toString()}`
   );
-  return parseBathroom(responseField(body, 'bathroom'));
+  return parseBathroom(responseField(body, "bathroom"));
 }
 
 export async function submitBathroomReview(
@@ -138,60 +181,85 @@ export async function submitBathroomReview(
   installationId: string,
   cleanliness: CleanlinessRating,
   busyness: Busyness,
-  accessToken: string,
+  accessToken: string
 ): Promise<Bathroom> {
   const body = await request(
     `/bathrooms/${encodeURIComponent(bathroomId)}/reviews`,
     {
-      method: 'POST',
+      method: "POST",
       headers: { Authorization: `Bearer ${accessToken}` },
-      body: JSON.stringify({ installationId, cleanliness, busyness }),
-    },
+      body: JSON.stringify({
+        installationId,
+        cleanliness,
+        busyness
+      })
+    }
   );
-  return parseBathroom(responseField(body, 'bathroom'));
+  return parseBathroom(responseField(body, "bathroom"));
 }
 
 function parseAccessToken(value: unknown): string {
-  const token = responseField(value, 'token');
-  if (typeof token !== 'string' || !token) {
-    throw apiInvalidResponseError('Bathroom service returned an invalid sign-in response.');
+  const token = responseField(value, "token");
+  if (typeof token !== "string" || !token) {
+    throw apiInvalidResponseError(
+      "Bathroom service returned an invalid sign-in response."
+    );
   }
   return token;
 }
 
-export async function signIn(username: string, password: string): Promise<string> {
-  const body = await request('/auth/login', {
-    method: 'POST',
-    body: JSON.stringify({ username, password }),
+export async function signIn(
+  username: string,
+  password: string
+): Promise<string> {
+  const body = await request("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ username, password })
   });
   return parseAccessToken(body);
 }
 
-export async function signUp(username: string, password: string): Promise<string> {
-  const body = await request('/auth/signup', {
-    method: 'POST',
-    body: JSON.stringify({ username, password }),
+export async function signUp(
+  username: string,
+  password: string
+): Promise<string> {
+  const body = await request("/auth/signup", {
+    method: "POST",
+    body: JSON.stringify({ username, password })
   });
   return parseAccessToken(body);
 }
 
-function parseMaintenanceReport(value: unknown): MaintenanceReport {
+function parseMaintenanceReport(
+  value: unknown
+): MaintenanceReport {
   if (
-    !isRecord(value)
-    || typeof value.id !== 'number'
-    || !Number.isInteger(value.id)
-    || typeof value.bathroomId !== 'string'
-    || typeof value.category !== 'string'
-    || !['cleanliness', 'supplies', 'fixture', 'accessibility', 'safety', 'other'].includes(value.category)
-    || typeof value.description !== 'string'
-    || typeof value.status !== 'string'
-    || !['open', 'in_progress', 'resolved', 'dismissed'].includes(value.status)
-    || typeof value.createdAt !== 'string'
-    || Number.isNaN(Date.parse(value.createdAt))
-    || typeof value.updatedAt !== 'string'
-    || Number.isNaN(Date.parse(value.updatedAt))
+    !isRecord(value) ||
+    typeof value.id !== "number" ||
+    !Number.isInteger(value.id) ||
+    typeof value.bathroomId !== "string" ||
+    typeof value.category !== "string" ||
+    ![
+      "cleanliness",
+      "supplies",
+      "fixture",
+      "accessibility",
+      "safety",
+      "other"
+    ].includes(value.category) ||
+    typeof value.description !== "string" ||
+    typeof value.status !== "string" ||
+    !["open", "in_progress", "resolved", "dismissed"].includes(
+      value.status
+    ) ||
+    typeof value.createdAt !== "string" ||
+    Number.isNaN(Date.parse(value.createdAt)) ||
+    typeof value.updatedAt !== "string" ||
+    Number.isNaN(Date.parse(value.updatedAt))
   ) {
-    throw apiInvalidResponseError('Bathroom service returned an invalid maintenance report.');
+    throw apiInvalidResponseError(
+      "Bathroom service returned an invalid maintenance report."
+    );
   }
   return {
     id: value.id,
@@ -200,17 +268,21 @@ function parseMaintenanceReport(value: unknown): MaintenanceReport {
     description: value.description,
     status: value.status as MaintenanceReportStatus,
     createdAt: value.createdAt,
-    updatedAt: value.updatedAt,
+    updatedAt: value.updatedAt
   };
 }
 
-export async function fetchMaintenanceReports(bathroomId: string): Promise<MaintenanceReport[]> {
+export async function fetchMaintenanceReports(
+  bathroomId: string
+): Promise<MaintenanceReport[]> {
   const body = await request(
-    `/bathrooms/${encodeURIComponent(bathroomId)}/maintenance-reports`,
+    `/bathrooms/${encodeURIComponent(bathroomId)}/maintenance-reports`
   );
-  const reports = responseField(body, 'reports');
+  const reports = responseField(body, "reports");
   if (!Array.isArray(reports)) {
-    throw apiInvalidResponseError('Bathroom service returned an invalid maintenance report list.');
+    throw apiInvalidResponseError(
+      "Bathroom service returned an invalid maintenance report list."
+    );
   }
   return reports.map(parseMaintenanceReport);
 }
@@ -219,14 +291,18 @@ export async function submitMaintenanceReport(
   bathroomId: string,
   installationId: string,
   category: MaintenanceCategory,
-  description: string,
+  description: string
 ): Promise<MaintenanceReport> {
   const body = await request(
     `/bathrooms/${encodeURIComponent(bathroomId)}/maintenance-reports`,
     {
-      method: 'POST',
-      body: JSON.stringify({ installationId, category, description }),
-    },
+      method: "POST",
+      body: JSON.stringify({
+        installationId,
+        category,
+        description
+      })
+    }
   );
-  return parseMaintenanceReport(responseField(body, 'report'));
+  return parseMaintenanceReport(responseField(body, "report"));
 }

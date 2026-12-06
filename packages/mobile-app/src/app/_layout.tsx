@@ -1,7 +1,7 @@
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { AppProvider } from '../main/AppProvider';
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { AppProvider } from "../main/AppProvider";
 
 export default function RootLayout() {
   return (
@@ -11,13 +11,15 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: '#F3F6FA' },
-          }}
-        >
+            contentStyle: { backgroundColor: "#F3F6FA" }
+          }}>
           <Stack.Screen name="index" />
           <Stack.Screen
             name="bathroom/[id]"
-            options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+            options={{
+              presentation: "modal",
+              animation: "slide_from_bottom"
+            }}
           />
         </Stack>
       </AppProvider>

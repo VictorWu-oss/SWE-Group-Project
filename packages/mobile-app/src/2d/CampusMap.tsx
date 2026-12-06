@@ -1,10 +1,29 @@
-import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
-import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import type { Bathroom, Coordinates } from '../main/types';
 import {
-  getBathroomMapLocation, makeMapHtml, parseMapMessage, webMapFrameProps, MAP_PAGE_BASE_URL,
-} from './mapPage';
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentRef
+} from "react";
+import {
+  ActivityIndicator,
+  Platform,
+  StyleSheet,
+  Text,
+  View
+} from "react-native";
+import {
+  WebView,
+  type WebViewMessageEvent
+} from "react-native-webview";
+import type { Bathroom, Coordinates } from "../main/types";
+import {
+  getBathroomMapLocation,
+  makeMapHtml,
+  parseMapMessage,
+  webMapFrameProps,
+  MAP_PAGE_BASE_URL
+} from "./mapPage";
 
 export { getBathroomMapLocation };
 
@@ -26,18 +45,38 @@ type Props = {
 };
 
 export function CampusMap({
-  bathrooms, location, selectedBathroomId, routeCoordinates, onSelectBathroom,
-  navigation = null, onUserPan,
+  bathrooms,
+  location,
+  selectedBathroomId,
+  routeCoordinates,
+  onSelectBathroom,
+  navigation = null,
+  onUserPan
 }: Props) {
   const [mapError, setMapError] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  const webViewRef = useRef<ComponentRef<typeof WebView> | null>(null);
+  const webViewRef = useRef<ComponentRef<
+    typeof WebView
+  > | null>(null);
   const navigating = navigation !== null;
   // While navigating, location changes go through live updates, not a rebuild.
   const pageLocation = navigating ? null : location;
   const html = useMemo(
-    () => makeMapHtml(bathrooms, pageLocation, selectedBathroomId, routeCoordinates, { navigation: navigating }),
-    [bathrooms, pageLocation, selectedBathroomId, routeCoordinates, navigating],
+    () =>
+      makeMapHtml(
+        bathrooms,
+        pageLocation,
+        selectedBathroomId,
+        routeCoordinates,
+        { navigation: navigating }
+      ),
+    [
+      bathrooms,
+      pageLocation,
+      selectedBathroomId,
+      routeCoordinates,
+      navigating
+    ]
   );
   const latestNavigation = useRef(navigation);
   latestNavigation.current = navigation;
@@ -45,45 +84,73 @@ export function CampusMap({
   function sendNavigation() {
     const update = latestNavigation.current;
     if (!update) return;
-    const message = JSON.stringify({ type: 'navigation', ...update });
-    if (Platform.OS === 'web') iframeRef.current?.contentWindow?.postMessage(message, '*');
-    else webViewRef.current?.injectJavaScript(`window.__ttNav && window.__ttNav(${message}); true;`);
+    const message = JSON.stringify({
+      type: "navigation",
+      ...update
+    });
+    if (Platform.OS === "web")
+      iframeRef.current?.contentWindow?.postMessage(
+        message,
+        "*"
+      );
+    else
+      webViewRef.current?.injectJavaScript(
+        `window.__ttNav && window.__ttNav(${message}); true;`
+      );
   }
 
   useEffect(() => {
     sendNavigation();
-  }, [navigation?.location.latitude, navigation?.location.longitude, navigation?.heading,
-    navigation?.follow, navigation?.headingUp, html]);
+  }, [
+    navigation?.location.latitude,
+    navigation?.location.longitude,
+    navigation?.heading,
+    navigation?.follow,
+    navigation?.headingUp,
+    html
+  ]);
 
   // Web: the map page runs in an iframe and posts to this window. Only accept
   // messages from that iframe so other frames or extensions can't select pins.
   useEffect(() => {
-    if (Platform.OS !== 'web') return undefined;
+    if (Platform.OS !== "web") return undefined;
     function handleWindowMessage(event: MessageEvent) {
       const frameWindow = iframeRef.current?.contentWindow;
       if (!frameWindow || event.source !== frameWindow) return;
       const message = parseMapMessage(event.data);
-      if (message?.type === 'select') onSelectBathroom(message.id);
-      else if (message?.type === 'error') setMapError(true);
-      else if (message?.type === 'userpan') onUserPan?.();
+      if (message?.type === "select")
+        onSelectBathroom(message.id);
+      else if (message?.type === "error") setMapError(true);
+      else if (message?.type === "userpan") onUserPan?.();
     }
-    window.addEventListener('message', handleWindowMessage);
-    return () => window.removeEventListener('message', handleWindowMessage);
+    window.addEventListener("message", handleWindowMessage);
+    return () =>
+      window.removeEventListener(
+        "message",
+        handleWindowMessage
+      );
   }, [onSelectBathroom, onUserPan]);
 
   const mapErrorCard = mapError ? (
     <View style={styles.mapError}>
-      <Text style={styles.mapErrorTitle}>Map tiles could not be loaded</Text>
+      <Text style={styles.mapErrorTitle}>
+        Map tiles could not be loaded
+      </Text>
       <Text style={styles.mapErrorText}>
-        Check your internet connection. Bathroom search and the list remain available.
+        Check your internet connection. Bathroom search and the
+        list remain available.
       </Text>
     </View>
   ) : null;
 
-  if (Platform.OS === 'web') {
+  if (Platform.OS === "web") {
     return (
       <View style={styles.mapFrame}>
-        <iframe ref={iframeRef} {...webMapFrameProps(html)} onLoad={sendNavigation} />
+        <iframe
+          ref={iframeRef}
+          {...webMapFrameProps(html)}
+          onLoad={sendNavigation}
+        />
         {mapErrorCard}
       </View>
     );
@@ -91,9 +158,10 @@ export function CampusMap({
 
   function handleMessage(event: WebViewMessageEvent) {
     const message = parseMapMessage(event.nativeEvent.data);
-    if (message?.type === 'select') onSelectBathroom(message.id);
-    else if (message?.type === 'error') setMapError(true);
-    else if (message?.type === 'userpan') onUserPan?.();
+    if (message?.type === "select")
+      onSelectBathroom(message.id);
+    else if (message?.type === "error") setMapError(true);
+    else if (message?.type === "userpan") onUserPan?.();
   }
 
   return (
@@ -103,12 +171,17 @@ export function CampusMap({
         onLoadEnd={sendNavigation}
         source={{ html, baseUrl: MAP_PAGE_BASE_URL }}
         applicationNameForUserAgent="ToiletTracker/1.0 (Cal Poly campus restroom finder)"
-        originWhitelist={['*']}
+        originWhitelist={["*"]}
         javaScriptEnabled
         domStorageEnabled
         onMessage={handleMessage}
         startInLoadingState
-        renderLoading={() => <ActivityIndicator style={styles.loading} color="#3478F6" />}
+        renderLoading={() => (
+          <ActivityIndicator
+            style={styles.loading}
+            color="#3478F6"
+          />
+        )}
         style={styles.webView}
       />
       {mapErrorCard}
@@ -117,18 +190,36 @@ export function CampusMap({
 }
 
 const styles = StyleSheet.create({
-  mapFrame: { flex: 1, overflow: 'hidden', backgroundColor: '#E8EDF2' },
-  webView: { flex: 1, backgroundColor: 'transparent' },
-  loading: { position: 'absolute', alignSelf: 'center', top: '48%', zIndex: 1 },
+  mapFrame: {
+    flex: 1,
+    overflow: "hidden",
+    backgroundColor: "#E8EDF2"
+  },
+  webView: { flex: 1, backgroundColor: "transparent" },
+  loading: {
+    position: "absolute",
+    alignSelf: "center",
+    top: "48%",
+    zIndex: 1
+  },
   mapError: {
-    position: 'absolute',
+    position: "absolute",
     left: 18,
     right: 18,
     bottom: 52,
     padding: 12,
     borderRadius: 12,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff"
   },
-  mapErrorTitle: { color: '#253143', fontSize: 13, fontWeight: '700' },
-  mapErrorText: { color: '#667085', fontSize: 11, lineHeight: 16, marginTop: 4 },
+  mapErrorTitle: {
+    color: "#253143",
+    fontSize: 13,
+    fontWeight: "700"
+  },
+  mapErrorText: {
+    color: "#667085",
+    fontSize: 11,
+    lineHeight: 16,
+    marginTop: 4
+  }
 });

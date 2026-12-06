@@ -149,8 +149,13 @@ publishes https://toilet-tracker-cal-poly.expo.app (see
 `.github/workflows/publish-website.yml` and the repo's **Actions** tab). It
 uses the `EXPO_TOKEN` repository secret (an access token from
 https://expo.dev/settings/access-tokens). To publish again without a merge,
-open **Actions → Publish website → Run workflow**. Pull requests also run the
-tests (`.github/workflows/tests.yml`) and show ✅ or ❌.
+open **Actions → Publish website → Run workflow**.
+
+Continuous integration (`.github/workflows/ci-testing.yml`) runs on every pull
+request and every push to `main`: `npm ci`, `npm run lint` (ESLint and a
+Prettier check), `npm run build`, then `npm test`, and shows ✅ or ❌. Run the
+same checks locally with `npm run lint && npm run build && npm test`; fix
+formatting with `npm run format`.
 
 To publish by hand from a computer instead:
 
