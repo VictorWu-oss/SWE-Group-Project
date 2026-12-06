@@ -19,9 +19,11 @@ text chat remain future work.
 | API (Render) | https://toilettracker.onrender.com/api/health |
 
 The hosted API is on Render's free plan: it sleeps after 15 minutes without
-traffic, so the first request can take about a minute, and accounts, ratings
-and reports are reset on every deploy or restart. To develop, run everything
-locally with the [Quick Start](#quick-start-for-teammates) below.
+traffic, so the first request can take about a minute. Its data (accounts,
+ratings, reports) lives in a hosted Turso database, so it survives redeploys
+and restarts. To develop, run everything locally with the
+[Quick Start](#quick-start-for-teammates) below; local runs use a local SQLite
+file and need no Turso account.
 
 ## Quick Start (For Teammates)
 
@@ -402,7 +404,7 @@ on `main`:
 
 | What | Where | How it deploys |
 |---|---|---|
-| API | Render web service `ToiletTracker` (free plan) | Render auto-deploy set to **After CI Checks Pass**. Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; env vars `JWT_SECRET` (and optionally `DATABASE_PATH`) |
+| API | Render web service `ToiletTracker` (free plan) | Render auto-deploy set to **After CI Checks Pass**. Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; env vars `JWT_SECRET`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` |
 | Web app (the Expo app's web build) | Azure Static Web Apps (`toilettracker-web`, Free plan, resource group `toilettracker-rg`) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` starts when CI Testing succeeds on `main`, runs `npx expo export -p web` in `packages/mobile-app`, and uploads `dist` (`public/staticwebapp.config.json` sends direct links such as `/bathroom/<id>` to the app) |
 | Same web app, mirror | EAS Hosting | `.github/workflows/publish-website.yml` runs the tests, exports, and deploys |
 
@@ -416,10 +418,28 @@ both deploy workflows from the **Actions** tab (**Run workflow**).
 
 The API is on Render rather than Azure because the Azure for Students
 subscription has no App Service quota (Free F1 and Basic B1 report a limit of
-0, and the automatic quota request was denied). Render's free plan has no
-persistent disk, so the SQLite database is reset on every deploy or restart;
-add a persistent disk or a hosted database before relying on stored data.
-Changing `JWT_SECRET` signs everyone out.
+0, and the automatic quota request was denied). Changing `JWT_SECRET` signs
+everyone out.
+
+### Production database (Turso)
+
+Render's free plan has no persistent disk, so production data lives in a free
+[Turso](https://turso.tech) database (hosted SQLite). The API picks its
+database at startup:
+
+| `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` | Database |
+|---|---|
+| Both set (Render) | Hosted Turso database, kept across deploys |
+| Not set (local, CI, tests) | Local SQLite file (`DATABASE_PATH` or `packages/express-backend/data/toilet-tracker.sqlite`) |
+
+Setting the URL without the token stops the API at startup with an error. The
+startup log says which database is in use (never the token). Tables are
+created and bathrooms seeded automatically on the first start.
+
+To set it up or replace the database: sign in at https://app.turso.tech,
+create a database, copy its URL (`libsql://...`) and create a token for it,
+then add both as environment variables on the Render `ToiletTracker` service
+and redeploy. Keep the token out of Git, chat and logs.
 
 ## Checks
 
