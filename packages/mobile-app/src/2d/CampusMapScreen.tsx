@@ -14,7 +14,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import type { Bathroom, Coordinates } from '../main/types';
 import {
-  distanceBetween,
+  distanceToBathroom,
   filterAndSortBathrooms,
   formatDistance,
   formatWalkLabel,
@@ -164,10 +164,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
   // Read by late directions callbacks, which may come from a card that is gone.
   const selectedIdRef = useRef<string | null>(null);
   selectedIdRef.current = focusedBathroomId;
-  const selectedDistance = selectedBathroom && location
-    && selectedBathroom.latitude !== null && selectedBathroom.longitude !== null
-    ? distanceBetween(location, { latitude: selectedBathroom.latitude, longitude: selectedBathroom.longitude })
-    : null;
+  const selectedDistance = selectedBathroom ? distanceToBathroom(location, selectedBathroom) : null;
 
   function handleRouteUpdate(update: RouteUpdate & { origin?: Coordinates }) {
     const result = routeUpdateFor(selectedIdRef.current, update);

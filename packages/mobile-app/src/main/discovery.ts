@@ -90,15 +90,7 @@ export function filterAndSortBathrooms(
     .filter((bathroom) => (
       !directoryFilters.verifiedCampusSafetyInfo || hasVerifiedCampusSafetyInfo(bathroom)
     ))
-    .map((bathroom) => {
-      // Bathrooms without their own coordinates use their building-center pin,
-      // the same point the map shows.
-      const point = getBathroomMapLocation(bathroom);
-      return {
-        bathroom,
-        distanceKilometers: location && point ? distanceBetween(location, point) : null,
-      };
-    })
+    .map((bathroom) => ({ bathroom, distanceKilometers: distanceToBathroom(location, bathroom) }))
     .sort((first, second) => {
       if (directoryFilters.sort === 'rating') {
         const firstRating = first.bathroom.averageCleanliness ?? -1;
@@ -170,4 +162,11 @@ export function groupByBuilding<T extends { bathroom: { building: string } }>(re
     byBuilding.set(building, [...(byBuilding.get(building) ?? []), item]);
   });
   return [...byBuilding.entries()].map(([title, data]) => ({ title, data }));
+}
+
+// Bathrooms without their own coordinates use their building-center pin, the
+// same point the map shows.
+export function distanceToBathroom(location: Coordinates | null, bathroom: Bathroom) {
+  const point = getBathroomMapLocation(bathroom);
+  return location && point ? distanceBetween(location, point) : null;
 }

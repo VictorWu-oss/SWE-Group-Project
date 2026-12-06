@@ -341,3 +341,11 @@ test('building groups keep the chosen sort order instead of re-sorting A-Z', asy
     [['Zeta Hall', ['1', '3']], ['Alpha Hall', ['2']], ['Other locations', ['4']]],
   );
 });
+
+test('distanceToBathroom uses the building-center pin and needs a location', async () => {
+  const { distanceToBathroom } = await import('../src/main/discovery.ts');
+  const bathroom = { ...bathroomFixtures[0], latitude: null, longitude: null, building: 'Business Building (3)' };
+  assert.ok(distanceToBathroom({ latitude: 35.3, longitude: -120.665 }, bathroom) < 0.1);
+  assert.equal(distanceToBathroom(null, bathroom), null);
+  assert.equal(distanceToBathroom({ latitude: 35.3, longitude: -120.665 }, { ...bathroom, building: 'Unknown Hall' }), null);
+});
