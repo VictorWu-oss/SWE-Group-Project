@@ -6,12 +6,12 @@
   "scripts": {
     "build": "npm run build --workspace react-frontend",
     "check": "npm run test:unit && npm run test:system && npm run test:ui && npm run lint --workspace react-frontend && npm run build --workspace react-frontend && npm exec --workspace mobile-app -- tsc --noEmit",
-    "lint": "npm run lint --workspace react-frontend",
+    "lint": "npm run lint -w express-backend && npm run lint -w react-frontend && prettier --check .",
     "test": "npm run check",
     "dev:api": "npm run dev --workspace express-backend",
     "dev:mobile": "npm exec --workspace mobile-app -- expo start",
     "seed": "npm run seed --workspace express-backend",
-    "format": "prettier --write './**/*.{js,jsx,ts,tsx,css,md,json}' --config ./.prettierrc",
+    "format": "prettier --write .",
     "test:unit": "npm run test:unit --workspace express-backend && npm run test:unit --workspace mobile-app && npm run test:unit --workspace react-frontend",
     "test:system": "npm run test:system --workspace express-backend && npm run test:system --workspace mobile-app",
     "test:ui": "npm run test:ui --workspace mobile-app"
@@ -28,5 +28,8 @@
   "homepage": "https://github.com/VictorWu-oss/SWE-Group-Project#readme",
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
 }

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "eslint . && prettier --check . --ignore-path ../../.prettierignore",
     "test": "node --test src/location.test.mjs",
     "preview": "vite preview",
     "test:unit": "node --test src/location.test.mjs"

@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState
+} from "react";
 import {
   ActivityIndicator,
   Linking,
@@ -8,11 +14,11 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View,
-} from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-import * as Location from 'expo-location';
-import type { Bathroom, Coordinates } from '../main/types';
+  View
+} from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import * as Location from "expo-location";
+import type { Bathroom, Coordinates } from "../main/types";
 import {
   distanceToBathroom,
   filterAndSortBathrooms,
@@ -26,18 +32,25 @@ import {
   type AmenityFilter,
   type BathroomSort,
   type BusynessFilter,
-  type CleanlinessFilter,
-} from '../main/discovery';
-import { CampusMap, getBathroomMapLocation } from './CampusMap';
-import { NavigationView, type FollowMode } from '../navigation/NavigationView';
-import { useDeviceHeading } from '../navigation/useDeviceHeading';
-import { useNavigationTracking } from '../navigation/useNavigationTracking';
-import { BottomSheet } from './BottomSheet';
-import type { SheetDetent } from './sheetDetents';
-import { routeUpdateFor, selectedBathroomFor, type RouteUpdate } from './placeCard';
-import { BathroomDetailsScreen } from '../rating/BathroomDetailsScreen';
-import { useAppData } from '../main/AppProvider';
-import type { WalkingRoute } from '../main/api';
+  type CleanlinessFilter
+} from "../main/discovery";
+import { CampusMap, getBathroomMapLocation } from "./CampusMap";
+import {
+  NavigationView,
+  type FollowMode
+} from "../navigation/NavigationView";
+import { useDeviceHeading } from "../navigation/useDeviceHeading";
+import { useNavigationTracking } from "../navigation/useNavigationTracking";
+import { BottomSheet } from "./BottomSheet";
+import type { SheetDetent } from "./sheetDetents";
+import {
+  routeUpdateFor,
+  selectedBathroomFor,
+  type RouteUpdate
+} from "./placeCard";
+import { BathroomDetailsScreen } from "../rating/BathroomDetailsScreen";
+import { useAppData } from "../main/AppProvider";
+import type { WalkingRoute } from "../main/api";
 
 type Props = {
   bathrooms: Bathroom[];
@@ -45,128 +58,171 @@ type Props = {
 
 type LocationStatus = LocationState;
 
-const busynessFilters: Exclude<BusynessFilter, 'any' | null>[] = ['Low', 'Medium', 'High'];
+const busynessFilters: Exclude<BusynessFilter, "any" | null>[] =
+  ["Low", "Medium", "High"];
 const accessibilityFilters: AccessibilityFilter[] = [
-  'wheelchairAccessible',
-  'grabBars',
-  'accessibleSink',
-  'stepFreeRoute',
+  "wheelchairAccessible",
+  "grabBars",
+  "accessibleSink",
+  "stepFreeRoute"
 ];
 const amenityFilters: AmenityFilter[] = [
-  'babyChanging',
-  'menstrualProducts',
-  'hooks',
-  'shelves',
+  "babyChanging",
+  "menstrualProducts",
+  "hooks",
+  "shelves"
 ];
 const filterLabels: Record<string, string> = {
-  'single-stall': 'Single stall',
-  'multi-stall': 'Multi-stall',
-  wheelchairAccessible: 'Wheelchair accessible',
-  grabBars: 'Grab bars',
-  accessibleSink: 'Accessible sink',
-  stepFreeRoute: 'Step-free route',
-  babyChanging: 'Baby changing',
-  menstrualProducts: 'Menstrual products',
-  hooks: 'Hooks',
-  shelves: 'Shelves',
+  "single-stall": "Single stall",
+  "multi-stall": "Multi-stall",
+  wheelchairAccessible: "Wheelchair accessible",
+  grabBars: "Grab bars",
+  accessibleSink: "Accessible sink",
+  stepFreeRoute: "Step-free route",
+  babyChanging: "Baby changing",
+  menstrualProducts: "Menstrual products",
+  hooks: "Hooks",
+  shelves: "Shelves"
 };
 
 function restroomRoomLabel(name: string) {
-  return name.replace(/^All-gender restrooms?\s*·\s*/i, '') || 'Room information unavailable';
+  return (
+    name.replace(/^All-gender restrooms?\s*·\s*/i, "") ||
+    "Room information unavailable"
+  );
 }
 
 export function CampusMapScreen({ bathrooms }: Props) {
-  const { installationId, accessToken, saveAccessToken, updateBathroom } = useAppData();
-  const [sheetDetent, setSheetDetent] = useState<SheetDetent>('medium');
+  const {
+    installationId,
+    accessToken,
+    saveAccessToken,
+    updateBathroom
+  } = useAppData();
+  const [sheetDetent, setSheetDetent] =
+    useState<SheetDetent>("medium");
   const [navTarget, setNavTarget] = useState<{
     name: string;
     destination: Coordinates;
     origin: Coordinates;
     route: WalkingRoute;
   } | null>(null);
-  const [followMode, setFollowMode] = useState<FollowMode>('follow');
+  const [followMode, setFollowMode] =
+    useState<FollowMode>("follow");
   const navigating = navTarget !== null;
   const tracking = useNavigationTracking({
     active: navigating,
     initialRoute: navTarget?.route ?? null,
     initialLocation: navTarget?.origin ?? null,
-    destination: navTarget?.destination ?? null,
+    destination: navTarget?.destination ?? null
   });
-  const { heading: deviceHeading, requestCompass } = useDeviceHeading(navigating);
+  const { heading: deviceHeading, requestCompass } =
+    useDeviceHeading(navigating);
   const navHeading = deviceHeading ?? tracking.courseHeading;
   const navHeadingRef = useRef(navHeading);
   navHeadingRef.current = navHeading;
-  const stopFollowing = useCallback(() => setFollowMode('free'), []);
+  const stopFollowing = useCallback(
+    () => setFollowMode("free"),
+    []
+  );
   const ignoreSelect = useCallback(() => {}, []);
 
   async function handleCompassPress() {
-    if (followMode === 'free') setFollowMode('follow');
-    else if (followMode === 'follow') {
+    if (followMode === "free") setFollowMode("follow");
+    else if (followMode === "follow") {
       await requestCompass();
       // Without a compass (desktop, or access refused) stay north-up.
-      setFollowMode(navHeadingRef.current === null ? 'follow' : 'heading');
-    } else setFollowMode('follow');
+      setFollowMode(
+        navHeadingRef.current === null ? "follow" : "heading"
+      );
+    } else setFollowMode("follow");
   }
 
   function endNavigation() {
     setNavTarget(null);
-    setFollowMode('follow');
+    setFollowMode("follow");
     setWalkingRoute(null);
   }
-  const [search, setSearch] = useState('');
-  const [location, setLocation] = useState<Coordinates | null>(null);
-  const [locationStatus, setLocationStatus] = useState<LocationStatus>('idle');
+  const [search, setSearch] = useState("");
+  const [location, setLocation] = useState<Coordinates | null>(
+    null
+  );
+  const [locationStatus, setLocationStatus] =
+    useState<LocationStatus>("idle");
   const [canAskAgain, setCanAskAgain] = useState(true);
-  const [selectedBathroomId, setSelectedBathroomId] = useState<string | null>(null);
-  const [cleanlinessFilter, setCleanlinessFilter] = useState<CleanlinessFilter>('any');
-  const [busynessFilter, setBusynessFilter] = useState<BusynessFilter>('any');
-  const [restroomTypes, setRestroomTypes] = useState<Array<'single-stall' | 'multi-stall'>>([]);
-  const [accessibility, setAccessibility] = useState<AccessibilityFilter[]>([]);
-  const [amenities, setAmenities] = useState<AmenityFilter[]>([]);
-  const [verifiedCampusSafetyInfo, setVerifiedCampusSafetyInfo] = useState(false);
-  const [sort, setSort] = useState<BathroomSort>('recommended');
-  const [walkingRoute, setWalkingRoute] = useState<WalkingRoute | null>(null);
+  const [selectedBathroomId, setSelectedBathroomId] = useState<
+    string | null
+  >(null);
+  const [cleanlinessFilter, setCleanlinessFilter] =
+    useState<CleanlinessFilter>("any");
+  const [busynessFilter, setBusynessFilter] =
+    useState<BusynessFilter>("any");
+  const [restroomTypes, setRestroomTypes] = useState<
+    Array<"single-stall" | "multi-stall">
+  >([]);
+  const [accessibility, setAccessibility] = useState<
+    AccessibilityFilter[]
+  >([]);
+  const [amenities, setAmenities] = useState<AmenityFilter[]>(
+    []
+  );
+  const [
+    verifiedCampusSafetyInfo,
+    setVerifiedCampusSafetyInfo
+  ] = useState(false);
+  const [sort, setSort] = useState<BathroomSort>("recommended");
+  const [walkingRoute, setWalkingRoute] =
+    useState<WalkingRoute | null>(null);
 
-  function toggleValue<T extends string>(current: T[], value: T, update: (next: T[]) => void) {
-    update(current.includes(value)
-      ? current.filter((entry) => entry !== value)
-      : [...current, value]);
+  function toggleValue<T extends string>(
+    current: T[],
+    value: T,
+    update: (next: T[]) => void
+  ) {
+    update(
+      current.includes(value)
+        ? current.filter((entry) => entry !== value)
+        : [...current, value]
+    );
   }
 
   // The newest location request wins: the automatic request on open can
   // finish after a later tap on Use location.
   const locationRequest = useRef(0);
 
-  async function locateUser(keepSelection = false): Promise<Coordinates | null> {
+  async function locateUser(
+    keepSelection = false
+  ): Promise<Coordinates | null> {
     if (!keepSelection) setSelectedBathroomId(null);
     const request = ++locationRequest.current;
     const isLatest = () => request === locationRequest.current;
-    setLocationStatus('loading');
+    setLocationStatus("loading");
     try {
-      const permission = await Location.requestForegroundPermissionsAsync();
+      const permission =
+        await Location.requestForegroundPermissionsAsync();
       if (!isLatest()) return null;
       setCanAskAgain(permission.canAskAgain);
-      if (permission.status !== 'granted') {
+      if (permission.status !== "granted") {
         setLocation(null);
-        setLocationStatus('denied');
+        setLocationStatus("denied");
         return null;
       }
 
       const position = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
+        accuracy: Location.Accuracy.Balanced
       });
       if (!isLatest()) return null;
       const coordinates = {
         latitude: position.coords.latitude,
-        longitude: position.coords.longitude,
+        longitude: position.coords.longitude
       };
       setLocation(coordinates);
-      setLocationStatus('granted');
+      setLocationStatus("granted");
       return coordinates;
     } catch {
       if (!isLatest()) return null;
       setLocation(null);
-      setLocationStatus('unavailable');
+      setLocationStatus("unavailable");
       return null;
     }
   }
@@ -177,18 +233,32 @@ export function CampusMapScreen({ bathrooms }: Props) {
     void locateUser(true);
   }, []);
 
-  const needsSettings = Platform.OS !== 'web' && locationStatus === 'denied' && !canAskAgain;
-  const locationHelpText = locationHelp(Platform.OS, locationStatus, canAskAgain);
+  const needsSettings =
+    Platform.OS !== "web" &&
+    locationStatus === "denied" &&
+    !canAskAgain;
+  const locationHelpText = locationHelp(
+    Platform.OS,
+    locationStatus,
+    canAskAgain
+  );
 
   const orderedBathrooms = useMemo(
-    () => filterAndSortBathrooms(
-      bathrooms,
-      search,
-      location,
-      cleanlinessFilter,
-      busynessFilter,
-      { restroomTypes, accessibility, amenities, verifiedCampusSafetyInfo, sort },
-    ),
+    () =>
+      filterAndSortBathrooms(
+        bathrooms,
+        search,
+        location,
+        cleanlinessFilter,
+        busynessFilter,
+        {
+          restroomTypes,
+          accessibility,
+          amenities,
+          verifiedCampusSafetyInfo,
+          sort
+        }
+      ),
     [
       accessibility,
       amenities,
@@ -199,50 +269,64 @@ export function CampusMapScreen({ bathrooms }: Props) {
       restroomTypes,
       search,
       sort,
-      verifiedCampusSafetyInfo,
-    ],
+      verifiedCampusSafetyInfo
+    ]
   );
   const visibleBathrooms = useMemo(
     () => orderedBathrooms.map(({ bathroom }) => bathroom),
-    [orderedBathrooms],
+    [orderedBathrooms]
   );
-  const selectedBathroom = selectedBathroomFor(bathrooms, selectedBathroomId);
+  const selectedBathroom = selectedBathroomFor(
+    bathrooms,
+    selectedBathroomId
+  );
   const destinationOnly = useMemo(
     () => (selectedBathroom ? [selectedBathroom] : []),
-    [selectedBathroom],
+    [selectedBathroom]
   );
   const focusedBathroomId = selectedBathroom?.id ?? null;
   // Read by late directions callbacks, which may come from a card that is gone.
   const selectedIdRef = useRef<string | null>(null);
   selectedIdRef.current = focusedBathroomId;
-  const selectedDistance = selectedBathroom ? distanceToBathroom(location, selectedBathroom) : null;
+  const selectedDistance = selectedBathroom
+    ? distanceToBathroom(location, selectedBathroom)
+    : null;
 
-  function handleRouteUpdate(update: RouteUpdate & { origin?: Coordinates }) {
-    const result = routeUpdateFor(selectedIdRef.current, update);
+  function handleRouteUpdate(
+    update: RouteUpdate & { origin?: Coordinates }
+  ) {
+    const result = routeUpdateFor(
+      selectedIdRef.current,
+      update
+    );
     if (!result.apply) return;
     setWalkingRoute(result.route);
     if (result.route && update.origin) {
       setLocation(update.origin);
-      setLocationStatus('granted');
+      setLocationStatus("granted");
     }
   }
-  const hasActiveFilters = cleanlinessFilter !== 'any'
-    || busynessFilter !== 'any'
-    || restroomTypes.length > 0
-    || accessibility.length > 0
-    || amenities.length > 0
-    || verifiedCampusSafetyInfo
-    || sort !== 'recommended';
-  const bathroomSections = useMemo(() => groupByBuilding(orderedBathrooms), [orderedBathrooms]);
+  const hasActiveFilters =
+    cleanlinessFilter !== "any" ||
+    busynessFilter !== "any" ||
+    restroomTypes.length > 0 ||
+    accessibility.length > 0 ||
+    amenities.length > 0 ||
+    verifiedCampusSafetyInfo ||
+    sort !== "recommended";
+  const bathroomSections = useMemo(
+    () => groupByBuilding(orderedBathrooms),
+    [orderedBathrooms]
+  );
 
   function clearFilters() {
-    setCleanlinessFilter('any');
-    setBusynessFilter('any');
+    setCleanlinessFilter("any");
+    setBusynessFilter("any");
     setRestroomTypes([]);
     setAccessibility([]);
     setAmenities([]);
     setVerifiedCampusSafetyInfo(false);
-    setSort('recommended');
+    setSort("recommended");
   }
 
   // Apple Maps-style: open the bathroom as a place card in the sheet instead of
@@ -250,7 +334,9 @@ export function CampusMapScreen({ bathrooms }: Props) {
   function selectBathroom(id: string) {
     setSelectedBathroomId(id);
     setWalkingRoute(null);
-    setSheetDetent((current) => (current === 'small' ? 'medium' : current));
+    setSheetDetent((current) =>
+      current === "small" ? "medium" : current
+    );
   }
 
   function closePlaceCard() {
@@ -259,71 +345,93 @@ export function CampusMapScreen({ bathrooms }: Props) {
   }
 
   const locationLabel = {
-    idle: 'Use location',
-    loading: 'Locating',
-    granted: 'Your location',
-    denied: needsSettings ? 'Open Settings' : 'Location off',
-    unavailable: 'Location unavailable',
+    idle: "Use location",
+    loading: "Locating",
+    granted: "Your location",
+    denied: needsSettings ? "Open Settings" : "Location off",
+    unavailable: "Location unavailable"
   }[locationStatus];
   const locationDescription = {
-    idle: 'Location is optional. Tap to allow location access and see distances.',
-    loading: 'Checking optional location permission.',
-    granted: 'Distances are shown. Tap Nearest to sort by distance.',
-    denied: 'Map and search still work without location.',
-    unavailable: 'Map and search still work without location.',
+    idle: "Location is optional. Tap to allow location access and see distances.",
+    loading: "Checking optional location permission.",
+    granted:
+      "Distances are shown. Tap Nearest to sort by distance.",
+    denied: "Map and search still work without location.",
+    unavailable: "Map and search still work without location."
   }[locationStatus];
 
   return (
     <View style={styles.screen}>
       <View style={styles.mapArea}>
         <CampusMap
-          bathrooms={navigating ? destinationOnly : visibleBathrooms}
+          bathrooms={
+            navigating ? destinationOnly : visibleBathrooms
+          }
           location={location}
           selectedBathroomId={focusedBathroomId}
-          routeCoordinates={(navigating ? tracking.route : walkingRoute)?.coordinates ?? null}
-          onSelectBathroom={navigating ? ignoreSelect : selectBathroom}
-          navigation={navigating && navTarget ? {
-            location: tracking.location ?? navTarget.origin,
-            heading: navHeading,
-            follow: followMode !== 'free',
-            headingUp: followMode === 'heading',
-          } : null}
+          routeCoordinates={
+            (navigating ? tracking.route : walkingRoute)
+              ?.coordinates ?? null
+          }
+          onSelectBathroom={
+            navigating ? ignoreSelect : selectBathroom
+          }
+          navigation={
+            navigating && navTarget
+              ? {
+                  location:
+                    tracking.location ?? navTarget.origin,
+                  heading: navHeading,
+                  follow: followMode !== "free",
+                  headingUp: followMode === "heading"
+                }
+              : null
+          }
           onUserPan={stopFollowing}
         />
         {navigating ? null : (
-        <View style={styles.searchBar}>
-          <MaterialCommunityIcons name="magnify" size={20} color="#667085" />
-          <TextInput
-            value={search}
-            onChangeText={(value) => {
-              setSearch(value);
-              closePlaceCard();
-            }}
-            placeholder="Search bathrooms or buildings"
-            placeholderTextColor="#858FA0"
-            returnKeyType="search"
-            accessibilityLabel="Search bathrooms or buildings"
-            style={styles.searchInput}
-          />
-          {search ? (
-            <Pressable
-              onPress={() => {
-                setSearch('');
+          <View style={styles.searchBar}>
+            <MaterialCommunityIcons
+              name="magnify"
+              size={20}
+              color="#667085"
+            />
+            <TextInput
+              value={search}
+              onChangeText={(value) => {
+                setSearch(value);
                 closePlaceCard();
               }}
-              accessibilityRole="button"
-              accessibilityLabel="Clear bathroom search"
-              hitSlop={8}
-            >
-              <MaterialCommunityIcons name="close-circle" size={19} color="#667085" />
-            </Pressable>
-          ) : null}
-        </View>
+              placeholder="Search bathrooms or buildings"
+              placeholderTextColor="#858FA0"
+              returnKeyType="search"
+              accessibilityLabel="Search bathrooms or buildings"
+              style={styles.searchInput}
+            />
+            {search ? (
+              <Pressable
+                onPress={() => {
+                  setSearch("");
+                  closePlaceCard();
+                }}
+                accessibilityRole="button"
+                accessibilityLabel="Clear bathroom search"
+                hitSlop={8}>
+                <MaterialCommunityIcons
+                  name="close-circle"
+                  size={19}
+                  color="#667085"
+                />
+              </Pressable>
+            ) : null}
+          </View>
         )}
         {navigating ? null : (
-        <View style={styles.mapTag}>
-          <Text style={styles.mapTagText}>BUILDING-CENTER PINS</Text>
-        </View>
+          <View style={styles.mapTag}>
+            <Text style={styles.mapTagText}>
+              BUILDING-CENTER PINS
+            </Text>
+          </View>
         )}
       </View>
 
@@ -334,429 +442,759 @@ export function CampusMapScreen({ bathrooms }: Props) {
           destinationName={navTarget.name}
           followMode={followMode}
           error={tracking.error}
-          onCompassPress={() => { void handleCompassPress(); }}
+          onCompassPress={() => {
+            void handleCompassPress();
+          }}
           onEnd={endNavigation}
         />
       ) : null}
       {navigating ? null : (
-      <BottomSheet
-        detent={sheetDetent}
-        onDetentChange={setSheetDetent}
-        header={selectedBathroom ? (
-          <View style={styles.placeHeader}>
-            <View style={styles.headerText}>
-              <Text style={styles.placeTitle} numberOfLines={2}>{selectedBathroom.building}</Text>
-              <Text style={styles.placeSubtitle} numberOfLines={1}>
-                All-gender restroom · {restroomRoomLabel(selectedBathroom.name)}
-              </Text>
-              <Text
-                style={[styles.walkLabel, styles.placeWalkLabel, selectedDistance === null && styles.walkLabelOff]}
-                numberOfLines={1}
-              >
-                {formatWalkLabel(selectedDistance)}
-              </Text>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Close bathroom details"
-              onPress={closePlaceCard}
-              hitSlop={8}
-              style={({ pressed }) => [styles.closeButton, pressed && styles.rowPressed]}
-            >
-              <MaterialCommunityIcons name="close" size={18} color="#475467" />
-            </Pressable>
-          </View>
-        ) : (
-          <>
-        <View style={styles.panelHeader}>
-          <View style={styles.headerText}>
-            <Text style={styles.panelTitle}>Bathrooms</Text>
-            <Text style={styles.panelSubtitle}>{sort === 'distance' && location
-              ? 'Sorted by distance'
-              : sort === 'rating'
-                ? 'Sorted by cleanliness rating'
-                : 'Sorted A-Z by building'}</Text>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Use my current location"
-            accessibilityHint={locationDescription}
-            accessibilityState={{ disabled: locationStatus === 'loading' }}
-            disabled={locationStatus === 'loading'}
-            onPress={() => {
-              if (needsSettings) void Linking.openSettings();
-              else void locateUser();
-            }}
-            style={styles.locationButton}
-          >
-            {locationStatus === 'loading'
-              ? <ActivityIndicator size="small" color="#3478F6" />
-              : <MaterialCommunityIcons
-                name={location ? 'crosshairs-gps' : 'map-marker-off-outline'}
-                size={16}
-                color={location ? '#3478F6' : '#667085'}
-              />}
-            <Text style={styles.locationText}>{locationLabel}</Text>
-          </Pressable>
-        </View>
-        {locationHelpText ? (
-          <Text accessibilityRole="alert" style={styles.permissionNote}>{locationHelpText}</Text>
-        ) : null}
-          </>
-        )}
-      >
-        {selectedBathroom && installationId ? (
-          <BathroomDetailsScreen
-            key={selectedBathroom.id}
-            variant="sheet"
-            bathroom={selectedBathroom}
-            installationId={installationId}
-            accessToken={accessToken}
-            onAuthenticated={saveAccessToken}
-            onClose={closePlaceCard}
-            onBathroomUpdated={updateBathroom}
-            distanceLabel={selectedDistance !== null ? formatDistance(selectedDistance) : null}
-            onRouteChange={handleRouteUpdate}
-            onRequestExpand={() => setSheetDetent('large')}
-            onStartNavigation={({ origin, route }) => {
-              const destination = getBathroomMapLocation(selectedBathroom);
-              if (!destination) return;
-              setFollowMode('follow');
-              setNavTarget({ name: selectedBathroom.building, destination, origin, route });
-            }}
-          />
-        ) : (
-          <>
-        <View style={styles.filters} accessibilityLabel="Bathroom filters">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ selected: sort === 'distance' }}
-            onPress={() => setSort((current) => current === 'distance' ? 'recommended' : 'distance')}
-            style={[styles.filterChip, sort === 'distance' && styles.filterSelected]}
-          >
-            <Text style={[styles.filterText, sort === 'distance' && styles.filterTextSelected]}>Nearest</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ selected: sort === 'rating' }}
-            onPress={() => setSort((current) => current === 'rating' ? 'recommended' : 'rating')}
-            style={[styles.filterChip, sort === 'rating' && styles.filterSelected]}
-          >
-            <Text style={[styles.filterText, sort === 'rating' && styles.filterTextSelected]}>Top rated</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ selected: cleanlinessFilter === 'four-plus' }}
-            onPress={() => setCleanlinessFilter((current) => (
-              current === 'four-plus' ? 'any' : 'four-plus'
-            ))}
-            style={[styles.filterChip, cleanlinessFilter === 'four-plus' && styles.filterSelected]}
-          >
-            <Text style={[
-              styles.filterText,
-              cleanlinessFilter === 'four-plus' && styles.filterTextSelected,
-            ]}
-            >
-              Cleanliness 4+
-            </Text>
-          </Pressable>
-          {busynessFilters.map((level) => (
-            <Pressable
-              key={level}
-              accessibilityRole="button"
-              accessibilityState={{ selected: busynessFilter === level }}
-              onPress={() => setBusynessFilter((current) => (
-                current === level ? 'any' : level
-              ))}
-              style={[styles.filterChip, busynessFilter === level && styles.filterSelected]}
-            >
-              <Text style={[
-                styles.filterText,
-                busynessFilter === level && styles.filterTextSelected,
-              ]}
-              >
-                {level}
-              </Text>
-            </Pressable>
-          ))}
-          {(['single-stall', 'multi-stall'] as const).map((value) => (
-            <Pressable
-              key={value}
-              accessibilityRole="button"
-              accessibilityState={{ selected: restroomTypes.includes(value) }}
-              onPress={() => toggleValue(restroomTypes, value, setRestroomTypes)}
-              style={[styles.filterChip, restroomTypes.includes(value) && styles.filterSelected]}
-            >
-              <Text style={[styles.filterText, restroomTypes.includes(value) && styles.filterTextSelected]}>
-                {filterLabels[value]}
-              </Text>
-            </Pressable>
-          ))}
-          {accessibilityFilters.map((value) => (
-            <Pressable
-              key={value}
-              accessibilityRole="button"
-              accessibilityState={{ selected: accessibility.includes(value) }}
-              onPress={() => toggleValue(accessibility, value, setAccessibility)}
-              style={[styles.filterChip, accessibility.includes(value) && styles.filterSelected]}
-            >
-              <Text style={[styles.filterText, accessibility.includes(value) && styles.filterTextSelected]}>
-                {filterLabels[value]}
-              </Text>
-            </Pressable>
-          ))}
-          {amenityFilters.map((value) => (
-            <Pressable
-              key={value}
-              accessibilityRole="button"
-              accessibilityState={{ selected: amenities.includes(value) }}
-              onPress={() => toggleValue(amenities, value, setAmenities)}
-              style={[styles.filterChip, amenities.includes(value) && styles.filterSelected]}
-            >
-              <Text style={[styles.filterText, amenities.includes(value) && styles.filterTextSelected]}>
-                {filterLabels[value]}
-              </Text>
-            </Pressable>
-          ))}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ selected: verifiedCampusSafetyInfo }}
-            onPress={() => setVerifiedCampusSafetyInfo((current) => !current)}
-            style={[styles.filterChip, verifiedCampusSafetyInfo && styles.filterSelected]}
-          >
-            <Text style={[
-              styles.filterText,
-              verifiedCampusSafetyInfo && styles.filterTextSelected,
-            ]}
-            >
-              Campus safety info
-            </Text>
-          </Pressable>
-          {hasActiveFilters ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Clear all bathroom filters"
-              onPress={clearFilters}
-              style={styles.clearFilters}
-            >
-              <Text style={styles.clearFiltersText}>Clear all</Text>
-            </Pressable>
-          ) : null}
-        </View>
-
-        {orderedBathrooms.length === 0 ? (
-          <View style={styles.emptyState}>
-            <MaterialCommunityIcons name="map-search-outline" size={28} color="#98A2B3" />
-            <Text style={styles.emptyTitle}>No bathrooms found</Text>
-            <Text style={styles.emptyText}>
-              {hasActiveFilters
-                ? 'No bathrooms match all selected filters. Change or clear filters to see more results.'
-                : 'Try another bathroom name or building.'}
-            </Text>
-          </View>
-        ) : (
-          <SectionList
-            sections={bathroomSections}
-            keyExtractor={({ bathroom }) => bathroom.id}
-            contentContainerStyle={styles.listContent}
-            keyboardShouldPersistTaps="handled"
-            renderSectionHeader={({ section }) => (
-              <Text style={styles.buildingHeader}>{section.title}</Text>
-            )}
-            renderItem={({ item }) => {
-              const selected = item.bathroom.id === selectedBathroomId;
-              const safetyInfoAvailable = hasVerifiedCampusSafetyInfo(item.bathroom);
-              return (
+        <BottomSheet
+          detent={sheetDetent}
+          onDetentChange={setSheetDetent}
+          header={
+            selectedBathroom ? (
+              <View style={styles.placeHeader}>
+                <View style={styles.headerText}>
+                  <Text
+                    style={styles.placeTitle}
+                    numberOfLines={2}>
+                    {selectedBathroom.building}
+                  </Text>
+                  <Text
+                    style={styles.placeSubtitle}
+                    numberOfLines={1}>
+                    All-gender restroom ·{" "}
+                    {restroomRoomLabel(selectedBathroom.name)}
+                  </Text>
+                  <Text
+                    style={[
+                      styles.walkLabel,
+                      styles.placeWalkLabel,
+                      selectedDistance === null &&
+                        styles.walkLabelOff
+                    ]}
+                    numberOfLines={1}>
+                    {formatWalkLabel(selectedDistance)}
+                  </Text>
+                </View>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityState={{ selected }}
-                  accessibilityLabel={`Open ${item.bathroom.name}, ${item.bathroom.building}${safetyInfoAvailable ? ', verified campus safety information available' : ''}`}
-                  onPress={() => selectBathroom(item.bathroom.id)}
+                  accessibilityLabel="Close bathroom details"
+                  onPress={closePlaceCard}
+                  hitSlop={8}
                   style={({ pressed }) => [
-                    styles.bathroomRow,
-                    selected && styles.rowSelected,
-                    pressed && styles.rowPressed,
-                  ]}
-                >
-                  <View style={styles.pinIcon}>
-                    <MaterialCommunityIcons name="toilet" size={17} color="#00A978" />
-                  </View>
-                  <View style={styles.rowText}>
-                    <View style={styles.nameLine}>
-                      <Text style={[styles.bathroomName, styles.nameText]} numberOfLines={1}>
-                        {item.bathroom.building}
-                      </Text>
-                      <Text
-                        style={[styles.walkLabel, item.distanceKilometers === null && styles.walkLabelOff]}
-                        numberOfLines={1}
-                      >
-                        {formatWalkLabel(item.distanceKilometers)}
-                      </Text>
-                    </View>
-                    <Text style={styles.buildingName} numberOfLines={1}>
-                      {restroomRoomLabel(item.bathroom.name)}
-                    </Text>
-                    <Text style={item.bathroom.directoryVerified ? styles.verifiedText : styles.unverifiedText}>
-                      {item.bathroom.directoryVerified ? 'Verified directory' : 'Demo / unverified'}
-                    </Text>
-                    {safetyInfoAvailable ? (
-                      <Text style={styles.safetyAvailableText}>Campus safety info</Text>
-                    ) : null}
-                  </View>
-                  <View style={styles.rowMeta}>
-                    <View style={styles.ratingLine}>
-                      <MaterialCommunityIcons name="star" size={13} color="#E89A18" />
-                      <Text style={styles.ratingValue}>
-                        {item.bathroom.averageCleanliness?.toFixed(1) ?? 'N/A'}
-                      </Text>
-                    </View>
-                  </View>
+                    styles.closeButton,
+                    pressed && styles.rowPressed
+                  ]}>
+                  <MaterialCommunityIcons
+                    name="close"
+                    size={18}
+                    color="#475467"
+                  />
                 </Pressable>
-              );
-            }}
-          />
-        )}
-          </>
-        )}
-      </BottomSheet>
+              </View>
+            ) : (
+              <>
+                <View style={styles.panelHeader}>
+                  <View style={styles.headerText}>
+                    <Text style={styles.panelTitle}>
+                      Bathrooms
+                    </Text>
+                    <Text style={styles.panelSubtitle}>
+                      {sort === "distance" && location
+                        ? "Sorted by distance"
+                        : sort === "rating"
+                          ? "Sorted by cleanliness rating"
+                          : "Sorted A-Z by building"}
+                    </Text>
+                  </View>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Use my current location"
+                    accessibilityHint={locationDescription}
+                    accessibilityState={{
+                      disabled: locationStatus === "loading"
+                    }}
+                    disabled={locationStatus === "loading"}
+                    onPress={() => {
+                      if (needsSettings)
+                        void Linking.openSettings();
+                      else void locateUser();
+                    }}
+                    style={styles.locationButton}>
+                    {locationStatus === "loading" ? (
+                      <ActivityIndicator
+                        size="small"
+                        color="#3478F6"
+                      />
+                    ) : (
+                      <MaterialCommunityIcons
+                        name={
+                          location
+                            ? "crosshairs-gps"
+                            : "map-marker-off-outline"
+                        }
+                        size={16}
+                        color={location ? "#3478F6" : "#667085"}
+                      />
+                    )}
+                    <Text style={styles.locationText}>
+                      {locationLabel}
+                    </Text>
+                  </Pressable>
+                </View>
+                {locationHelpText ? (
+                  <Text
+                    accessibilityRole="alert"
+                    style={styles.permissionNote}>
+                    {locationHelpText}
+                  </Text>
+                ) : null}
+              </>
+            )
+          }>
+          {selectedBathroom && installationId ? (
+            <BathroomDetailsScreen
+              key={selectedBathroom.id}
+              variant="sheet"
+              bathroom={selectedBathroom}
+              installationId={installationId}
+              accessToken={accessToken}
+              onAuthenticated={saveAccessToken}
+              onClose={closePlaceCard}
+              onBathroomUpdated={updateBathroom}
+              distanceLabel={
+                selectedDistance !== null
+                  ? formatDistance(selectedDistance)
+                  : null
+              }
+              onRouteChange={handleRouteUpdate}
+              onRequestExpand={() => setSheetDetent("large")}
+              onStartNavigation={({ origin, route }) => {
+                const destination =
+                  getBathroomMapLocation(selectedBathroom);
+                if (!destination) return;
+                setFollowMode("follow");
+                setNavTarget({
+                  name: selectedBathroom.building,
+                  destination,
+                  origin,
+                  route
+                });
+              }}
+            />
+          ) : (
+            <>
+              <View
+                style={styles.filters}
+                accessibilityLabel="Bathroom filters">
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{
+                    selected: sort === "distance"
+                  }}
+                  onPress={() =>
+                    setSort((current) =>
+                      current === "distance"
+                        ? "recommended"
+                        : "distance"
+                    )
+                  }
+                  style={[
+                    styles.filterChip,
+                    sort === "distance" && styles.filterSelected
+                  ]}>
+                  <Text
+                    style={[
+                      styles.filterText,
+                      sort === "distance" &&
+                        styles.filterTextSelected
+                    ]}>
+                    Nearest
+                  </Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{
+                    selected: sort === "rating"
+                  }}
+                  onPress={() =>
+                    setSort((current) =>
+                      current === "rating"
+                        ? "recommended"
+                        : "rating"
+                    )
+                  }
+                  style={[
+                    styles.filterChip,
+                    sort === "rating" && styles.filterSelected
+                  ]}>
+                  <Text
+                    style={[
+                      styles.filterText,
+                      sort === "rating" &&
+                        styles.filterTextSelected
+                    ]}>
+                    Top rated
+                  </Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{
+                    selected: cleanlinessFilter === "four-plus"
+                  }}
+                  onPress={() =>
+                    setCleanlinessFilter((current) =>
+                      current === "four-plus"
+                        ? "any"
+                        : "four-plus"
+                    )
+                  }
+                  style={[
+                    styles.filterChip,
+                    cleanlinessFilter === "four-plus" &&
+                      styles.filterSelected
+                  ]}>
+                  <Text
+                    style={[
+                      styles.filterText,
+                      cleanlinessFilter === "four-plus" &&
+                        styles.filterTextSelected
+                    ]}>
+                    Cleanliness 4+
+                  </Text>
+                </Pressable>
+                {busynessFilters.map((level) => (
+                  <Pressable
+                    key={level}
+                    accessibilityRole="button"
+                    accessibilityState={{
+                      selected: busynessFilter === level
+                    }}
+                    onPress={() =>
+                      setBusynessFilter((current) =>
+                        current === level ? "any" : level
+                      )
+                    }
+                    style={[
+                      styles.filterChip,
+                      busynessFilter === level &&
+                        styles.filterSelected
+                    ]}>
+                    <Text
+                      style={[
+                        styles.filterText,
+                        busynessFilter === level &&
+                          styles.filterTextSelected
+                      ]}>
+                      {level}
+                    </Text>
+                  </Pressable>
+                ))}
+                {(["single-stall", "multi-stall"] as const).map(
+                  (value) => (
+                    <Pressable
+                      key={value}
+                      accessibilityRole="button"
+                      accessibilityState={{
+                        selected: restroomTypes.includes(value)
+                      }}
+                      onPress={() =>
+                        toggleValue(
+                          restroomTypes,
+                          value,
+                          setRestroomTypes
+                        )
+                      }
+                      style={[
+                        styles.filterChip,
+                        restroomTypes.includes(value) &&
+                          styles.filterSelected
+                      ]}>
+                      <Text
+                        style={[
+                          styles.filterText,
+                          restroomTypes.includes(value) &&
+                            styles.filterTextSelected
+                        ]}>
+                        {filterLabels[value]}
+                      </Text>
+                    </Pressable>
+                  )
+                )}
+                {accessibilityFilters.map((value) => (
+                  <Pressable
+                    key={value}
+                    accessibilityRole="button"
+                    accessibilityState={{
+                      selected: accessibility.includes(value)
+                    }}
+                    onPress={() =>
+                      toggleValue(
+                        accessibility,
+                        value,
+                        setAccessibility
+                      )
+                    }
+                    style={[
+                      styles.filterChip,
+                      accessibility.includes(value) &&
+                        styles.filterSelected
+                    ]}>
+                    <Text
+                      style={[
+                        styles.filterText,
+                        accessibility.includes(value) &&
+                          styles.filterTextSelected
+                      ]}>
+                      {filterLabels[value]}
+                    </Text>
+                  </Pressable>
+                ))}
+                {amenityFilters.map((value) => (
+                  <Pressable
+                    key={value}
+                    accessibilityRole="button"
+                    accessibilityState={{
+                      selected: amenities.includes(value)
+                    }}
+                    onPress={() =>
+                      toggleValue(
+                        amenities,
+                        value,
+                        setAmenities
+                      )
+                    }
+                    style={[
+                      styles.filterChip,
+                      amenities.includes(value) &&
+                        styles.filterSelected
+                    ]}>
+                    <Text
+                      style={[
+                        styles.filterText,
+                        amenities.includes(value) &&
+                          styles.filterTextSelected
+                      ]}>
+                      {filterLabels[value]}
+                    </Text>
+                  </Pressable>
+                ))}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{
+                    selected: verifiedCampusSafetyInfo
+                  }}
+                  onPress={() =>
+                    setVerifiedCampusSafetyInfo(
+                      (current) => !current
+                    )
+                  }
+                  style={[
+                    styles.filterChip,
+                    verifiedCampusSafetyInfo &&
+                      styles.filterSelected
+                  ]}>
+                  <Text
+                    style={[
+                      styles.filterText,
+                      verifiedCampusSafetyInfo &&
+                        styles.filterTextSelected
+                    ]}>
+                    Campus safety info
+                  </Text>
+                </Pressable>
+                {hasActiveFilters ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Clear all bathroom filters"
+                    onPress={clearFilters}
+                    style={styles.clearFilters}>
+                    <Text style={styles.clearFiltersText}>
+                      Clear all
+                    </Text>
+                  </Pressable>
+                ) : null}
+              </View>
+
+              {orderedBathrooms.length === 0 ? (
+                <View style={styles.emptyState}>
+                  <MaterialCommunityIcons
+                    name="map-search-outline"
+                    size={28}
+                    color="#98A2B3"
+                  />
+                  <Text style={styles.emptyTitle}>
+                    No bathrooms found
+                  </Text>
+                  <Text style={styles.emptyText}>
+                    {hasActiveFilters
+                      ? "No bathrooms match all selected filters. Change or clear filters to see more results."
+                      : "Try another bathroom name or building."}
+                  </Text>
+                </View>
+              ) : (
+                <SectionList
+                  sections={bathroomSections}
+                  keyExtractor={({ bathroom }) => bathroom.id}
+                  contentContainerStyle={styles.listContent}
+                  keyboardShouldPersistTaps="handled"
+                  renderSectionHeader={({ section }) => (
+                    <Text style={styles.buildingHeader}>
+                      {section.title}
+                    </Text>
+                  )}
+                  renderItem={({ item }) => {
+                    const selected =
+                      item.bathroom.id === selectedBathroomId;
+                    const safetyInfoAvailable =
+                      hasVerifiedCampusSafetyInfo(
+                        item.bathroom
+                      );
+                    return (
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityState={{ selected }}
+                        accessibilityLabel={`Open ${item.bathroom.name}, ${item.bathroom.building}${safetyInfoAvailable ? ", verified campus safety information available" : ""}`}
+                        onPress={() =>
+                          selectBathroom(item.bathroom.id)
+                        }
+                        style={({ pressed }) => [
+                          styles.bathroomRow,
+                          selected && styles.rowSelected,
+                          pressed && styles.rowPressed
+                        ]}>
+                        <View style={styles.pinIcon}>
+                          <MaterialCommunityIcons
+                            name="toilet"
+                            size={17}
+                            color="#00A978"
+                          />
+                        </View>
+                        <View style={styles.rowText}>
+                          <View style={styles.nameLine}>
+                            <Text
+                              style={[
+                                styles.bathroomName,
+                                styles.nameText
+                              ]}
+                              numberOfLines={1}>
+                              {item.bathroom.building}
+                            </Text>
+                            <Text
+                              style={[
+                                styles.walkLabel,
+                                item.distanceKilometers ===
+                                  null && styles.walkLabelOff
+                              ]}
+                              numberOfLines={1}>
+                              {formatWalkLabel(
+                                item.distanceKilometers
+                              )}
+                            </Text>
+                          </View>
+                          <Text
+                            style={styles.buildingName}
+                            numberOfLines={1}>
+                            {restroomRoomLabel(
+                              item.bathroom.name
+                            )}
+                          </Text>
+                          <Text
+                            style={
+                              item.bathroom.directoryVerified
+                                ? styles.verifiedText
+                                : styles.unverifiedText
+                            }>
+                            {item.bathroom.directoryVerified
+                              ? "Verified directory"
+                              : "Demo / unverified"}
+                          </Text>
+                          {safetyInfoAvailable ? (
+                            <Text
+                              style={
+                                styles.safetyAvailableText
+                              }>
+                              Campus safety info
+                            </Text>
+                          ) : null}
+                        </View>
+                        <View style={styles.rowMeta}>
+                          <View style={styles.ratingLine}>
+                            <MaterialCommunityIcons
+                              name="star"
+                              size={13}
+                              color="#E89A18"
+                            />
+                            <Text style={styles.ratingValue}>
+                              {item.bathroom.averageCleanliness?.toFixed(
+                                1
+                              ) ?? "N/A"}
+                            </Text>
+                          </View>
+                        </View>
+                      </Pressable>
+                    );
+                  }}
+                />
+              )}
+            </>
+          )}
+        </BottomSheet>
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F3F6FA', position: 'relative' },
-  mapArea: { flex: 1, minHeight: 0, position: 'relative' },
-  placeHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingBottom: 10 },
-  nameLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  screen: {
+    flex: 1,
+    backgroundColor: "#F3F6FA",
+    position: "relative"
+  },
+  mapArea: { flex: 1, minHeight: 0, position: "relative" },
+  placeHeader: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 12,
+    paddingBottom: 10
+  },
+  nameLine: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6
+  },
   nameText: { flexShrink: 1 },
   walkLabel: {
     flexShrink: 0,
-    overflow: 'hidden',
-    color: '#126B4B',
-    backgroundColor: '#E7F6EF',
+    overflow: "hidden",
+    color: "#126B4B",
+    backgroundColor: "#E7F6EF",
     borderRadius: 8,
     paddingHorizontal: 6,
     paddingVertical: 2,
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700"
   },
-  walkLabelOff: { color: '#667085', backgroundColor: '#F2F4F7' },
-  placeWalkLabel: { alignSelf: 'flex-start', marginTop: 6, fontSize: 12 },
-  placeTitle: { color: '#101828', fontSize: 22, fontWeight: '800' },
-  placeSubtitle: { color: '#667085', fontSize: 14, marginTop: 3 },
+  walkLabelOff: {
+    color: "#667085",
+    backgroundColor: "#F2F4F7"
+  },
+  placeWalkLabel: {
+    alignSelf: "flex-start",
+    marginTop: 6,
+    fontSize: 12
+  },
+  placeTitle: {
+    color: "#101828",
+    fontSize: 22,
+    fontWeight: "800"
+  },
+  placeSubtitle: {
+    color: "#667085",
+    fontSize: 14,
+    marginTop: 3
+  },
   closeButton: {
-    width: 30, height: 30, borderRadius: 15, backgroundColor: '#EEF0F3',
-    alignItems: 'center', justifyContent: 'center',
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: "#EEF0F3",
+    alignItems: "center",
+    justifyContent: "center"
   },
   searchBar: {
-    position: 'absolute',
+    position: "absolute",
     top: 12,
     left: 16,
     right: 16,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     paddingHorizontal: 15,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 10,
     elevation: 3,
-    shadowColor: '#1F2937',
+    shadowColor: "#1F2937",
     shadowOpacity: 0.1,
     shadowRadius: 10,
-    shadowOffset: { width: 0, height: 3 },
+    shadowOffset: { width: 0, height: 3 }
   },
-  searchInput: { flex: 1, color: '#182230', fontSize: 14, paddingVertical: 0 },
+  searchInput: {
+    flex: 1,
+    color: "#182230",
+    fontSize: 14,
+    paddingVertical: 0
+  },
   mapTag: {
-    position: 'absolute',
+    position: "absolute",
     left: 16,
     bottom: 12,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 14,
     paddingHorizontal: 10,
     paddingVertical: 6,
-    elevation: 2,
+    elevation: 2
   },
-  mapTagText: { fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: '#475467' },
+  mapTagText: {
+    fontSize: 12,
+    fontWeight: "800",
+    letterSpacing: 0.6,
+    color: "#475467"
+  },
   panelHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 12,
-    gap: 8,
+    gap: 8
   },
   headerText: { flex: 1 },
-  panelTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: '#17212F' },
-  panelSubtitle: { fontSize: 13, color: '#667085', marginTop: 3 },
+  panelTitle: {
+    fontSize: 17,
+    lineHeight: 22,
+    fontWeight: "700",
+    color: "#17212F"
+  },
+  panelSubtitle: {
+    fontSize: 13,
+    color: "#667085",
+    marginTop: 3
+  },
   locationButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 5,
     paddingHorizontal: 9,
     paddingVertical: 8,
-    backgroundColor: '#F4F7FB',
-    borderRadius: 12,
+    backgroundColor: "#F4F7FB",
+    borderRadius: 12
   },
-  locationText: { fontSize: 12, color: '#475467' },
-  permissionNote: { color: '#667085', fontSize: 13, marginTop: -7, marginBottom: 7 },
-  filters: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginBottom: 10, flexShrink: 0 },
+  locationText: { fontSize: 12, color: "#475467" },
+  permissionNote: {
+    color: "#667085",
+    fontSize: 13,
+    marginTop: -7,
+    marginBottom: 7
+  },
+  filters: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 10,
+    flexShrink: 0
+  },
   filterChip: {
     borderWidth: 1,
-    borderColor: '#D5DCE6',
+    borderColor: "#D5DCE6",
     borderRadius: 14,
     paddingHorizontal: 9,
     paddingVertical: 4,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff"
   },
-  filterSelected: { backgroundColor: '#EAF1FF', borderColor: '#3478F6' },
-  filterText: { color: '#475467', fontSize: 12, fontWeight: '600' },
-  filterTextSelected: { color: '#225CC2' },
+  filterSelected: {
+    backgroundColor: "#EAF1FF",
+    borderColor: "#3478F6"
+  },
+  filterText: {
+    color: "#475467",
+    fontSize: 12,
+    fontWeight: "600"
+  },
+  filterTextSelected: { color: "#225CC2" },
   clearFilters: { paddingHorizontal: 6, paddingVertical: 5 },
-  clearFiltersText: { color: '#225CC2', fontSize: 12, fontWeight: '600' },
+  clearFiltersText: {
+    color: "#225CC2",
+    fontSize: 12,
+    fontWeight: "600"
+  },
   listContent: { paddingBottom: 12 },
   buildingHeader: {
-    color: '#344054',
+    color: "#344054",
     fontSize: 13,
-    fontWeight: '800',
+    fontWeight: "800",
     letterSpacing: 0.15,
     marginTop: 7,
     marginBottom: 6,
-    paddingHorizontal: 2,
+    paddingHorizontal: 2
   },
   bathroomRow: {
     minHeight: 58,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     paddingHorizontal: 10,
     paddingVertical: 8,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'transparent',
-    backgroundColor: '#F8FAFC',
+    borderColor: "transparent",
+    backgroundColor: "#F8FAFC",
     marginBottom: 7,
-    gap: 10,
+    gap: 10
   },
-  rowSelected: { borderColor: '#3478F6', backgroundColor: '#EEF4FF' },
-  rowPressed: { backgroundColor: '#EEF4FF' },
+  rowSelected: {
+    borderColor: "#3478F6",
+    backgroundColor: "#EEF4FF"
+  },
+  rowPressed: { backgroundColor: "#EEF4FF" },
   pinIcon: {
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#E7FBF4',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#E7FBF4",
+    alignItems: "center",
+    justifyContent: "center"
   },
   rowText: { flex: 1, gap: 3 },
-  bathroomName: { fontSize: 16, fontWeight: '600', color: '#202B3A' },
-  buildingName: { fontSize: 13, color: '#667085' },
-  verifiedText: { fontSize: 11, color: '#126B4B', fontWeight: '600' },
-  unverifiedText: { fontSize: 11, color: '#8D5812', fontWeight: '600' },
-  safetyAvailableText: { fontSize: 11, color: '#225CC2', fontWeight: '700' },
-  rowMeta: { alignItems: 'flex-end', gap: 3 },
-  ratingLine: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  ratingValue: { color: '#475467', fontSize: 13, fontWeight: '600' },
-  emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 7, paddingBottom: 12 },
-  emptyTitle: { color: '#263244', fontWeight: '700', fontSize: 16 },
-  emptyText: { color: '#667085', fontSize: 14, textAlign: 'center' },
+  bathroomName: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#202B3A"
+  },
+  buildingName: { fontSize: 13, color: "#667085" },
+  verifiedText: {
+    fontSize: 11,
+    color: "#126B4B",
+    fontWeight: "600"
+  },
+  unverifiedText: {
+    fontSize: 11,
+    color: "#8D5812",
+    fontWeight: "600"
+  },
+  safetyAvailableText: {
+    fontSize: 11,
+    color: "#225CC2",
+    fontWeight: "700"
+  },
+  rowMeta: { alignItems: "flex-end", gap: 3 },
+  ratingLine: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 2
+  },
+  ratingValue: {
+    color: "#475467",
+    fontSize: 13,
+    fontWeight: "600"
+  },
+  emptyState: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7,
+    paddingBottom: 12
+  },
+  emptyTitle: {
+    color: "#263244",
+    fontWeight: "700",
+    fontSize: 16
+  },
+  emptyText: {
+    color: "#667085",
+    fontSize: 14,
+    textAlign: "center"
+  }
 });

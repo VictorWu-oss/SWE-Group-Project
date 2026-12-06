@@ -16,7 +16,8 @@ text chat remain future work.
 |---|---|
 | Expo app (web version, anyone can open it) | https://toilet-tracker-cal-poly.expo.app |
 | API (Render) | https://toilettracker.onrender.com/api/health |
-| React web client (Render) | https://toilettrackerweb.onrender.com |
+| React web client (Azure Static Web Apps) | https://gray-island-04e78671e.5.azurestaticapps.net |
+| React web client (Render, older copy) | https://toilettrackerweb.onrender.com |
 
 The web version of the Expo app shows the same campus map as the phone app,
 plus the bathroom list, details, directions, sign-in, and ratings.
@@ -149,8 +150,13 @@ publishes https://toilet-tracker-cal-poly.expo.app (see
 `.github/workflows/publish-website.yml` and the repo's **Actions** tab). It
 uses the `EXPO_TOKEN` repository secret (an access token from
 https://expo.dev/settings/access-tokens). To publish again without a merge,
-open **Actions → Publish website → Run workflow**. Pull requests also run the
-tests (`.github/workflows/tests.yml`) and show ✅ or ❌.
+open **Actions → Publish website → Run workflow**.
+
+Continuous integration (`.github/workflows/ci-testing.yml`) runs on every pull
+request and every push to `main`: `npm ci`, `npm run lint` (ESLint and a
+Prettier check), `npm run build`, then `npm test`, and shows ✅ or ❌. Run the
+same checks locally with `npm run lint && npm run build && npm test`; fix
+formatting with `npm run format`.
 
 To publish by hand from a computer instead:
 
@@ -356,9 +362,23 @@ Busyness is the latest community report, not live occupancy. The app displays
 the report timestamp. Cleanliness averages and review counts are computed
 from saved submissions.
 
-## Deployment (Render)
+## Deployment (CI/CD)
 
-Both Render services deploy automatically on every push to `main`.
+Every push to `main` first runs **CI Testing**
+(`.github/workflows/ci-testing.yml`: install, lint, build, test). Deployments
+happen only after that passes:
+
+| What | Where | How it deploys |
+|---|---|---|
+| React web client | Azure Static Web Apps (`toilettracker-web`, Free plan) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` runs when CI Testing succeeds on `main`, builds `packages/react-frontend` with `VITE_API_URL` pointing at the Render API, and uploads `dist` |
+| API | Render (`ToiletTracker`) | Render auto-deploy set to **After CI Checks Pass** |
+| Expo web app | EAS Hosting | `.github/workflows/publish-website.yml` (runs the tests itself before publishing) |
+
+The API stays on Render because the Azure for Students subscription has no
+App Service quota (Free F1 and Basic B1 both report a limit of 0, and the
+automatic quota request was denied).
+
+### Render
 
 | Service | Type | Settings |
 |---|---|---|

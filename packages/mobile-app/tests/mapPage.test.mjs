@@ -1,82 +1,146 @@
-import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import { makeMapHtml, parseMapMessage } from '../src/2d/mapPage.ts';
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  makeMapHtml,
+  parseMapMessage
+} from "../src/2d/mapPage.ts";
 
-test('parseMapMessage reads select messages from JSON strings and objects', () => {
-  assert.deepEqual(parseMapMessage('{"type":"select","id":"b1"}'), { type: 'select', id: 'b1' });
-  assert.deepEqual(parseMapMessage({ type: 'select', id: 'b1' }), { type: 'select', id: 'b1' });
+test("parseMapMessage reads select messages from JSON strings and objects", () => {
+  assert.deepEqual(
+    parseMapMessage('{"type":"select","id":"b1"}'),
+    { type: "select", id: "b1" }
+  );
+  assert.deepEqual(
+    parseMapMessage({ type: "select", id: "b1" }),
+    { type: "select", id: "b1" }
+  );
 });
 
-test('parseMapMessage reads error messages', () => {
-  assert.deepEqual(parseMapMessage('{"type":"error"}'), { type: 'error' });
+test("parseMapMessage reads error messages", () => {
+  assert.deepEqual(parseMapMessage('{"type":"error"}'), {
+    type: "error"
+  });
 });
 
-test('parseMapMessage ignores malformed or unknown messages', () => {
-  for (const value of ['not json', '[]', null, { type: 'select' }, { type: 'select', id: 5 }, { type: 'other' }]) {
-    assert.equal(parseMapMessage(value), null, `expected null for ${JSON.stringify(value)}`);
+test("parseMapMessage ignores malformed or unknown messages", () => {
+  for (const value of [
+    "not json",
+    "[]",
+    null,
+    { type: "select" },
+    { type: "select", id: 5 },
+    { type: "other" }
+  ]) {
+    assert.equal(
+      parseMapMessage(value),
+      null,
+      `expected null for ${JSON.stringify(value)}`
+    );
   }
 });
 
-test('map page posts through a bridge that works in a WebView or an iframe', () => {
+test("map page posts through a bridge that works in a WebView or an iframe", () => {
   const html = makeMapHtml([], null, null, null);
   assert.match(html, /window\.parent\.postMessage/);
   assert.match(html, /window\.ReactNativeWebView/);
-  const directCalls = html.match(/window\.ReactNativeWebView\.postMessage\(/g) ?? [];
-  assert.equal(directCalls.length, 1, 'only the bridge calls ReactNativeWebView.postMessage');
+  const directCalls =
+    html.match(/window\.ReactNativeWebView\.postMessage\(/g) ??
+    [];
+  assert.equal(
+    directCalls.length,
+    1,
+    "only the bridge calls ReactNativeWebView.postMessage"
+  );
 });
 
-test('map page escapes bathroom data that looks like closing script tags', () => {
-  const html = makeMapHtml([{
-    id: 'x', name: '</script><b>', building: 'Business Building (3)',
-    latitude: null, longitude: null,
-  }], null, null, null);
-  assert.ok(!html.includes('</script><b>'));
+test("map page escapes bathroom data that looks like closing script tags", () => {
+  const html = makeMapHtml(
+    [
+      {
+        id: "x",
+        name: "</script><b>",
+        building: "Business Building (3)",
+        latitude: null,
+        longitude: null
+      }
+    ],
+    null,
+    null,
+    null
+  );
+  assert.ok(!html.includes("</script><b>"));
 });
 
-test('web map frame is not sandboxed, so OpenStreetMap tile requests carry a Referer', async () => {
-  const { webMapFrameProps } = await import('../src/2d/mapPage.ts');
-  const props = webMapFrameProps('<html></html>');
-  assert.equal(props.srcDoc, '<html></html>');
-  assert.equal(props.title, 'Campus map');
-  assert.equal('sandbox' in props, false, 'an opaque-origin sandbox sends no Referer and OSM blocks the tiles');
-  assert.equal(props.style.position, 'absolute');
+test("web map frame is not sandboxed, so OpenStreetMap tile requests carry a Referer", async () => {
+  const { webMapFrameProps } =
+    await import("../src/2d/mapPage.ts");
+  const props = webMapFrameProps("<html></html>");
+  assert.equal(props.srcDoc, "<html></html>");
+  assert.equal(props.title, "Campus map");
+  assert.equal(
+    "sandbox" in props,
+    false,
+    "an opaque-origin sandbox sends no Referer and OSM blocks the tiles"
+  );
+  assert.equal(props.style.position, "absolute");
   assert.equal(props.style.inset, 0);
 });
 
-test('navigation map page loads leaflet-rotate and accepts live updates', () => {
-  const html = makeMapHtml([], null, null, null, { navigation: true });
+test("navigation map page loads leaflet-rotate and accepts live updates", () => {
+  const html = makeMapHtml([], null, null, null, {
+    navigation: true
+  });
   assert.match(html, /leaflet-rotate@0\.6\.2/);
   assert.match(html, /window\.__ttNav\s*=/);
   assert.match(html, /setBearing/);
   assert.match(html, /userpan/);
 });
 
-test('the normal map page does not load the rotation add-on', () => {
-  assert.doesNotMatch(makeMapHtml([], null, null, null), /leaflet-rotate/);
+test("the normal map page does not load the rotation add-on", () => {
+  assert.doesNotMatch(
+    makeMapHtml([], null, null, null),
+    /leaflet-rotate/
+  );
 });
 
-test('parseMapMessage reads userpan messages', () => {
-  assert.deepEqual(parseMapMessage('{"type":"userpan"}'), { type: 'userpan' });
+test("parseMapMessage reads userpan messages", () => {
+  assert.deepEqual(parseMapMessage('{"type":"userpan"}'), {
+    type: "userpan"
+  });
 });
 
-test('in navigation the route line is drawn in the rotating pane so it turns with the map', () => {
-  const html = makeMapHtml([], null, null, null, { navigation: true });
-  assert.match(html, /createPane\('routePane',\s*navigation&&map\.getPane\('rotatePane'\)/);
+test("in navigation the route line is drawn in the rotating pane so it turns with the map", () => {
+  const html = makeMapHtml([], null, null, null, {
+    navigation: true
+  });
+  assert.match(
+    html,
+    /createPane\('routePane',\s*navigation&&map\.getPane\('rotatePane'\)/
+  );
 });
 
-test('the map page only re-bears and re-centers when the values change', () => {
-  const html = makeMapHtml([], null, null, null, { navigation: true });
+test("the map page only re-bears and re-centers when the values change", () => {
+  const html = makeMapHtml([], null, null, null, {
+    navigation: true
+  });
   assert.match(html, /lastBearing/);
   assert.match(html, /lastCenter/);
 });
 
-test('tiles come from the canonical OpenStreetMap address', () => {
+test("tiles come from the canonical OpenStreetMap address", () => {
   const html = makeMapHtml([], null, null, null);
-  assert.match(html, /https:\/\/tile\.openstreetmap\.org\/\{z\}\/\{x\}\/\{y\}\.png/);
+  assert.match(
+    html,
+    /https:\/\/tile\.openstreetmap\.org\/\{z\}\/\{x\}\/\{y\}\.png/
+  );
   assert.doesNotMatch(html, /\{s\}\.tile\.openstreetmap\.org/);
 });
 
-test('the phone map page has a web address so its tile requests carry a Referer', async () => {
-  const { MAP_PAGE_BASE_URL } = await import('../src/2d/mapPage.ts');
-  assert.match(MAP_PAGE_BASE_URL, /^https:\/\/toilet-tracker-cal-poly\.expo\.app\/$/);
+test("the phone map page has a web address so its tile requests carry a Referer", async () => {
+  const { MAP_PAGE_BASE_URL } =
+    await import("../src/2d/mapPage.ts");
+  assert.match(
+    MAP_PAGE_BASE_URL,
+    /^https:\/\/toilet-tracker-cal-poly\.expo\.app\/$/
+  );
 });

@@ -1,0 +1,11 @@
+# Generated or third-party output
+node_modules
+dist
+build
+coverage
+.expo
+web-build
+package-lock.json
+
+# Prose is reviewed by people, not reformatted by the linter
+*.md

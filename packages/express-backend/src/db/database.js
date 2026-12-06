@@ -1,16 +1,26 @@
-const { DatabaseSync } = require('node:sqlite');
-const fs = require('node:fs');
-const path = require('node:path');
+const { DatabaseSync } = require("node:sqlite");
+const fs = require("node:fs");
+const path = require("node:path");
 
-const seedPath = path.join(__dirname, '../../data/bathrooms.seed.json');
+const seedPath = path.join(
+  __dirname,
+  "../../data/bathrooms.seed.json"
+);
 
-function createDatabase(databasePath = process.env.DATABASE_PATH || path.join(__dirname, '../../data/toilet-tracker.sqlite')) {
-  if (databasePath !== ':memory:') {
-    fs.mkdirSync(path.dirname(databasePath), { recursive: true });
+function createDatabase(
+  databasePath = process.env.DATABASE_PATH ||
+    path.join(__dirname, "../../data/toilet-tracker.sqlite")
+) {
+  if (databasePath !== ":memory:") {
+    fs.mkdirSync(path.dirname(databasePath), {
+      recursive: true
+    });
   }
 
   const database = new DatabaseSync(databasePath);
-  database.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
+  database.exec(
+    "PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;"
+  );
   database.exec(`
     CREATE TABLE IF NOT EXISTS bathrooms (
       id TEXT PRIMARY KEY,
@@ -74,31 +84,39 @@ function createDatabase(databasePath = process.env.DATABASE_PATH || path.join(__
 
 function migrateBathroomDirectory(database) {
   const columns = new Map(
-  database.prepare('PRAGMA table_info(bathrooms)').all().map((column) => [column.name, column]),
+    database
+      .prepare("PRAGMA table_info(bathrooms)")
+      .all()
+      .map((column) => [column.name, column])
   );
   const additions = {
-  restroom_type: 'TEXT',
-  amenities_json: 'TEXT',
-  accessibility_json: 'TEXT',
-  hours_json: 'TEXT',
-  timezone: 'TEXT',
-  indoor_directions: 'TEXT',
-  safety_info_json: 'TEXT',
-  directory_verified: 'INTEGER NOT NULL DEFAULT 0',
-  verification_source: 'TEXT',
-  verified_at: 'TEXT',
-  verified_by: 'TEXT',
+    restroom_type: "TEXT",
+    amenities_json: "TEXT",
+    accessibility_json: "TEXT",
+    hours_json: "TEXT",
+    timezone: "TEXT",
+    indoor_directions: "TEXT",
+    safety_info_json: "TEXT",
+    directory_verified: "INTEGER NOT NULL DEFAULT 0",
+    verification_source: "TEXT",
+    verified_at: "TEXT",
+    verified_by: "TEXT"
   };
   for (const [name, definition] of Object.entries(additions)) {
-  if (!columns.has(name)) database.exec(`ALTER TABLE bathrooms ADD COLUMN ${name} ${definition}`);
+    if (!columns.has(name))
+      database.exec(
+        `ALTER TABLE bathrooms ADD COLUMN ${name} ${definition}`
+      );
   }
 
-  const hasRequiredCoordinates = columns.get('latitude')?.notnull || columns.get('longitude')?.notnull;
+  const hasRequiredCoordinates =
+    columns.get("latitude")?.notnull ||
+    columns.get("longitude")?.notnull;
   if (!hasRequiredCoordinates) return;
 
-  database.exec('PRAGMA foreign_keys = OFF');
+  database.exec("PRAGMA foreign_keys = OFF");
   try {
-  database.exec(`
+    database.exec(`
     BEGIN IMMEDIATE;
     CREATE TABLE bathrooms_new (
       id TEXT PRIMARY KEY,
@@ -138,14 +156,17 @@ function migrateBathroomDirectory(database) {
     COMMIT;
   `);
   } catch (error) {
-  database.exec('ROLLBACK');
-  throw error;
+    database.exec("ROLLBACK");
+    throw error;
   } finally {
-  database.exec('PRAGMA foreign_keys = ON');
+    database.exec("PRAGMA foreign_keys = ON");
   }
 }
 
-function seedBathrooms(database, seedData = JSON.parse(fs.readFileSync(seedPath, 'utf8'))) {
+function seedBathrooms(
+  database,
+  seedData = JSON.parse(fs.readFileSync(seedPath, "utf8"))
+) {
   const upsert = database.prepare(`
   INSERT INTO bathrooms (
     id, name, building, latitude, longitude, demo, restroom_type,
@@ -178,9 +199,13 @@ function seedBathrooms(database, seedData = JSON.parse(fs.readFileSync(seedPath,
       bathroom.directoryVerified ? 1 : 0,
       bathroom.verificationSource || null,
       bathroom.verifiedAt || null,
-      bathroom.verifiedBy || null,
+      bathroom.verifiedBy || null
     );
   }
 }
 
-module.exports = { createDatabase, migrateBathroomDirectory, seedBathrooms };
+module.exports = {
+  createDatabase,
+  migrateBathroomDirectory,
+  seedBathrooms
+};
