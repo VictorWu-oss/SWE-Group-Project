@@ -42,7 +42,10 @@ function createAuthRouter(database, { tokenSecret }) {
       return next(error);
     }
 
-    return response.status(201).json({ token: signAccessToken(username, tokenSecret) });
+    return response.status(201).json({
+      token: signAccessToken(username, tokenSecret),
+      user: { username },
+    });
   });
 
   // POST /api/auth/login  body: { username, password }
@@ -67,7 +70,10 @@ function createAuthRouter(database, { tokenSecret }) {
       return response.status(401).json(INVALID_CREDENTIALS);
     }
 
-    return response.json({ token: signAccessToken(user.username, tokenSecret) });
+    return response.json({
+      token: signAccessToken(user.username, tokenSecret),
+      user: { username: user.username },
+    });
   });
 
   return router;
