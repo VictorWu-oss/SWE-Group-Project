@@ -183,3 +183,13 @@ test('sign-in and read routes stay public', async () => {
     assert.notEqual((await login(apiUrl, { username: 'x', password: 'y' })).status, 403);
   });
 });
+
+test('sign-up and sign-in responses include the username for the web client', async () => {
+  await withApi(async (apiUrl) => {
+    const signedUp = await (await signup(apiUrl, { username: 'web.user', password: 'secure-password' })).json();
+    assert.deepEqual(signedUp.user, { username: 'web.user' });
+
+    const signedIn = await (await login(apiUrl, { username: 'lia', password: 'correct-password' })).json();
+    assert.deepEqual(signedIn.user, { username: 'lia' });
+  });
+});
