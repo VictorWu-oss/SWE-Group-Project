@@ -14,12 +14,14 @@ text chat remain future work.
 
 | What | URL |
 |---|---|
-| React web client (Azure Static Web Apps) | https://gray-island-04e78671e.5.azurestaticapps.net |
 | Expo app, web version (EAS Hosting) | https://toilet-tracker-cal-poly.expo.app |
+| React web client (Azure Static Web Apps) | https://gray-island-04e78671e.5.azurestaticapps.net |
+| API (Render) | https://toilettracker.onrender.com/api/health |
 
-The hosted sites need a hosted API to show data. There is no hosted API right
-now (see [Deployment](#deployment-cicd)), so to use the app, run it locally
-with the [Quick Start](#quick-start-for-teammates) below.
+The hosted API is on Render's free plan: it sleeps after 15 minutes without
+traffic, so the first request can take about a minute, and accounts, ratings
+and reports are reset on every deploy or restart. To develop, run everything
+locally with the [Quick Start](#quick-start-for-teammates) below.
 
 ## Quick Start (For Teammates)
 
@@ -75,8 +77,9 @@ web or mobile app. No accounts or cloud services are needed.
 1. Create a branch from `main`, commit, push, and open a pull request.
 2. **CI Testing** runs automatically on the pull request (install, lint,
    build, test). Fix anything it reports; the PR shows ✅ when it passes.
-3. Merge into `main`. CI runs again, and when it passes the React web client
-   redeploys to Azure and the Expo web version republishes automatically.
+3. Merge into `main`. CI runs again, and when it passes the API redeploys on
+   Render, the React web client redeploys to Azure, and the Expo web version
+   republishes, all automatically.
 
 ## Requirements
 
@@ -397,23 +400,23 @@ Every pull request and every push to `main` runs **CI Testing**
 Prettier, `npm run build`, `npm test`). Deployments run only after it passes
 on `main`:
 
-| What | Where | Workflow |
+| What | Where | How it deploys |
 |---|---|---|
+| API | Render web service `ToiletTracker` (free plan) | Render auto-deploy set to **After CI Checks Pass**. Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; env vars `JWT_SECRET` (and optionally `DATABASE_PATH`) |
 | React web client | Azure Static Web Apps (`toilettracker-web`, Free plan, resource group `toilettracker-rg`) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` starts when CI Testing succeeds on `main`, builds `packages/react-frontend`, and uploads `dist` |
 | Expo app, web version | EAS Hosting | `.github/workflows/publish-website.yml` runs the tests, exports, and deploys |
 
-Both hosted builds read the API address from the **`API_URL` repository
+Both hosted web builds read the API address from the **`API_URL` repository
 variable** (GitHub → Settings → Secrets and variables → Actions → Variables),
-for example `https://example.com/api`. When it is not set they fall back to
-`http://localhost:3000/api`, which only works on the computer running the API.
+currently `https://toilettracker.onrender.com/api`. After changing it, re-run
+both deploy workflows from the **Actions** tab (**Run workflow**).
 
-**There is currently no hosted API.** The Express API needs a Node server:
-the Azure for Students subscription has no App Service quota (Free F1 and
-Basic B1 report a limit of 0, and the automatic quota request was denied), and
-the earlier Render services are suspended. To host it again, deploy
-`packages/express-backend` (start command `npm start`, env vars `JWT_SECRET`
-and optionally `DATABASE_PATH`) on any Node 22.13+ host, then set `API_URL`
-and re-run the two deploy workflows from the Actions tab.
+The API is on Render rather than Azure because the Azure for Students
+subscription has no App Service quota (Free F1 and Basic B1 report a limit of
+0, and the automatic quota request was denied). Render's free plan has no
+persistent disk, so the SQLite database is reset on every deploy or restart;
+add a persistent disk or a hosted database before relying on stored data.
+Changing `JWT_SECRET` signs everyone out.
 
 ## Checks
 
