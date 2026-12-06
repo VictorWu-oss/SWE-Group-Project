@@ -44,6 +44,8 @@ type Props = {
   }) => void;
   // Sheet only: ask the parent to expand so the keyboard doesn't cover inputs.
   onRequestExpand?: () => void;
+  // Sheet only: start live turn-by-turn navigation along the previewed route.
+  onStartNavigation?: (start: { origin: Coordinates; route: WalkingRoute }) => void;
 };
 
 const cleanlinessOptions = [1, 2, 3, 4, 5] as const;
@@ -69,6 +71,7 @@ export function BathroomDetailsScreen({
   distanceLabel = null,
   onRouteChange,
   onRequestExpand,
+  onStartNavigation,
 }: Props) {
   const inSheet = variant === 'sheet';
   // Directions requests can finish after this card was closed or swapped.
@@ -308,6 +311,16 @@ export function BathroomDetailsScreen({
                     <Text style={styles.endRouteText}>End route</Text>
                   </Pressable>
                 </View>
+                {onStartNavigation && routeOrigin ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Start walking navigation to ${bathroom.building}`}
+                    onPress={() => onStartNavigation({ origin: routeOrigin, route: walkingRoute })}
+                    style={({ pressed }) => [styles.goButton, pressed && styles.pressed]}
+                  >
+                    <Text style={styles.goText}>Go</Text>
+                  </Pressable>
+                ) : null}
                 {walkingRoute.instructions.map((instruction, index) => (
                   <Text key={`${instruction}-${index}`} style={styles.routeInstruction}>
                     {index + 1}. {instruction}
@@ -543,6 +556,11 @@ const styles = StyleSheet.create({
   secondaryActionText: { color: '#225CC2', fontSize: 16, fontWeight: '700' },
   routeSummary: { marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: '#F3F6FA', gap: 4 },
   routeSummaryHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
+  goButton: {
+    minHeight: 46, borderRadius: 12, backgroundColor: '#16A34A',
+    alignItems: 'center', justifyContent: 'center', marginVertical: 6,
+  },
+  goText: { color: '#fff', fontSize: 18, fontWeight: '800' },
   routeSummaryTitle: { color: '#101828', fontSize: 15, fontWeight: '700' },
   endRouteText: { color: '#B42318', fontSize: 14, fontWeight: '600' },
   infoStrip: {

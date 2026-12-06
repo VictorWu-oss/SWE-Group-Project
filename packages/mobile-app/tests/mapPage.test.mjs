@@ -43,3 +43,30 @@ test('web map frame is sandboxed away from the app origin and fills its containe
   assert.equal(props.style.inset, 0);
   assert.equal(props.style.border, 0);
 });
+
+test('navigation map page loads leaflet-rotate and accepts live updates', () => {
+  const html = makeMapHtml([], null, null, null, { navigation: true });
+  assert.match(html, /leaflet-rotate@0\.6\.2/);
+  assert.match(html, /window\.__ttNav\s*=/);
+  assert.match(html, /setBearing/);
+  assert.match(html, /userpan/);
+});
+
+test('the normal map page does not load the rotation add-on', () => {
+  assert.doesNotMatch(makeMapHtml([], null, null, null), /leaflet-rotate/);
+});
+
+test('parseMapMessage reads userpan messages', () => {
+  assert.deepEqual(parseMapMessage('{"type":"userpan"}'), { type: 'userpan' });
+});
+
+test('in navigation the route line is drawn in the rotating pane so it turns with the map', () => {
+  const html = makeMapHtml([], null, null, null, { navigation: true });
+  assert.match(html, /createPane\('routePane',\s*navigation&&map\.getPane\('rotatePane'\)/);
+});
+
+test('the map page only re-bears and re-centers when the values change', () => {
+  const html = makeMapHtml([], null, null, null, { navigation: true });
+  assert.match(html, /lastBearing/);
+  assert.match(html, /lastCenter/);
+});

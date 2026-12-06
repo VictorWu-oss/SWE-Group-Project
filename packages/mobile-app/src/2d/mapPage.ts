@@ -78,7 +78,9 @@ export function makeMapHtml(
   location: Coordinates | null,
   selectedId: string | null,
   routeCoordinates: Coordinates[] | null,
+  options: { navigation?: boolean } = {},
 ) {
+  const navigation = options.navigation === true;
   // Directory entries represent rooms, while map pins represent their building centroid.
   const mapBathrooms = bathrooms.map((bathroom, index) => {
     const buildingLocation = getBathroomMapLocation(bathroom);
@@ -109,8 +111,11 @@ html,body,#map{height:100%;width:100%;margin:0;background:#e8edf2} .leaflet-cont
 .toilet-pin{width:34px;height:34px;border:2px solid #fff;border-radius:50%;background:#00b884;box-shadow:0 2px 8px #192a3a35;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700}
 .toilet-pin.active{background:#3478f6;transform:scale(1.12)} .me-pin{width:19px;height:19px;border:4px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80}
 .leaflet-control-attribution{font-size:8px!important} .leaflet-bottom{bottom:4px}
+.nav-me{position:relative;width:26px;height:26px} .nav-me .dot{position:absolute;left:4px;top:4px;width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80;box-sizing:border-box}
+.nav-me .cone{position:absolute;left:-17px;top:-30px;width:60px;height:60px;transform-origin:30px 43px;background:radial-gradient(circle at 50% 72%,#3478f6aa 0,#3478f600 70%);clip-path:polygon(50% 72%,18% 0,82% 0);display:none}
 </style></head><body><div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+${navigation ? '<script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js"></script>' : ''}
 <script>
 const bathrooms=${bathroomJson}; const userLocation=${locationJson}; const selectedId=${selectedJson};
 const routeCoordinates=${routeJson};
@@ -118,10 +123,14 @@ const focus=${focusJson}; const defaultCenter=[35.3003,-120.6625];
 const center=focus?[focus.latitude,focus.longitude]:defaultCenter;
 function post(message){const data=JSON.stringify(message);if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(data);}else if(window.parent&&window.parent!==window){window.parent.postMessage(data,'*');}}
 window.onerror=()=>post({type:'error'});
-const map=L.map('map',{zoomControl:false,attributionControl:true}).setView(center,selectedId?18:16);
+const navigation=${navigation ? 'true' : 'false'};
+const map=L.map('map',navigation?{zoomControl:false,attributionControl:true,rotate:true,rotateControl:false,touchRotate:false,bearing:0}:{zoomControl:false,attributionControl:true}).setView(center,navigation?18:(selectedId?18:16));
+map.on('dragstart',()=>post({type:'userpan'}));
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 L.control.zoom({position:'bottomright'}).addTo(map);
-const routePane=map.createPane('routePane');
+// In navigation the route must live in the rotation add-on's rotating pane, or it
+// stays unrotated when the map turns heading-up.
+const routePane=map.createPane('routePane',navigation&&map.getPane('rotatePane')?map.getPane('rotatePane'):undefined);
 routePane.style.zIndex=450;
 bathrooms.forEach((bathroom)=>{
   const active=bathroom.id===selectedId;
@@ -130,18 +139,42 @@ bathrooms.forEach((bathroom)=>{
   if(bathroom.approximatePin){marker.bindTooltip('Approximate building pin',{direction:'top'});}
   marker.on('click',()=>post({type:'select',id:bathroom.id}));
 });
-if(userLocation){L.marker([userLocation.latitude,userLocation.longitude],{icon:L.divIcon({className:'',html:'<div class="me-pin"></div>',iconSize:[19,19],iconAnchor:[9,9]})}).addTo(map)}
+if(userLocation&&!navigation){L.marker([userLocation.latitude,userLocation.longitude],{icon:L.divIcon({className:'',html:'<div class="me-pin"></div>',iconSize:[19,19],iconAnchor:[9,9]})}).addTo(map)}
+// Live navigation updates from the app: move the walker's dot, point its
+// heading cone, follow them, and turn the map heading-up when asked.
+let navMarker=null; let lastBearing=null; let lastCenter=null;
+window.__ttNav=function(update){
+  if(!update||!update.location)return;
+  const latlng=[update.location.latitude,update.location.longitude];
+  if(!navMarker){navMarker=L.marker(latlng,{interactive:false,zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="nav-me"><div class="cone"></div><div class="dot"></div></div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(map);}
+  else{navMarker.setLatLng(latlng);}
+  const heading=typeof update.heading==='number'&&isFinite(update.heading)?update.heading:null;
+  const bearing=update.headingUp&&heading!==null?-heading:0;
+  if(map.setBearing&&bearing!==lastBearing){map.setBearing(bearing);lastBearing=bearing;}
+  const cone=navMarker.getElement()&&navMarker.getElement().querySelector('.cone');
+  if(cone){
+    if(heading===null){cone.style.display='none';}
+    else{const bearing=map.getBearing?map.getBearing():0;cone.style.display='block';cone.style.transform='rotate('+(heading+bearing)+'deg)';}
+  }
+  const centerKey=latlng.join(',');
+  if(update.follow&&centerKey!==lastCenter){map.setView(latlng,Math.max(map.getZoom(),18),{animate:true});lastCenter=centerKey;}
+  if(!update.follow){lastCenter=null;}
+};
+window.addEventListener('message',(event)=>{
+  if(event.source!==window.parent)return;
+  try{const message=typeof event.data==='string'?JSON.parse(event.data):event.data;if(message&&message.type==='navigation'){window.__ttNav(message);}}catch(error){}
+});
 const destination=bathrooms.find((bathroom)=>bathroom.id===selectedId);
 if(routeCoordinates&&routeCoordinates.length>1){
   const route=routeCoordinates.map((point)=>[point.latitude,point.longitude]);
   L.polyline(route,{pane:'routePane',color:'#ffffff',weight:9,opacity:0.9,interactive:false}).addTo(map);
   L.polyline(route,{pane:'routePane',color:'#1677ff',weight:5,opacity:1,interactive:false}).addTo(map);
-  map.fitBounds(route,{padding:[38,38],maxZoom:16});
+  if(!navigation){map.fitBounds(route,{padding:[38,38],maxZoom:16});}
 }
 </script></body></html>`;
 }
 
-export type MapMessage = { type: 'select'; id: string } | { type: 'error' };
+export type MapMessage = { type: 'select'; id: string } | { type: 'error' } | { type: 'userpan' };
 
 // Messages arrive as JSON strings from the map page. Anything else is ignored.
 export function parseMapMessage(data: unknown): MapMessage | null {
@@ -157,6 +190,7 @@ export function parseMapMessage(data: unknown): MapMessage | null {
   const { type, id } = message as { type?: unknown; id?: unknown };
   if (type === 'select' && typeof id === 'string') return { type: 'select', id };
   if (type === 'error') return { type: 'error' };
+  if (type === 'userpan') return { type: 'userpan' };
   return null;
 }
 
