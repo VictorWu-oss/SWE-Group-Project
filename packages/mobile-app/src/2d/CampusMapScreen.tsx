@@ -95,11 +95,18 @@ export function CampusMapScreen({ bathrooms }: Props) {
       : [...current, value]);
   }
 
+  // The newest location request wins: the automatic request on open can
+  // finish after a later tap on Use location.
+  const locationRequest = useRef(0);
+
   async function locateUser(keepSelection = false): Promise<Coordinates | null> {
     if (!keepSelection) setSelectedBathroomId(null);
+    const request = ++locationRequest.current;
+    const isLatest = () => request === locationRequest.current;
     setLocationStatus('loading');
     try {
       const permission = await Location.requestForegroundPermissionsAsync();
+      if (!isLatest()) return null;
       setCanAskAgain(permission.canAskAgain);
       if (permission.status !== 'granted') {
         setLocation(null);
@@ -110,6 +117,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
       const position = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced,
       });
+      if (!isLatest()) return null;
       const coordinates = {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
@@ -118,6 +126,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
       setLocationStatus('granted');
       return coordinates;
     } catch {
+      if (!isLatest()) return null;
       setLocation(null);
       setLocationStatus('unavailable');
       return null;
