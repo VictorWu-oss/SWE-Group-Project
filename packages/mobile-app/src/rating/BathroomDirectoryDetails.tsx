@@ -263,14 +263,24 @@ const styles = StyleSheet.create({
   hoursCard: {
     marginTop: 16,
     padding: 14,
-    backgroundColor: "#F6F8FB",
-    borderRadius: 14
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    shadowColor: "#000",
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2
   },
   sectionCard: {
     marginTop: 18,
     padding: 14,
     borderRadius: 14,
-    backgroundColor: "#F6F8FB"
+    backgroundColor: "#FFFFFF",
+    shadowColor: "#000",
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2
   },
   sectionTitle: {
     color: "#253143",

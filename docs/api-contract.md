@@ -109,17 +109,24 @@ Returns `{ "bathroom": <BathroomSummary> }` with `200`, or
 
 Required JSON request:
 
+Requires `Authorization: Bearer <JWT>`.
+
 ```json
 {
   "installationId": "tt-example-installation-id",
   "cleanliness": 4,
-  "busyness": "Medium"
+  "busyness": "Medium",
+  "comment": "Clean, soap stocked.",
+  "anonymous": false
 }
 ```
 
 `cleanliness` must be an integer from 1 through 5. `busyness` must be exactly
 `Low`, `Medium`, or `High`. `installationId` must match
-`^[A-Za-z0-9._:-]{8,128}$`. The bathroom ID comes from the URL.
+`^[A-Za-z0-9._:-]{8,128}$`. `comment` is optional text (trimmed; blank means
+none; at most 500 characters). `anonymous` is an optional boolean (default
+`false`) that hides the author's username from other people. The bathroom ID
+comes from the URL; the author is the signed-in user.
 
 | Status | Response |
 |---|---|
@@ -133,6 +140,43 @@ The backend enforces one review per installation, bathroom, and
 `America/Los_Angeles` calendar day with a SQLite unique constraint. A successful
 response contains the refreshed aggregate and `reviewedToday` status. Busyness
 is a community report with a timestamp, not live occupancy.
+
+### `GET /bathrooms/:bathroomId/reviews`
+
+Public; an optional `Authorization: Bearer <JWT>` marks the viewer's own
+reviews (an invalid token is treated as signed out). Returns `200`:
+
+```json
+{
+  "reviews": [
+    {
+      "id": 12,
+      "username": "lia",
+      "anonymous": false,
+      "cleanliness": 4,
+      "busyness": "Medium",
+      "comment": "Clean, soap stocked.",
+      "createdAt": "2026-12-06T20:00:00.000Z",
+      "updatedAt": null,
+      "isMine": true
+    }
+  ]
+}
+```
+
+Newest first. `username` is `null` for anonymous reviews and for reviews saved
+before usernames were recorded. `404` for an unknown bathroom.
+
+### `PATCH /bathrooms/:bathroomId/reviews/:reviewId?installationId=<id>`
+
+Author only (`401` signed out, `403` someone else's or a legacy review, `404`
+missing). Body: `cleanliness`, `busyness`, `comment`, `anonymous` (same rules
+as creating). Returns `{ "bathroom": <updated BathroomSummary> }`.
+
+### `DELETE /bathrooms/:bathroomId/reviews/:reviewId?installationId=<id>`
+
+Author only (same errors). Returns `{ "bathroom": <updated BathroomSummary> }`.
+Busyness falls back to the newest remaining review, or none.
 
 ### `PATCH /bathrooms/:bathroomId/directory`
 

@@ -34,6 +34,13 @@ import type {
 import { BathroomDirectoryDetails } from "./BathroomDirectoryDetails";
 import { MaintenanceReportsSection } from "./MaintenanceReportsSection";
 import {
+  AnonymousToggle,
+  CommentField,
+  ReviewsSection
+} from "./ReviewsSection";
+import { commentCounter, normalizeComment } from "./reviews";
+import { cardShadow, colors, radius } from "../main/theme";
+import {
   CampusMap,
   getBathroomMapLocation
 } from "../2d/CampusMap";
@@ -112,6 +119,9 @@ export function BathroomDetailsScreen({
   const [busyness, setBusyness] = useState<Busyness | null>(
     null
   );
+  const [comment, setComment] = useState("");
+  const [anonymous, setAnonymous] = useState(false);
+  const commentTooLong = commentCounter(comment).overLimit;
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -127,7 +137,12 @@ export function BathroomDetailsScreen({
   const [routeVisible, setRouteVisible] = useState(false);
 
   async function handleSubmit() {
-    if (cleanliness === null || busyness === null || submitting)
+    if (
+      cleanliness === null ||
+      busyness === null ||
+      submitting ||
+      commentTooLong
+    )
       return;
     setSubmitting(true);
     setError("");
@@ -137,11 +152,14 @@ export function BathroomDetailsScreen({
         installationId,
         cleanliness,
         busyness,
-        accessToken || ""
+        accessToken || "",
+        { comment: normalizeComment(comment), anonymous }
       );
       onBathroomUpdated(updated);
       setCleanliness(null);
       setBusyness(null);
+      setComment("");
+      setAnonymous(false);
       setSuccessMessage(
         "Thanks. Your rating was saved and the bathroom summary is up to date."
       );
@@ -282,7 +300,8 @@ export function BathroomDetailsScreen({
     : null;
 
   return (
-    <View style={styles.screen}>
+    <View
+      style={[styles.screen, inSheet && styles.screenInSheet]}>
       <Modal
         visible={
           routeVisible &&
@@ -540,7 +559,7 @@ export function BathroomDetailsScreen({
         {routeLoading && !inSheet ? (
           <ActivityIndicator
             size="small"
-            color="#3478F6"
+            color={colors.blue}
             style={styles.routeLoading}
           />
         ) : null}
@@ -564,7 +583,7 @@ export function BathroomDetailsScreen({
             </View>
             <Text style={styles.summaryCaption}>
               {bathroom.reviewCount
-                ? `${bathroom.reviewCount} reviews`
+                ? `${bathroom.reviewCount} ${bathroom.reviewCount === 1 ? "review" : "reviews"}`
                 : "No reviews yet"}
             </Text>
           </View>
@@ -589,6 +608,15 @@ export function BathroomDetailsScreen({
                 ? "Community report freshness is unavailable | not live occupancy"
                 : "No busyness reports yet | not live occupancy"}
         </Text>
+
+        <ReviewsSection
+          bathroomId={bathroom.id}
+          reviewCount={bathroom.reviewCount}
+          installationId={installationId}
+          accessToken={accessToken}
+          refreshKey={`${bathroom.reviewCount}|${bathroom.averageCleanliness}|${bathroom.busynessReportedAt}`}
+          onBathroomUpdated={onBathroomUpdated}
+        />
 
         {!accessToken ? (
           <View style={styles.form}>
@@ -735,9 +763,27 @@ export function BathroomDetailsScreen({
                 </Pressable>
               ))}
             </View>
+            <Text
+              style={[
+                styles.formTitle,
+                styles.busynessHeading
+              ]}>
+              Comment
+            </Text>
+            <CommentField
+              value={comment}
+              onChange={setComment}
+              onFocus={inSheet ? onRequestExpand : undefined}
+            />
+            <AnonymousToggle
+              value={anonymous}
+              onChange={setAnonymous}
+            />
             <Text style={styles.formNote}>
-              Reports are anonymous and limited to one per
-              bathroom each calendar day on this installation.
+              {anonymous
+                ? "Your review will show as Anonymous. You can still edit or delete it."
+                : "Your username will be shown with your review."}{" "}
+              One review per bathroom each day.
             </Text>
             {cleanliness === null || busyness === null ? (
               <Text style={styles.sectionNote}>
@@ -768,7 +814,8 @@ export function BathroomDetailsScreen({
             disabled={
               cleanliness === null ||
               busyness === null ||
-              submitting
+              submitting ||
+              commentTooLong
             }
             onPress={() => {
               void handleSubmit();
@@ -777,7 +824,8 @@ export function BathroomDetailsScreen({
               styles.submitButton,
               (cleanliness === null ||
                 busyness === null ||
-                submitting) &&
+                submitting ||
+                commentTooLong) &&
                 styles.submitDisabled
             ]}>
             {submitting ? (
@@ -790,9 +838,10 @@ export function BathroomDetailsScreen({
           </Pressable>
         ) : null}
         <Text style={styles.privacyNote}>
-          No account needed. One review per installation per
-          bathroom per LA calendar day; this limits repeats, but
-          can&apos;t guarantee one review per person.
+          Browsing needs no account; rating needs one. One
+          review per installation per bathroom per LA calendar
+          day; this limits repeats, but can&apos;t guarantee one
+          review per person.
         </Text>
 
         <MaintenanceReportsSection
@@ -811,7 +860,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 46,
     borderRadius: 12,
-    backgroundColor: "#3478F6",
+    backgroundColor: colors.blue,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -826,7 +875,7 @@ const styles = StyleSheet.create({
     minHeight: 46,
     paddingHorizontal: 18,
     borderRadius: 12,
-    backgroundColor: "#EEF3FB",
+    backgroundColor: colors.blueTint,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -872,10 +921,10 @@ const styles = StyleSheet.create({
   infoStrip: {
     flexDirection: "row",
     marginTop: 14,
-    paddingVertical: 10,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: "#EAECF0"
+    paddingVertical: 12,
+    borderRadius: radius.card,
+    backgroundColor: colors.card,
+    ...cardShadow
   },
   infoCell: { flex: 1, paddingHorizontal: 6 },
   infoCellDivider: {
@@ -894,7 +943,11 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     marginTop: 3
   },
-  screen: { flex: 1, backgroundColor: "#fff" },
+  screen: {
+    flex: 1,
+    backgroundColor: colors.groupedBackground
+  },
+  screenInSheet: { backgroundColor: "transparent" },
   navigation: {
     height: 54,
     justifyContent: "center",
@@ -951,8 +1004,9 @@ const styles = StyleSheet.create({
     marginTop: 20,
     paddingVertical: 16,
     paddingHorizontal: 12,
-    backgroundColor: "#F6F8FB",
-    borderRadius: 14
+    backgroundColor: colors.card,
+    borderRadius: radius.card,
+    ...cardShadow
   },
   summaryCell: { flex: 1, alignItems: "center", gap: 4 },
   summaryValueRow: {
@@ -998,11 +1052,18 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 21
   },
-  form: { marginTop: 24 },
+  form: {
+    marginTop: 16,
+    padding: 14,
+    gap: 4,
+    borderRadius: radius.card,
+    backgroundColor: colors.card,
+    ...cardShadow
+  },
   formTitle: {
-    color: "#253143",
-    fontSize: 16,
-    fontWeight: "700"
+    color: colors.label,
+    fontSize: 17,
+    fontWeight: "600"
   },
   authInput: {
     borderWidth: 1,
@@ -1056,7 +1117,7 @@ const styles = StyleSheet.create({
   },
   busynessSelected: {
     backgroundColor: "#EAF1FF",
-    borderColor: "#3478F6"
+    borderColor: colors.blue
   },
   busynessOptionText: {
     color: "#475467",
@@ -1092,7 +1153,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#3478F6",
+    backgroundColor: colors.blue,
     borderRadius: 14,
     marginTop: 22
   },
