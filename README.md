@@ -262,19 +262,28 @@ restart Expo so it reloads the setting.
 
 The 2D map uses Leaflet and OpenStreetMap tiles; it requires an internet
 connection but no API key or paid map credential. Map data includes
-OpenStreetMap attribution in the app. If location permission is denied or
-unavailable, the map and bathroom list remain usable and the list sorts by
-name instead of distance. Search matches bathroom names and building names.
-Tapping a marker or list item opens the same bathroom details route. Search
-filters map markers and list results together.
-Location permission is requested only when the user taps **Use location**.
-The map/list can be searched without location. The optional rating filters use
-the community cleanliness average (4+) and latest busyness report.
+OpenStreetMap attribution in the app. Search matches bathroom names and
+building names, and filters map markers and list results together.
+
+The app asks for location access as soon as it opens: the system prompt on
+phones, or the browser's permission popup on computers. With location on, each
+bathroom shows a "0.2 mi · 4 min walk" label next to its name (in the list and
+on its place card), measured to the building-center pin at 5 km/h. If location
+is refused, the app explains how to turn it on for that device (browser
+address bar on computers; Settings on phones, with **Open Settings** when the
+phone won't ask again), labels read "Turn on location", and the map and list
+stay usable. The list is A-Z by building by default; **Nearest** and **Top
+rated** are optional sorts. The optional rating filters use the community
+cleanliness average (4+) and latest busyness report.
+
+Tapping a marker or list item opens an Apple Maps-style place card in the
+bottom sheet (drag the top edge between small, half, and almost-full heights).
+`/bathroom/<id>` still opens a full details page for direct links.
 
 The app uses Expo Router for its discovery and bathroom-details screens. Its
 directory filters can combine community ratings, verified restroom type,
 verified accessibility, amenities, and verified campus safety information,
-with name/distance/rating sorting. Bathroom details show opening-hours state,
+with A-Z (default), distance, or rating sorting. Bathroom details show opening-hours state,
 sourced safety information, features, directions, and a user-submitted
 maintenance report workflow. Unknown or unverified data is labeled rather than
 inferred. The safety filter only matches verified campus-source entries; no
@@ -376,9 +385,10 @@ lint/build checks; and the mobile TypeScript check.
    `EXPO_PUBLIC_API_URL` in `packages/mobile-app/.env` to the computer's LAN
    address, then restart Expo.
 3. Open the app and confirm the map markers and bathroom list appear.
-4. Confirm location has not been requested at launch. Tap **Use location**;
-   allow or deny it, then verify distance sorting or usable alphabetical
-   fallback respectively. Retry from the location button.
+4. Confirm the location prompt appears at launch. Allow it and verify the
+   "mi · min walk" labels and **Nearest** sorting; deny it and verify the
+   help text, "Turn on location" labels, and A-Z list. Retry from the
+   location button.
 5. Search for a bathroom or building; verify both map markers and list rows
    filter together. Clear the query and verify both restore.
 6. Tap **Cleanliness 4+** and each busyness filter; verify results reflect
