@@ -256,6 +256,7 @@ export function BathroomDetailsScreen({
         style={styles.scroll}
         contentContainerStyle={inSheet ? styles.sheetContent : styles.content}
         keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={!inSheet}
       >
         {inSheet ? (
           <>
