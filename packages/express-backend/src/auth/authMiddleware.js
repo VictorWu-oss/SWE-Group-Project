@@ -48,4 +48,23 @@ function createRequireUser(tokenSecret) {
   };
 }
 
-module.exports = { createRequireUser };
+// For public routes that personalize when signed in: sets request.user for a
+// valid token and otherwise continues as a signed-out visitor (never 401).
+function createOptionalUser(tokenSecret) {
+  return function optionalUser(request, _response, next) {
+    const [scheme, token] = (
+      request.get("authorization") || ""
+    ).split(" ");
+    if (tokenSecret && scheme === "Bearer" && token) {
+      try {
+        const payload = verifyAccessToken(token, tokenSecret);
+        request.user = { username: payload.username };
+      } catch {
+        // Invalid or expired token: treat as signed out.
+      }
+    }
+    return next();
+  };
+}
+
+module.exports = { createOptionalUser, createRequireUser };

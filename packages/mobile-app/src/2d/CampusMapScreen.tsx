@@ -16,6 +16,7 @@ import {
   TextInput,
   View
 } from "react-native";
+import { cardShadow, colors, radius } from "../main/theme";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import type { Bathroom, Coordinates } from "../main/types";
@@ -394,7 +395,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
             <MaterialCommunityIcons
               name="magnify"
               size={20}
-              color="#667085"
+              color={colors.tertiaryLabel}
             />
             <TextInput
               value={search}
@@ -403,7 +404,9 @@ export function CampusMapScreen({ bathrooms }: Props) {
                 closePlaceCard();
               }}
               placeholder="Search bathrooms or buildings"
-              placeholderTextColor="#858FA0"
+              placeholderTextColor={colors.tertiaryLabel}
+              selectionColor={colors.blue}
+              cursorColor={colors.blue}
               returnKeyType="search"
               accessibilityLabel="Search bathrooms or buildings"
               style={styles.searchInput}
@@ -987,12 +990,12 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   placeTitle: {
-    color: "#101828",
-    fontSize: 22,
-    fontWeight: "800"
+    color: colors.label,
+    fontSize: 24,
+    fontWeight: "700"
   },
   placeSubtitle: {
-    color: "#667085",
+    color: colors.secondaryLabel,
     fontSize: 14,
     marginTop: 3
   },
@@ -1009,24 +1012,28 @@ const styles = StyleSheet.create({
     top: 12,
     left: 16,
     right: 16,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: "#fff",
-    paddingHorizontal: 15,
+    height: 46,
+    borderRadius: radius.control + 2,
+    backgroundColor: colors.card,
+    paddingHorizontal: 12,
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
-    elevation: 3,
-    shadowColor: "#1F2937",
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 3 }
+    gap: 8,
+    elevation: 4,
+    shadowColor: "#000",
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 }
   },
   searchInput: {
     flex: 1,
-    color: "#182230",
-    fontSize: 14,
-    paddingVertical: 0
+    color: colors.label,
+    fontSize: 17,
+    paddingVertical: 0,
+    // Web: no browser focus box around the field (the caret shows focus).
+    ...(Platform.OS === "web"
+      ? ({ outlineStyle: "none", outlineWidth: 0 } as object)
+      : null)
   },
   mapTag: {
     position: "absolute",
@@ -1053,15 +1060,15 @@ const styles = StyleSheet.create({
   },
   headerText: { flex: 1 },
   panelTitle: {
-    fontSize: 17,
-    lineHeight: 22,
+    fontSize: 22,
+    lineHeight: 28,
     fontWeight: "700",
-    color: "#17212F"
+    color: colors.label
   },
   panelSubtitle: {
     fontSize: 13,
-    color: "#667085",
-    marginTop: 3
+    color: colors.secondaryLabel,
+    marginTop: 2
   },
   locationButton: {
     flexDirection: "row",
@@ -1069,10 +1076,10 @@ const styles = StyleSheet.create({
     gap: 5,
     paddingHorizontal: 9,
     paddingVertical: 8,
-    backgroundColor: "#F4F7FB",
-    borderRadius: 12
+    backgroundColor: colors.fill,
+    borderRadius: radius.pill
   },
-  locationText: { fontSize: 12, color: "#475467" },
+  locationText: { fontSize: 13, color: colors.label },
   permissionNote: {
     color: "#667085",
     fontSize: 13,
@@ -1088,23 +1095,24 @@ const styles = StyleSheet.create({
     flexShrink: 0
   },
   filterChip: {
-    borderWidth: 1,
-    borderColor: "#D5DCE6",
-    borderRadius: 14,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    backgroundColor: "#fff"
+    borderRadius: radius.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: colors.card,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.separator,
+    ...cardShadow
   },
   filterSelected: {
-    backgroundColor: "#EAF1FF",
-    borderColor: "#3478F6"
+    backgroundColor: colors.blue,
+    borderColor: colors.blue
   },
   filterText: {
-    color: "#475467",
-    fontSize: 12,
-    fontWeight: "600"
+    color: colors.label,
+    fontSize: 13,
+    fontWeight: "500"
   },
-  filterTextSelected: { color: "#225CC2" },
+  filterTextSelected: { color: "#FFFFFF", fontWeight: "600" },
   clearFilters: { paddingHorizontal: 6, paddingVertical: 5 },
   clearFiltersText: {
     color: "#225CC2",
@@ -1113,32 +1121,34 @@ const styles = StyleSheet.create({
   },
   listContent: { paddingBottom: 12 },
   buildingHeader: {
-    color: "#344054",
+    color: colors.secondaryLabel,
     fontSize: 13,
-    fontWeight: "800",
-    letterSpacing: 0.15,
+    fontWeight: "600",
+    textTransform: "uppercase",
+    letterSpacing: 0.3,
     marginTop: 7,
     marginBottom: 6,
     paddingHorizontal: 2
   },
   bathroomRow: {
-    minHeight: 58,
+    minHeight: 62,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: radius.card,
     borderWidth: 1,
     borderColor: "transparent",
-    backgroundColor: "#F8FAFC",
-    marginBottom: 7,
-    gap: 10
+    backgroundColor: colors.card,
+    marginBottom: 8,
+    gap: 12,
+    ...cardShadow
   },
   rowSelected: {
-    borderColor: "#3478F6",
-    backgroundColor: "#EEF4FF"
+    borderColor: colors.blue,
+    backgroundColor: colors.blueTint
   },
-  rowPressed: { backgroundColor: "#EEF4FF" },
+  rowPressed: { backgroundColor: colors.groupedBackground },
   pinIcon: {
     width: 34,
     height: 34,
@@ -1149,11 +1159,11 @@ const styles = StyleSheet.create({
   },
   rowText: { flex: 1, gap: 3 },
   bathroomName: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: "600",
-    color: "#202B3A"
+    color: colors.label
   },
-  buildingName: { fontSize: 13, color: "#667085" },
+  buildingName: { fontSize: 14, color: colors.secondaryLabel },
   verifiedText: {
     fontSize: 11,
     color: "#126B4B",

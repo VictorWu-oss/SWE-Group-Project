@@ -74,9 +74,11 @@ test("student submits a maintenance issue and sees confirmation and the new repo
     )
   ).toBeTruthy();
   expect(
-    screen.getByText("supplies: Paper towels are out.")
+    screen.getByText("Paper towels are out.")
   ).toBeTruthy();
-  expect(screen.getByText(/^Submitted \|/)).toBeTruthy();
+  // Each report is its own card: category title, status pill, description.
+  expect(screen.getByText("Supplies")).toBeTruthy();
+  expect(screen.getByText("Submitted")).toBeTruthy();
   expect(submitReportMock).toHaveBeenCalledWith(
     "bathroom-1",
     "installation-12345678",

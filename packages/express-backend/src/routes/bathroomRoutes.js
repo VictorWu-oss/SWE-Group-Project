@@ -1,8 +1,11 @@
 const express = require("express");
 const {
   getBathroomSummaries,
+  deleteReview,
   getBathroomSummary,
-  submitReview
+  listReviews,
+  submitReview,
+  updateReview
 } = require("../services/reviewService");
 const {
   getMaintenanceReports,
@@ -19,7 +22,8 @@ function createBathroomRouter(
   {
     adminToken,
     adminName,
-    requireUser = (_request, _response, next) => next()
+    requireUser = (_request, _response, next) => next(),
+    optionalUser = (_request, _response, next) => next()
   }
 ) {
   const router = express.Router();
@@ -64,6 +68,24 @@ function createBathroomRouter(
     return response.json({ bathroom });
   });
 
+  router.get(
+    "/:bathroomId/reviews",
+    optionalUser,
+    (request, response, next) => {
+      try {
+        return response.json({
+          reviews: listReviews(
+            database,
+            request.params.bathroomId,
+            request.user?.username ?? null
+          )
+        });
+      } catch (error) {
+        return sendServiceError(error, response, next);
+      }
+    }
+  );
+
   router.post(
     "/:bathroomId/reviews",
     requireUser,
@@ -79,7 +101,12 @@ function createBathroomRouter(
                 bathroomId: request.params.bathroomId
               }
             : requestBody;
-        const bathroom = submitReview(database, reviewInput);
+        const bathroom = submitReview(
+          database,
+          reviewInput,
+          new Date(),
+          request.user?.username ?? null
+        );
         return response.status(201).json({ bathroom });
       } catch (error) {
         if (error.statusCode) {
@@ -88,6 +115,49 @@ function createBathroomRouter(
             .json({ error: error.message });
         }
         return next(error);
+      }
+    }
+  );
+
+  // Author-only changes to an existing review. installationId (query) only
+  // personalizes the returned summary's reviewedToday flag.
+  router.patch(
+    "/:bathroomId/reviews/:reviewId",
+    requireUser,
+    (request, response, next) => {
+      try {
+        const bathroom = updateReview(database, {
+          bathroomId: request.params.bathroomId,
+          reviewId: request.params.reviewId,
+          username: request.user.username,
+          input: request.body,
+          installationId: String(
+            request.query.installationId || ""
+          )
+        });
+        return response.json({ bathroom });
+      } catch (error) {
+        return sendServiceError(error, response, next);
+      }
+    }
+  );
+
+  router.delete(
+    "/:bathroomId/reviews/:reviewId",
+    requireUser,
+    (request, response, next) => {
+      try {
+        const bathroom = deleteReview(database, {
+          bathroomId: request.params.bathroomId,
+          reviewId: request.params.reviewId,
+          username: request.user.username,
+          installationId: String(
+            request.query.installationId || ""
+          )
+        });
+        return response.json({ bathroom });
+      } catch (error) {
+        return sendServiceError(error, response, next);
       }
     }
   );

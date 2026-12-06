@@ -182,7 +182,32 @@ function createDatabase(
   CREATE INDEX IF NOT EXISTS maintenance_bathroom_idx
     ON maintenance_reports(bathroom_id, created_at DESC);
   `);
+  migrateReviewColumns(database);
   return database;
+}
+
+// Review authorship and comments were added after launch; add the columns to
+// databases created before that. Older reviews keep a null author, so they
+// show as Anonymous and nobody can edit or delete them.
+function migrateReviewColumns(database) {
+  const columns = new Set(
+    database
+      .prepare("PRAGMA table_info(reviews)")
+      .all()
+      .map((column) => column.name)
+  );
+  const additions = {
+    author_username: "TEXT",
+    anonymous: "INTEGER NOT NULL DEFAULT 0",
+    comment: "TEXT",
+    updated_at: "TEXT"
+  };
+  for (const [name, definition] of Object.entries(additions)) {
+    if (!columns.has(name))
+      database.exec(
+        `ALTER TABLE reviews ADD COLUMN ${name} ${definition}`
+      );
+  }
 }
 
 function migrateBathroomDirectory(database) {
@@ -311,6 +336,7 @@ module.exports = {
   createDatabase,
   isUniqueConstraintError,
   migrateBathroomDirectory,
+  migrateReviewColumns,
   openDatabaseFromEnv,
   seedBathrooms,
   selectDatabaseTarget

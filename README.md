@@ -383,8 +383,13 @@ device's secure storage. The API stores reviews in SQLite and shares their
 aggregates with all app installations using that API database. A database
 unique constraint enforces at most one review per installation, bathroom,
 and `America/Los_Angeles` calendar day, including concurrent submissions.
-Submitting a review requires a signed-in account, but reviews are stored
-without the username or any other profile fields.
+Submitting a review requires a signed-in account. Each review stores its
+author's username, an optional comment (up to 500 characters) and whether it
+was posted anonymously. Anyone can read a bathroom's reviews (**See reviews**
+on the place card); anonymous reviews show "Anonymous" and never reveal the
+author to other people. Only the signed-in author can edit or delete a review,
+anonymous or not. Reviews saved before usernames were added show "Anonymous"
+and cannot be edited or deleted. Installation IDs are never shown.
 
 This limits repeat submissions from one installation. It cannot guarantee
 one review per person: a person can use another installation or alter a
@@ -392,7 +397,8 @@ client request. Do not describe the ratings as verified or as one-person,
 one-vote.
 
 Busyness is the latest community report, not live occupancy. The app displays
-the report timestamp. Cleanliness averages and review counts are computed
+the report timestamp. After a review is edited or deleted, busyness falls back
+to the newest remaining review. Cleanliness averages and review counts are computed
 from saved submissions.
 
 ## Deployment (CI/CD)

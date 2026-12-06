@@ -14,6 +14,7 @@ import {
   type RouteStep
 } from "../navigation/progress";
 import { Platform } from "react-native";
+import { parseReview, type Review } from "../rating/reviews";
 import {
   ApiError,
   apiHttpError,
@@ -176,12 +177,18 @@ export async function fetchBathroom(
   return parseBathroom(responseField(body, "bathroom"));
 }
 
+export type ReviewExtras = {
+  comment?: string | null;
+  anonymous?: boolean;
+};
+
 export async function submitBathroomReview(
   bathroomId: string,
   installationId: string,
   cleanliness: CleanlinessRating,
   busyness: Busyness,
-  accessToken: string
+  accessToken: string,
+  { comment = null, anonymous = false }: ReviewExtras = {}
 ): Promise<Bathroom> {
   const body = await request(
     `/bathrooms/${encodeURIComponent(bathroomId)}/reviews`,
@@ -191,8 +198,84 @@ export async function submitBathroomReview(
       body: JSON.stringify({
         installationId,
         cleanliness,
-        busyness
+        busyness,
+        comment,
+        anonymous
       })
+    }
+  );
+  return parseBathroom(responseField(body, "bathroom"));
+}
+
+// Public list, newest first. Sending the token (if signed in) lets the server
+// mark which reviews are yours.
+export async function fetchReviews(
+  bathroomId: string,
+  accessToken: string | null
+): Promise<Review[]> {
+  const body = await request(
+    `/bathrooms/${encodeURIComponent(bathroomId)}/reviews`,
+    accessToken
+      ? { headers: { Authorization: `Bearer ${accessToken}` } }
+      : undefined
+  );
+  const reviews = responseField(body, "reviews");
+  if (!Array.isArray(reviews)) {
+    throw apiInvalidResponseError(
+      "Bathroom service returned an invalid review list."
+    );
+  }
+  try {
+    return reviews.map(parseReview);
+  } catch (error) {
+    throw apiInvalidResponseError(
+      error instanceof Error ? error.message : "Invalid review."
+    );
+  }
+}
+
+function reviewPath(
+  bathroomId: string,
+  reviewId: number,
+  installationId: string
+) {
+  return `/bathrooms/${encodeURIComponent(bathroomId)}/reviews/${reviewId}?installationId=${encodeURIComponent(installationId)}`;
+}
+
+export async function updateReview(
+  bathroomId: string,
+  reviewId: number,
+  installationId: string,
+  accessToken: string,
+  change: {
+    cleanliness: CleanlinessRating;
+    busyness: Busyness;
+    comment: string | null;
+    anonymous: boolean;
+  }
+): Promise<Bathroom> {
+  const body = await request(
+    reviewPath(bathroomId, reviewId, installationId),
+    {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${accessToken}` },
+      body: JSON.stringify(change)
+    }
+  );
+  return parseBathroom(responseField(body, "bathroom"));
+}
+
+export async function deleteReview(
+  bathroomId: string,
+  reviewId: number,
+  installationId: string,
+  accessToken: string
+): Promise<Bathroom> {
+  const body = await request(
+    reviewPath(bathroomId, reviewId, installationId),
+    {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${accessToken}` }
     }
   );
   return parseBathroom(responseField(body, "bathroom"));

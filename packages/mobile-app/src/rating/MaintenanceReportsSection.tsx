@@ -16,6 +16,7 @@ import {
   fetchMaintenanceReports,
   submitMaintenanceReport
 } from "../main/api";
+import { cardShadow, colors, radius } from "../main/theme";
 
 type Props = {
   bathroomId: string;
@@ -224,12 +225,20 @@ export function MaintenanceReportsSection({
       ) : (
         reports.map((report) => (
           <View key={report.id} style={styles.reportRow}>
+            <View style={styles.reportHeader}>
+              <Text style={styles.reportCategory}>
+                {report.category.charAt(0).toUpperCase() +
+                  report.category.slice(1)}
+              </Text>
+              <Text style={styles.statusPill}>
+                {statusLabels[report.status]}
+              </Text>
+            </View>
             <Text style={styles.reportText}>
-              {report.category}: {report.description}
+              {report.description}
             </Text>
-            <Text style={styles.sectionNote}>
-              {statusLabels[report.status]} |{" "}
-              {formatUpdatedAt(report.updatedAt)}
+            <Text style={styles.reportDate}>
+              Updated {formatUpdatedAt(report.updatedAt)}
             </Text>
           </View>
         ))
@@ -242,12 +251,12 @@ const styles = StyleSheet.create({
   sectionCard: {
     marginTop: 18,
     padding: 14,
-    borderRadius: 14,
-    backgroundColor: "#F6F8FB"
+    borderRadius: radius.card,
+    backgroundColor: colors.groupedBackground
   },
   sectionTitle: {
-    color: "#253143",
-    fontSize: 16,
+    color: colors.label,
+    fontSize: 20,
     fontWeight: "700",
     marginBottom: 8
   },
@@ -330,15 +339,41 @@ const styles = StyleSheet.create({
     fontWeight: "600"
   },
   reportRow: {
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "#D5DCE6",
-    paddingTop: 8,
-    marginTop: 8
+    marginTop: 10,
+    padding: 14,
+    borderRadius: radius.card,
+    backgroundColor: colors.card,
+    gap: 6,
+    ...cardShadow
+  },
+  reportHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8
+  },
+  reportCategory: {
+    color: colors.label,
+    fontSize: 17,
+    fontWeight: "600"
+  },
+  statusPill: {
+    overflow: "hidden",
+    color: colors.blue,
+    backgroundColor: colors.blueTint,
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    fontSize: 12,
+    fontWeight: "700"
   },
   reportText: {
-    color: "#344054",
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 4
+    color: colors.label,
+    fontSize: 15,
+    lineHeight: 21
+  },
+  reportDate: {
+    color: colors.tertiaryLabel,
+    fontSize: 13
   }
 });

@@ -7,7 +7,10 @@ const {
   createRoutingRouter
 } = require("./routes/routingRoutes");
 const { createAuthRouter } = require("./routes/authRoutes");
-const { createRequireUser } = require("./auth/authMiddleware");
+const {
+  createOptionalUser,
+  createRequireUser
+} = require("./auth/authMiddleware");
 
 function createApiApp(
   database,
@@ -20,6 +23,7 @@ function createApiApp(
   } = {}
 ) {
   const requireUser = createRequireUser(tokenSecret);
+  const optionalUser = createOptionalUser(tokenSecret);
   const app = express();
   app.use(cors());
   app.use(express.json({ limit: "16kb" }));
@@ -35,7 +39,8 @@ function createApiApp(
     createBathroomRouter(database, {
       adminToken,
       adminName,
-      requireUser
+      requireUser,
+      optionalUser
     })
   );
   app.use("/api/routes", createRoutingRouter({ routingFetch }));

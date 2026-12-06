@@ -137,9 +137,9 @@ export function BottomSheet({
 
 const styles = StyleSheet.create({
   sheet: {
-    backgroundColor: "#fff",
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
+    backgroundColor: "#F2F2F7",
+    borderTopLeftRadius: 14,
+    borderTopRightRadius: 14,
     paddingHorizontal: 16,
     shadowColor: "#101828",
     shadowOpacity: 0.12,
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 5,
     borderRadius: 3,
-    backgroundColor: "#D0D5DD",
+    backgroundColor: "#C7C7CC",
     marginBottom: 10
   },
   body: { flex: 1, minHeight: 0 }
