@@ -79,7 +79,12 @@ function createBathroomRouter(
                 bathroomId: request.params.bathroomId
               }
             : requestBody;
-        const bathroom = submitReview(database, reviewInput);
+        const bathroom = submitReview(
+          database,
+          reviewInput,
+          new Date(),
+          request.user?.username ?? null
+        );
         return response.status(201).json({ bathroom });
       } catch (error) {
         if (error.statusCode) {

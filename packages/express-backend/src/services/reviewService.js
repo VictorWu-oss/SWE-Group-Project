@@ -105,9 +105,15 @@ function getBathroomRows(
     .all(...parameters);
 }
 
-function submitReview(database, input, now = new Date()) {
+function submitReview(
+  database,
+  input,
+  now = new Date(),
+  authorUsername = null
+) {
   const { bathroomId, installationId, cleanliness, busyness } =
     validateReviewInput(input);
+  const { comment, anonymous } = validateReviewExtras(input);
   const day = getLosAngelesDay(now);
   const timestamp = now.toISOString();
   database.exec("BEGIN IMMEDIATE");
@@ -134,8 +140,9 @@ function submitReview(database, input, now = new Date()) {
       .prepare(
         `
       INSERT INTO reviews
-        (bathroom_id, installation_id, review_day, cleanliness, busyness, created_at)
-      VALUES (?, ?, ?, ?, ?, ?)
+        (bathroom_id, installation_id, review_day, cleanliness, busyness, created_at,
+         author_username, anonymous, comment)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     `
       )
       .run(
@@ -144,7 +151,10 @@ function submitReview(database, input, now = new Date()) {
         day,
         cleanliness,
         busyness,
-        timestamp
+        timestamp,
+        authorUsername,
+        anonymous ? 1 : 0,
+        comment
       );
     database
       .prepare(
@@ -168,6 +178,35 @@ function submitReview(database, input, now = new Date()) {
     installationId,
     now
   );
+}
+
+const MAX_COMMENT_LENGTH = 500;
+
+// Optional review fields: a comment (trimmed; blank means none) and whether
+// to hide the author's name from other people.
+function validateReviewExtras(input) {
+  const { comment = null, anonymous = false } = input;
+  if (comment !== null && typeof comment !== "string") {
+    throw Object.assign(new Error("Comment must be text."), {
+      statusCode: 400
+    });
+  }
+  const trimmed = comment === null ? "" : comment.trim();
+  if (trimmed.length > MAX_COMMENT_LENGTH) {
+    throw Object.assign(
+      new Error(
+        `Comments can be at most ${MAX_COMMENT_LENGTH} characters.`
+      ),
+      { statusCode: 400 }
+    );
+  }
+  if (typeof anonymous !== "boolean") {
+    throw Object.assign(
+      new Error("Anonymous must be true or false."),
+      { statusCode: 400 }
+    );
+  }
+  return { comment: trimmed || null, anonymous };
 }
 
 function validateReviewInput(input) {
