@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator,
   Modal,
@@ -32,6 +32,12 @@ type Props = {
   onClose: () => void;
   onBathroomUpdated: (bathroom: Bathroom) => void;
   onAuthenticated: (token: string) => Promise<void>;
+  // 'sheet' renders inside the home screen's bottom sheet (Apple Maps-style
+  // place card): the parent draws the title and close button, and walking
+  // routes go to the main map through onRouteChange.
+  variant?: 'page' | 'sheet';
+  distanceLabel?: string | null;
+  onRouteChange?: (route: { origin: Coordinates; route: WalkingRoute } | null) => void;
 };
 
 const cleanlinessOptions = [1, 2, 3, 4, 5] as const;
@@ -53,7 +59,13 @@ export function BathroomDetailsScreen({
   onClose,
   onBathroomUpdated,
   onAuthenticated,
+  variant = 'page',
+  distanceLabel = null,
+  onRouteChange,
 }: Props) {
+  const inSheet = variant === 'sheet';
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const ratingY = useRef(0);
   const [cleanliness, setCleanliness] = useState<CleanlinessRating | null>(null);
   const [busyness, setBusyness] = useState<Busyness | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -157,7 +169,8 @@ export function BathroomDetailsScreen({
       const route = await fetchWalkingRoute(origin, destination);
       setRouteOrigin(origin);
       setWalkingRoute(route);
-      setRouteVisible(true);
+      if (onRouteChange) onRouteChange({ origin, route });
+      else setRouteVisible(true);
     } catch {
       setDirectionError('A walking route could not be found right now. Please try again.');
     } finally {
@@ -169,7 +182,15 @@ export function BathroomDetailsScreen({
     setRouteVisible(false);
     setWalkingRoute(null);
     setRouteOrigin(null);
+    onRouteChange?.(null);
   }
+
+  const hoursLabel = bathroom.openStatus === 'open'
+    ? 'Open'
+    : bathroom.openStatus === 'closed' ? 'Closed' : 'Unknown';
+  const routeMinutes = walkingRoute
+    ? Math.max(1, Math.round(walkingRoute.durationSeconds / 60))
+    : null;
 
   return (
     <View style={styles.screen}>
@@ -217,6 +238,7 @@ export function BathroomDetailsScreen({
           </ScrollView>
         </View>
       </Modal>
+      {inSheet ? null : (
       <View style={styles.navigation}>
         <Pressable
           accessibilityRole="button"
@@ -228,28 +250,99 @@ export function BathroomDetailsScreen({
           <Text style={styles.backText}>Map</Text>
         </Pressable>
       </View>
+      )}
       <ScrollView
+        ref={scrollRef}
         style={styles.scroll}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={inSheet ? styles.sheetContent : styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.kicker}>BATHROOM DETAILS</Text>
-        <Text style={styles.title}>{bathroom.building}</Text>
-        <Text style={styles.building}>
-          All-gender restroom · {restroomRoomLabel(bathroom.name)}
-        </Text>
+        {inSheet ? (
+          <>
+            <View style={styles.actionRow}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Walking directions to ${bathroom.building}`}
+                disabled={routeLoading}
+                onPress={() => { void openDirections(); }}
+                style={({ pressed }) => [styles.primaryAction, pressed && styles.pressed]}
+              >
+                {routeLoading
+                  ? <ActivityIndicator size="small" color="#fff" />
+                  : <MaterialCommunityIcons name="walk" size={18} color="#fff" />}
+                <Text style={styles.primaryActionText}>
+                  {routeLoading ? 'Finding route…' : routeMinutes ? `${routeMinutes} min` : 'Directions'}
+                </Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Rate this bathroom"
+                onPress={() => scrollRef.current?.scrollTo({ y: ratingY.current, animated: true })}
+                style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}
+              >
+                <MaterialCommunityIcons name="star-outline" size={18} color="#225CC2" />
+                <Text style={styles.secondaryActionText}>Rate</Text>
+              </Pressable>
+            </View>
+            {directionError ? <Text style={styles.errorText}>{directionError}</Text> : null}
+            {walkingRoute ? (
+              <View style={styles.routeSummary}>
+                <View style={styles.routeSummaryHeader}>
+                  <Text style={styles.routeSummaryTitle}>
+                    {Math.round(walkingRoute.distanceMeters)} m · about {routeMinutes} min walk
+                  </Text>
+                  <Pressable accessibilityRole="button" onPress={cancelRoute} hitSlop={8}>
+                    <Text style={styles.endRouteText}>End route</Text>
+                  </Pressable>
+                </View>
+                {walkingRoute.instructions.map((instruction, index) => (
+                  <Text key={`${instruction}-${index}`} style={styles.routeInstruction}>
+                    {index + 1}. {instruction}
+                  </Text>
+                ))}
+              </View>
+            ) : null}
+            <View style={styles.infoStrip}>
+              {[
+                ['HOURS', hoursLabel],
+                ['CLEANLINESS', bathroom.averageCleanliness ? `★ ${bathroom.averageCleanliness.toFixed(1)}` : 'No ratings'],
+                ['BUSYNESS', bathroom.busyness ?? 'No reports'],
+                ['DISTANCE', distanceLabel ?? '—'],
+              ].map(([label, value], index) => (
+                <View key={label} style={[styles.infoCell, index > 0 && styles.infoCellDivider]}>
+                  <Text style={styles.infoLabel}>{label}</Text>
+                  <Text style={styles.infoValue} numberOfLines={1}>{value}</Text>
+                </View>
+              ))}
+            </View>
+          </>
+        ) : (
+          <>
+            <Text style={styles.kicker}>BATHROOM DETAILS</Text>
+            <Text style={styles.title}>{bathroom.building}</Text>
+            <Text style={styles.building}>
+              All-gender restroom · {restroomRoomLabel(bathroom.name)}
+            </Text>
+          </>
+        )}
 
         {bathroom.demo ? (
           <Text style={styles.demoLabel}>DEMO LOCATION | VERIFY BEFORE USE</Text>
         ) : null}
         <BathroomDirectoryDetails
           bathroom={bathroom}
-          directionError={directionError}
+          directionError={inSheet ? '' : directionError}
           onOpenDirections={() => { void openDirections(); }}
+          showDirections={!inSheet}
         />
-        {routeLoading ? <ActivityIndicator size="small" color="#3478F6" style={styles.routeLoading} /> : null}
+        {routeLoading && !inSheet
+          ? <ActivityIndicator size="small" color="#3478F6" style={styles.routeLoading} />
+          : null}
 
-        <View style={styles.summaryRow}>
+        <View
+          style={styles.summaryRow}
+          onLayout={(event) => { ratingY.current = event.nativeEvent.layout.y; }}
+        >
           <View style={styles.summaryCell}>
             <View style={styles.summaryValueRow}>
               <MaterialCommunityIcons name="star" size={17} color="#E89A18" />
@@ -421,6 +514,30 @@ export function BathroomDetailsScreen({
 }
 
 const styles = StyleSheet.create({
+  sheetContent: { paddingBottom: 32 },
+  actionRow: { flexDirection: 'row', gap: 10, marginTop: 4 },
+  primaryAction: {
+    flex: 1, minHeight: 46, borderRadius: 12, backgroundColor: '#3478F6',
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7,
+  },
+  primaryActionText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  secondaryAction: {
+    minHeight: 46, paddingHorizontal: 18, borderRadius: 12, backgroundColor: '#EEF3FB',
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+  },
+  secondaryActionText: { color: '#225CC2', fontSize: 16, fontWeight: '700' },
+  routeSummary: { marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: '#F3F6FA', gap: 4 },
+  routeSummaryHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
+  routeSummaryTitle: { color: '#101828', fontSize: 15, fontWeight: '700' },
+  endRouteText: { color: '#B42318', fontSize: 14, fontWeight: '600' },
+  infoStrip: {
+    flexDirection: 'row', marginTop: 14, paddingVertical: 10,
+    borderTopWidth: 1, borderBottomWidth: 1, borderColor: '#EAECF0',
+  },
+  infoCell: { flex: 1, paddingHorizontal: 6 },
+  infoCellDivider: { borderLeftWidth: 1, borderLeftColor: '#EAECF0' },
+  infoLabel: { color: '#667085', fontSize: 10, fontWeight: '700', letterSpacing: 0.4 },
+  infoValue: { color: '#101828', fontSize: 14, fontWeight: '600', marginTop: 3 },
   screen: { flex: 1, backgroundColor: '#fff' },
   navigation: {
     height: 54,
