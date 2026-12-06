@@ -8,6 +8,7 @@ const {
   createRoutingRouter
 } = require("./routes/routingRoutes");
 const { createAuthRouter } = require("./routes/authRoutes");
+const { createMeRouter } = require("./routes/meRoutes");
 const {
   createOptionalUser,
   createRequireUser
@@ -22,11 +23,22 @@ function createApiApp(
     routingFetch,
     tokenSecret = process.env.JWT_SECRET,
     allowedOrigins = process.env.ALLOWED_ORIGINS,
+    adminUsernames = process.env.ADMIN_USERNAMES,
     rateLimits = {}
   } = {}
 ) {
   const requireUser = createRequireUser(tokenSecret);
   const optionalUser = createOptionalUser(tokenSecret);
+  // Admin accounts (can delete any review or report) are listed by username
+  // in ADMIN_USERNAMES, e.g. "admin". No credentials live in code.
+  const admins = new Set(
+    String(adminUsernames || "")
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean)
+  );
+  const isAdmin = (username) =>
+    Boolean(username) && admins.has(username);
   const app = express();
   // Render (and most hosts) put one proxy in front of the app; trust it so
   // rate limits apply to each visitor's IP, not the proxy's.
@@ -75,15 +87,21 @@ function createApiApp(
   );
   app.use(
     "/api/auth",
-    createAuthRouter(database, { tokenSecret })
+    createAuthRouter(database, {
+      tokenSecret,
+      requireUser,
+      isAdmin
+    })
   );
+  app.use("/api/me", createMeRouter(database, { requireUser }));
   app.use(
     "/api/bathrooms",
     createBathroomRouter(database, {
       adminToken,
       adminName,
       requireUser,
-      optionalUser
+      optionalUser,
+      isAdmin
     })
   );
   app.use("/api/routes", createRoutingRouter({ routingFetch }));

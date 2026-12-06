@@ -10,6 +10,8 @@ const {
 const {
   getMaintenanceReports,
   createMaintenanceReport,
+  deleteMaintenanceReport,
+  resolveMaintenanceReport,
   updateMaintenanceStatus
 } = require("../services/maintenanceService");
 const {
@@ -23,7 +25,8 @@ function createBathroomRouter(
     adminToken,
     adminName,
     requireUser = (_request, _response, next) => next(),
-    optionalUser = (_request, _response, next) => next()
+    optionalUser = (_request, _response, next) => next(),
+    isAdmin = () => false
   }
 ) {
   const router = express.Router();
@@ -77,7 +80,8 @@ function createBathroomRouter(
           reviews: listReviews(
             database,
             request.params.bathroomId,
-            request.user?.username ?? null
+            request.user?.username ?? null,
+            { isAdmin: isAdmin(request.user?.username) }
           )
         });
       } catch (error) {
@@ -151,6 +155,7 @@ function createBathroomRouter(
           bathroomId: request.params.bathroomId,
           reviewId: request.params.reviewId,
           username: request.user.username,
+          isAdmin: isAdmin(request.user.username),
           installationId: String(
             request.query.installationId || ""
           )
@@ -186,6 +191,7 @@ function createBathroomRouter(
 
   router.get(
     "/:bathroomId/maintenance-reports",
+    optionalUser,
     (request, response) => {
       if (
         !database
@@ -199,7 +205,8 @@ function createBathroomRouter(
       return response.json({
         reports: getMaintenanceReports(
           database,
-          request.params.bathroomId
+          request.params.bathroomId,
+          { isAdmin: isAdmin(request.user?.username) }
         )
       });
     }
@@ -207,14 +214,57 @@ function createBathroomRouter(
 
   router.post(
     "/:bathroomId/maintenance-reports",
+    optionalUser,
     (request, response, next) => {
       try {
         const report = createMaintenanceReport(
           database,
           request.params.bathroomId,
-          request.body
+          request.body,
+          new Date(),
+          request.user?.username ?? null
         );
         return response.status(201).json({ report });
+      } catch (error) {
+        return sendServiceError(error, response, next);
+      }
+    }
+  );
+
+  router.post(
+    "/:bathroomId/maintenance-reports/:reportId/resolve",
+    requireUser,
+    (request, response, next) => {
+      try {
+        const report = resolveMaintenanceReport(
+          database,
+          request.params.bathroomId,
+          request.params.reportId,
+          request.user.username
+        );
+        return response.json({ report });
+      } catch (error) {
+        return sendServiceError(error, response, next);
+      }
+    }
+  );
+
+  router.delete(
+    "/:bathroomId/maintenance-reports/:reportId",
+    requireUser,
+    (request, response, next) => {
+      if (!isAdmin(request.user.username)) {
+        return response
+          .status(403)
+          .json({ error: "Only an admin can delete reports." });
+      }
+      try {
+        deleteMaintenanceReport(
+          database,
+          request.params.bathroomId,
+          request.params.reportId
+        );
+        return response.json({ deleted: true });
       } catch (error) {
         return sendServiceError(error, response, next);
       }

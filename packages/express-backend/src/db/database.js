@@ -183,7 +183,27 @@ function createDatabase(
     ON maintenance_reports(bathroom_id, created_at DESC);
   `);
   migrateReviewColumns(database);
+  addMissingColumns(database, "maintenance_reports", {
+    reporter_username: "TEXT",
+    resolved_at: "TEXT",
+    resolved_by: "TEXT"
+  });
   return database;
+}
+
+function addMissingColumns(database, table, additions) {
+  const columns = new Set(
+    database
+      .prepare(`PRAGMA table_info(${table})`)
+      .all()
+      .map((column) => column.name)
+  );
+  for (const [name, definition] of Object.entries(additions)) {
+    if (!columns.has(name))
+      database.exec(
+        `ALTER TABLE ${table} ADD COLUMN ${name} ${definition}`
+      );
+  }
 }
 
 // Review authorship and comments were added after launch; add the columns to
