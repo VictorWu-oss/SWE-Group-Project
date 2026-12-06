@@ -1,6 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Linking,
+  Platform,
   SectionList,
   Pressable,
   StyleSheet,
@@ -15,6 +17,9 @@ import {
   distanceBetween,
   filterAndSortBathrooms,
   formatDistance,
+  formatWalkLabel,
+  locationHelp,
+  type LocationState,
   hasVerifiedCampusSafetyInfo,
   type AccessibilityFilter,
   type AmenityFilter,
@@ -34,7 +39,7 @@ type Props = {
   bathrooms: Bathroom[];
 };
 
-type LocationStatus = 'idle' | 'loading' | 'granted' | 'denied' | 'unavailable';
+type LocationStatus = LocationState;
 
 const busynessFilters: Exclude<BusynessFilter, 'any' | null>[] = ['Low', 'Medium', 'High'];
 const accessibilityFilters: AccessibilityFilter[] = [
@@ -72,6 +77,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
   const [search, setSearch] = useState('');
   const [location, setLocation] = useState<Coordinates | null>(null);
   const [locationStatus, setLocationStatus] = useState<LocationStatus>('idle');
+  const [canAskAgain, setCanAskAgain] = useState(true);
   const [selectedBathroomId, setSelectedBathroomId] = useState<string | null>(null);
   const [cleanlinessFilter, setCleanlinessFilter] = useState<CleanlinessFilter>('any');
   const [busynessFilter, setBusynessFilter] = useState<BusynessFilter>('any');
@@ -93,6 +99,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
     setLocationStatus('loading');
     try {
       const permission = await Location.requestForegroundPermissionsAsync();
+      setCanAskAgain(permission.canAskAgain);
       if (permission.status !== 'granted') {
         setLocation(null);
         setLocationStatus('denied');
@@ -115,6 +122,15 @@ export function CampusMapScreen({ bathrooms }: Props) {
       return null;
     }
   }
+
+  // Ask for location as soon as the app opens: the system prompt on phones,
+  // the browser's permission popup on computers.
+  useEffect(() => {
+    void locateUser(true);
+  }, []);
+
+  const needsSettings = Platform.OS !== 'web' && locationStatus === 'denied' && !canAskAgain;
+  const locationHelpText = locationHelp(Platform.OS, locationStatus, canAskAgain);
 
   const orderedBathrooms = useMemo(
     () => filterAndSortBathrooms(
@@ -208,7 +224,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
     idle: 'Use location',
     loading: 'Locating',
     granted: 'Your location',
-    denied: 'Location off',
+    denied: needsSettings ? 'Open Settings' : 'Location off',
     unavailable: 'Location unavailable',
   }[locationStatus];
   const locationDescription = {
@@ -271,7 +287,12 @@ export function CampusMapScreen({ bathrooms }: Props) {
               <Text style={styles.placeTitle} numberOfLines={2}>{selectedBathroom.building}</Text>
               <Text style={styles.placeSubtitle} numberOfLines={1}>
                 All-gender restroom · {restroomRoomLabel(selectedBathroom.name)}
-                {selectedDistance !== null ? ` · ${formatDistance(selectedDistance)}` : ''}
+              </Text>
+              <Text
+                style={[styles.walkLabel, styles.placeWalkLabel, selectedDistance === null && styles.walkLabelOff]}
+                numberOfLines={1}
+              >
+                {formatWalkLabel(selectedDistance)}
               </Text>
             </View>
             <Pressable
@@ -301,7 +322,10 @@ export function CampusMapScreen({ bathrooms }: Props) {
             accessibilityHint={locationDescription}
             accessibilityState={{ disabled: locationStatus === 'loading' }}
             disabled={locationStatus === 'loading'}
-            onPress={() => { void locateUser(); }}
+            onPress={() => {
+              if (needsSettings) void Linking.openSettings();
+              else void locateUser();
+            }}
             style={styles.locationButton}
           >
             {locationStatus === 'loading'
@@ -314,8 +338,8 @@ export function CampusMapScreen({ bathrooms }: Props) {
             <Text style={styles.locationText}>{locationLabel}</Text>
           </Pressable>
         </View>
-        {locationStatus === 'denied' || locationStatus === 'unavailable' ? (
-          <Text style={styles.permissionNote}>{locationDescription}</Text>
+        {locationHelpText ? (
+          <Text accessibilityRole="alert" style={styles.permissionNote}>{locationHelpText}</Text>
         ) : null}
           </>
         )}
@@ -491,9 +515,17 @@ export function CampusMapScreen({ bathrooms }: Props) {
                     <MaterialCommunityIcons name="toilet" size={17} color="#00A978" />
                   </View>
                   <View style={styles.rowText}>
-                    <Text style={styles.bathroomName} numberOfLines={1}>
-                      {item.bathroom.building}
-                    </Text>
+                    <View style={styles.nameLine}>
+                      <Text style={[styles.bathroomName, styles.nameText]} numberOfLines={1}>
+                        {item.bathroom.building}
+                      </Text>
+                      <Text
+                        style={[styles.walkLabel, item.distanceKilometers === null && styles.walkLabelOff]}
+                        numberOfLines={1}
+                      >
+                        {formatWalkLabel(item.distanceKilometers)}
+                      </Text>
+                    </View>
                     <Text style={styles.buildingName} numberOfLines={1}>
                       {restroomRoomLabel(item.bathroom.name)}
                     </Text>
@@ -511,9 +543,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
                         {item.bathroom.averageCleanliness?.toFixed(1) ?? 'N/A'}
                       </Text>
                     </View>
-                    <Text style={styles.distanceText}>
-                      {formatDistance(item.distanceKilometers)}
-                    </Text>
                   </View>
                 </Pressable>
               );
@@ -531,6 +560,21 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#F3F6FA' },
   mapArea: { flex: 1, minHeight: 0, position: 'relative' },
   placeHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingBottom: 10 },
+  nameLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  nameText: { flexShrink: 1 },
+  walkLabel: {
+    flexShrink: 0,
+    overflow: 'hidden',
+    color: '#126B4B',
+    backgroundColor: '#E7F6EF',
+    borderRadius: 8,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  walkLabelOff: { color: '#667085', backgroundColor: '#F2F4F7' },
+  placeWalkLabel: { alignSelf: 'flex-start', marginTop: 6, fontSize: 12 },
   placeTitle: { color: '#101828', fontSize: 22, fontWeight: '800' },
   placeSubtitle: { color: '#667085', fontSize: 14, marginTop: 3 },
   closeButton: {
@@ -644,7 +688,6 @@ const styles = StyleSheet.create({
   rowMeta: { alignItems: 'flex-end', gap: 3 },
   ratingLine: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   ratingValue: { color: '#475467', fontSize: 13, fontWeight: '600' },
-  distanceText: { color: '#667085', fontSize: 12 },
   emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 7, paddingBottom: 12 },
   emptyTitle: { color: '#263244', fontWeight: '700', fontSize: 16 },
   emptyText: { color: '#667085', fontSize: 14, textAlign: 'center' },

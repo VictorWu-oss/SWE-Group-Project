@@ -297,3 +297,24 @@ test('bathroom parsing accepts omitted optional fields but rejects invalid coord
   );
   assert.equal(parseBathroom({ ...fixture.bathroom, latitude: null, longitude: null }).latitude, null);
 });
+
+test('walk label shows distance and walking time once location is known', async () => {
+  const { formatWalkLabel } = await import('../src/main/discovery.ts');
+  assert.equal(formatWalkLabel(0.3219), '0.2 mi · 4 min walk');
+  assert.equal(formatWalkLabel(0.01), '33 ft · 1 min walk');
+  assert.equal(formatWalkLabel(2), '1.2 mi · 24 min walk');
+});
+
+test('walk label asks for location when it is not available', async () => {
+  const { formatWalkLabel } = await import('../src/main/discovery.ts');
+  assert.equal(formatWalkLabel(null), 'Turn on location');
+});
+
+test('location help explains how to turn location back on per platform', async () => {
+  const { locationHelp } = await import('../src/main/discovery.ts');
+  assert.match(locationHelp('web', 'denied', false), /address bar/);
+  assert.match(locationHelp('ios', 'denied', false), /Settings/);
+  assert.match(locationHelp('android', 'denied', true), /Use location/);
+  assert.match(locationHelp('web', 'unavailable', true), /could not be found/);
+  assert.equal(locationHelp('ios', 'granted', true), null);
+});

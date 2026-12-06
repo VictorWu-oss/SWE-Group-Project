@@ -126,3 +126,36 @@ export function formatDistance(kilometers: number | null) {
     ? `${Math.round(miles * 5280)} ft away`
     : `${miles.toFixed(1)} mi away`;
 }
+
+// Walking pace used for "N min walk" (5 km/h, a typical campus walking speed).
+const WALK_METERS_PER_MINUTE = 5000 / 60;
+
+// Short label shown next to each bathroom name.
+export function formatWalkLabel(kilometers: number | null) {
+  if (kilometers === null) return 'Turn on location';
+  const miles = kilometers * 0.621371;
+  const distance = miles < 0.1 ? `${Math.round(miles * 5280)} ft` : `${miles.toFixed(1)} mi`;
+  const minutes = Math.max(1, Math.round((kilometers * 1000) / WALK_METERS_PER_MINUTE));
+  return `${distance} · ${minutes} min walk`;
+}
+
+export type LocationState = 'idle' | 'loading' | 'granted' | 'denied' | 'unavailable';
+
+// What to tell people when location is off, in their platform's terms.
+export function locationHelp(
+  platform: string,
+  status: LocationState,
+  canAskAgain: boolean,
+): string | null {
+  if (status === 'unavailable') {
+    return 'Your location could not be found. Check that location services are on, then tap Use location.';
+  }
+  if (status !== 'denied') return null;
+  if (platform === 'web') {
+    return 'Location is blocked in this browser. Click the icon at the left of the address bar, set Location to Allow, then tap Use location.';
+  }
+  if (canAskAgain) return 'Location access was not allowed. Tap Use location to be asked again.';
+  return platform === 'ios'
+    ? 'Location is turned off for this app. Open Settings, find Expo Go (or ToiletTracker), tap Location, and choose While Using the App.'
+    : 'Location is turned off for this app. Open Settings, then Apps, find Expo Go (or ToiletTracker), and allow Location under Permissions.';
+}
