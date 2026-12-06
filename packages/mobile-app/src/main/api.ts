@@ -8,6 +8,7 @@ import type {
   Coordinates,
 } from './types';
 import { parseBathroom } from './types';
+import { resolveApiUrl } from './apiUrl';
 import { Platform } from 'react-native';
 import {
   ApiError,
@@ -25,8 +26,7 @@ export type WalkingRoute = {
   instructions: string[];
 };
 
-const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api';
-const API_URL = (Platform.OS === 'web' ? 'http://localhost:3000/api' : configuredApiUrl).replace(/\/$/, '');
+const API_URL = resolveApiUrl(Platform.OS, process.env.EXPO_PUBLIC_API_URL);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
