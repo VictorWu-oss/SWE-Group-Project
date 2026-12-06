@@ -10,8 +10,8 @@ const {
 
 const TOKEN_SECRET = "test-jwt-secret";
 
-async function withApi(callback) {
-  const database = createDatabase(":memory:");
+async function withApi(callback, { driver = "node" } = {}) {
+  const database = createDatabase(":memory:", { driver });
   seedBathrooms(database, [
     {
       id: "union-west",
@@ -305,3 +305,39 @@ test("sign-up and sign-in responses include the username for the web client", as
     assert.deepEqual(signedIn.user, { username: "lia" });
   });
 });
+
+for (const driver of ["node", "libsql"]) {
+  test(`simultaneous sign-ups for one username give one 201 and one 409 (${driver})`, async () => {
+    await withApi(
+      async (apiUrl, database) => {
+        const body = {
+          username: "race-user",
+          password: "race-password-1"
+        };
+        const responses = await Promise.all([
+          signup(apiUrl, body),
+          signup(apiUrl, body)
+        ]);
+        assert.deepEqual(
+          responses.map((response) => response.status).sort(),
+          [201, 409]
+        );
+        const conflict = responses.find(
+          (response) => response.status === 409
+        );
+        assert.deepEqual(await conflict.json(), {
+          error: "That username is already registered."
+        });
+        assert.equal(
+          database
+            .prepare(
+              "SELECT COUNT(*) AS count FROM users WHERE username = ?"
+            )
+            .get("race-user").count,
+          1
+        );
+      },
+      { driver }
+    );
+  });
+}
