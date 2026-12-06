@@ -318,3 +318,12 @@ test('location help explains how to turn location back on per platform', async (
   assert.match(locationHelp('web', 'unavailable', true), /could not be found/);
   assert.equal(locationHelp('ios', 'granted', true), null);
 });
+
+test('distance falls back to the building-center pin when a bathroom has no coordinates', () => {
+  const pinned = bathroomFixtures.map((bathroom) => ({
+    ...bathroom, latitude: null, longitude: null, building: 'Business Building (3)',
+  }));
+  const [first] = filterAndSortBathrooms(pinned, '', { latitude: 35.3, longitude: -120.665 });
+  assert.notEqual(first.distanceKilometers, null);
+  assert.ok(first.distanceKilometers < 0.1, `expected under 100 m, got ${first.distanceKilometers}`);
+});

@@ -1,4 +1,5 @@
 import type { Bathroom, Coordinates } from './types';
+import { getBathroomMapLocation } from '../2d/mapPage.ts';
 
 export type BathroomResult = {
   bathroom: Bathroom;
@@ -89,15 +90,15 @@ export function filterAndSortBathrooms(
     .filter((bathroom) => (
       !directoryFilters.verifiedCampusSafetyInfo || hasVerifiedCampusSafetyInfo(bathroom)
     ))
-    .map((bathroom) => ({
-      bathroom,
-      distanceKilometers: location && bathroom.latitude !== null && bathroom.longitude !== null
-        ? distanceBetween(location, {
-          latitude: bathroom.latitude,
-          longitude: bathroom.longitude,
-        })
-        : null,
-    }))
+    .map((bathroom) => {
+      // Bathrooms without their own coordinates use their building-center pin,
+      // the same point the map shows.
+      const point = getBathroomMapLocation(bathroom);
+      return {
+        bathroom,
+        distanceKilometers: location && point ? distanceBetween(location, point) : null,
+      };
+    })
     .sort((first, second) => {
       if (directoryFilters.sort === 'rating') {
         const firstRating = first.bathroom.averageCleanliness ?? -1;
