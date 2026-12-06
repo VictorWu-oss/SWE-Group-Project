@@ -134,3 +134,12 @@ export function parseRouteSteps(value: unknown): RouteStep[] {
     && ['type', 'distanceMeters', 'durationSeconds', 'startIndex', 'endIndex']
       .every((key) => typeof (step as Record<string, unknown>)[key] === 'number'));
 }
+
+// While walking step N the banner announces the turn that ends it (step N+1),
+// with the one after that as "Then"; on the last step it shows the arrival.
+export function upcomingManeuvers(steps: RouteStep[], stepIndex: number): [RouteStep | null, RouteStep | null] {
+  if (!steps.length) return [null, null];
+  const last = steps.length - 1;
+  const next = Math.min(stepIndex + 1, last);
+  return [steps[next], next + 1 <= last ? steps[next + 1] : null];
+}

@@ -5,6 +5,7 @@ import {
   formatArrival,
   formatShortDistance,
   maneuverIcon,
+  upcomingManeuvers,
   type NavigationProgress,
 } from './progress';
 
@@ -35,9 +36,7 @@ const compassLabels: Record<FollowMode, string> = {
 export function NavigationView({
   route, progress, destinationName, followMode, error, onCompassPress, onEnd,
 }: Props) {
-  const steps = route.steps;
-  const step = progress && steps.length ? steps[progress.stepIndex] : null;
-  const nextStep = progress && steps.length > progress.stepIndex + 1 ? steps[progress.stepIndex + 1] : null;
+  const [step, nextStep] = upcomingManeuvers(route.steps, progress?.stepIndex ?? 0);
   const arrived = progress?.arrived ?? false;
   const minutes = progress ? Math.max(arrived ? 0 : 1, Math.round(progress.remainingSeconds / 60)) : null;
   const miles = progress ? (progress.remainingMeters / 1609.344).toFixed(1) : null;

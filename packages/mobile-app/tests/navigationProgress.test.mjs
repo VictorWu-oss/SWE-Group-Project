@@ -86,3 +86,20 @@ test('route steps are parsed defensively from the API response', async () => {
   assert.deepEqual(parseRouteSteps([good, { instruction: 5 }, null, { ...good, endIndex: 'x' }]), [good]);
   assert.deepEqual(parseRouteSteps(undefined), []);
 });
+
+test('the banner shows the next maneuver and the one after it, like Apple Maps', async () => {
+  const { upcomingManeuvers } = await import('../src/navigation/progress.ts');
+  assert.deepEqual(
+    upcomingManeuvers(route.steps, 0).map((step) => step?.instruction ?? null),
+    ['Continue.', 'Arrive.'],
+  );
+  assert.deepEqual(
+    upcomingManeuvers(route.steps, 1).map((step) => step?.instruction ?? null),
+    ['Arrive.', null],
+  );
+  assert.deepEqual(
+    upcomingManeuvers(route.steps, 2).map((step) => step?.instruction ?? null),
+    ['Arrive.', null],
+  );
+  assert.deepEqual(upcomingManeuvers([], 0), [null, null]);
+});
