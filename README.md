@@ -144,10 +144,18 @@ when it is not set.
 
 ## Publish The Web Version (EAS Hosting)
 
-The public site at https://toilet-tracker-cal-poly.expo.app is published from
-your computer with EAS Hosting. From `packages/mobile-app`, set the API URL,
-export, and deploy (PowerShell shown; on macOS/Linux use
-`export EXPO_PUBLIC_API_URL=...`):
+Publishing is automatic: every merge into `main` runs the tests and then
+publishes https://toilet-tracker-cal-poly.expo.app (see
+`.github/workflows/publish-website.yml` and the repo's **Actions** tab). It
+uses the `EXPO_TOKEN` repository secret (an access token from
+https://expo.dev/settings/access-tokens). To publish again without a merge,
+open **Actions → Publish website → Run workflow**. Pull requests also run the
+tests (`.github/workflows/tests.yml`) and show ✅ or ❌.
+
+To publish by hand from a computer instead:
+
+From `packages/mobile-app`, set the API URL, export, and deploy (PowerShell
+shown; on macOS/Linux use `export EXPO_PUBLIC_API_URL=...`):
 
 ```powershell
 $env:EXPO_PUBLIC_API_URL = "https://toilettracker.onrender.com/api"
@@ -157,8 +165,7 @@ npx eas-cli@latest deploy --prod
 ```
 
 `EXPO_PUBLIC_API_URL` is baked into the exported bundle, so set it before
-`npx expo export`. Re-run these commands to publish changes; the site does not
-redeploy automatically when `main` changes.
+`npx expo export`.
 
 ## Start The Mobile App
 
