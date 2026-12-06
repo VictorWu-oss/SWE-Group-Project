@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Linking,
+  Platform,
   SectionList,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -11,11 +12,15 @@ import {
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
-import { useRouter } from 'expo-router';
 import type { Bathroom, Coordinates } from '../main/types';
 import {
+  distanceToBathroom,
   filterAndSortBathrooms,
   formatDistance,
+  formatWalkLabel,
+  groupByBuilding,
+  locationHelp,
+  type LocationState,
   hasVerifiedCampusSafetyInfo,
   type AccessibilityFilter,
   type AmenityFilter,
@@ -23,15 +28,19 @@ import {
   type BusynessFilter,
   type CleanlinessFilter,
 } from '../main/discovery';
-import { CampusMap, getBathroomMapLocation } from './CampusMap';
-import { BathroomDirectoryDetails } from '../rating/BathroomDirectoryDetails';
-import { fetchWalkingRoute, type WalkingRoute } from '../main/api';
+import { CampusMap } from './CampusMap';
+import { BottomSheet } from './BottomSheet';
+import type { SheetDetent } from './sheetDetents';
+import { routeUpdateFor, selectedBathroomFor, type RouteUpdate } from './placeCard';
+import { BathroomDetailsScreen } from '../rating/BathroomDetailsScreen';
+import { useAppData } from '../main/AppProvider';
+import type { WalkingRoute } from '../main/api';
 
 type Props = {
   bathrooms: Bathroom[];
 };
 
-type LocationStatus = 'idle' | 'loading' | 'granted' | 'denied' | 'unavailable';
+type LocationStatus = LocationState;
 
 const busynessFilters: Exclude<BusynessFilter, 'any' | null>[] = ['Low', 'Medium', 'High'];
 const accessibilityFilters: AccessibilityFilter[] = [
@@ -64,10 +73,12 @@ function restroomRoomLabel(name: string) {
 }
 
 export function CampusMapScreen({ bathrooms }: Props) {
-  const router = useRouter();
+  const { installationId, accessToken, saveAccessToken, updateBathroom } = useAppData();
+  const [sheetDetent, setSheetDetent] = useState<SheetDetent>('medium');
   const [search, setSearch] = useState('');
   const [location, setLocation] = useState<Coordinates | null>(null);
   const [locationStatus, setLocationStatus] = useState<LocationStatus>('idle');
+  const [canAskAgain, setCanAskAgain] = useState(true);
   const [selectedBathroomId, setSelectedBathroomId] = useState<string | null>(null);
   const [cleanlinessFilter, setCleanlinessFilter] = useState<CleanlinessFilter>('any');
   const [busynessFilter, setBusynessFilter] = useState<BusynessFilter>('any');
@@ -77,8 +88,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
   const [verifiedCampusSafetyInfo, setVerifiedCampusSafetyInfo] = useState(false);
   const [sort, setSort] = useState<BathroomSort>('recommended');
   const [walkingRoute, setWalkingRoute] = useState<WalkingRoute | null>(null);
-  const [routeLoading, setRouteLoading] = useState(false);
-  const [routeMessage, setRouteMessage] = useState('');
 
   function toggleValue<T extends string>(current: T[], value: T, update: (next: T[]) => void) {
     update(current.includes(value)
@@ -86,11 +95,19 @@ export function CampusMapScreen({ bathrooms }: Props) {
       : [...current, value]);
   }
 
+  // The newest location request wins: the automatic request on open can
+  // finish after a later tap on Use location.
+  const locationRequest = useRef(0);
+
   async function locateUser(keepSelection = false): Promise<Coordinates | null> {
     if (!keepSelection) setSelectedBathroomId(null);
+    const request = ++locationRequest.current;
+    const isLatest = () => request === locationRequest.current;
     setLocationStatus('loading');
     try {
       const permission = await Location.requestForegroundPermissionsAsync();
+      if (!isLatest()) return null;
+      setCanAskAgain(permission.canAskAgain);
       if (permission.status !== 'granted') {
         setLocation(null);
         setLocationStatus('denied');
@@ -100,6 +117,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
       const position = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced,
       });
+      if (!isLatest()) return null;
       const coordinates = {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
@@ -108,11 +126,21 @@ export function CampusMapScreen({ bathrooms }: Props) {
       setLocationStatus('granted');
       return coordinates;
     } catch {
+      if (!isLatest()) return null;
       setLocation(null);
       setLocationStatus('unavailable');
       return null;
     }
   }
+
+  // Ask for location as soon as the app opens: the system prompt on phones,
+  // the browser's permission popup on computers.
+  useEffect(() => {
+    void locateUser(true);
+  }, []);
+
+  const needsSettings = Platform.OS !== 'web' && locationStatus === 'denied' && !canAskAgain;
+  const locationHelpText = locationHelp(Platform.OS, locationStatus, canAskAgain);
 
   const orderedBathrooms = useMemo(
     () => filterAndSortBathrooms(
@@ -140,11 +168,22 @@ export function CampusMapScreen({ bathrooms }: Props) {
     () => orderedBathrooms.map(({ bathroom }) => bathroom),
     [orderedBathrooms],
   );
-  const selectedIsVisible = visibleBathrooms.some(({ id }) => id === selectedBathroomId);
-  const focusedBathroomId = selectedIsVisible ? selectedBathroomId : null;
-  const selectedBathroom = focusedBathroomId
-    ? bathrooms.find(({ id }) => id === focusedBathroomId) ?? null
-    : null;
+  const selectedBathroom = selectedBathroomFor(bathrooms, selectedBathroomId);
+  const focusedBathroomId = selectedBathroom?.id ?? null;
+  // Read by late directions callbacks, which may come from a card that is gone.
+  const selectedIdRef = useRef<string | null>(null);
+  selectedIdRef.current = focusedBathroomId;
+  const selectedDistance = selectedBathroom ? distanceToBathroom(location, selectedBathroom) : null;
+
+  function handleRouteUpdate(update: RouteUpdate & { origin?: Coordinates }) {
+    const result = routeUpdateFor(selectedIdRef.current, update);
+    if (!result.apply) return;
+    setWalkingRoute(result.route);
+    if (result.route && update.origin) {
+      setLocation(update.origin);
+      setLocationStatus('granted');
+    }
+  }
   const hasActiveFilters = cleanlinessFilter !== 'any'
     || busynessFilter !== 'any'
     || restroomTypes.length > 0
@@ -152,18 +191,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
     || amenities.length > 0
     || verifiedCampusSafetyInfo
     || sort !== 'recommended';
-  const bathroomSections = useMemo(() => {
-    const byBuilding = new Map<string, typeof orderedBathrooms>();
-    orderedBathrooms.forEach((item) => {
-      const building = item.bathroom.building || 'Other locations';
-      const entries = byBuilding.get(building) ?? [];
-      entries.push(item);
-      byBuilding.set(building, entries);
-    });
-    return [...byBuilding.entries()]
-      .sort(([first], [second]) => first.localeCompare(second))
-      .map(([title, data]) => ({ title, data }));
-  }, [orderedBathrooms]);
+  const bathroomSections = useMemo(() => groupByBuilding(orderedBathrooms), [orderedBathrooms]);
 
   function clearFilters() {
     setCleanlinessFilter('any');
@@ -175,50 +203,32 @@ export function CampusMapScreen({ bathrooms }: Props) {
     setSort('recommended');
   }
 
+  // Apple Maps-style: open the bathroom as a place card in the sheet instead of
+  // navigating away from the map.
   function selectBathroom(id: string) {
-    router.push({
-      pathname: '/bathroom/[id]',
-      params: { id },
-    });
+    setSelectedBathroomId(id);
+    setWalkingRoute(null);
+    setSheetDetent((current) => (current === 'small' ? 'medium' : current));
   }
 
-  async function showRouteInApp() {
-    if (!selectedBathroom) return;
-    const destination = getBathroomMapLocation(selectedBathroom);
-    if (!destination) {
-      setRouteMessage('Directions are not available for this building yet.');
-      return;
-    }
-    setRouteLoading(true);
-    setRouteMessage('');
-    const origin = location ?? await locateUser(true);
-    if (!origin) {
-      setRouteLoading(false);
-      setRouteMessage('Turn on location access to create a walking route from your current position.');
-      return;
-    }
-    try {
-      setWalkingRoute(await fetchWalkingRoute(origin, destination));
-    } catch {
-      setRouteMessage('A walking route could not be found right now. Please try again.');
-    } finally {
-      setRouteLoading(false);
-    }
+  function closePlaceCard() {
+    setSelectedBathroomId(null);
+    setWalkingRoute(null);
   }
 
   const locationLabel = {
     idle: 'Use location',
     loading: 'Locating',
     granted: 'Your location',
-    denied: 'Location off',
+    denied: needsSettings ? 'Open Settings' : 'Location off',
     unavailable: 'Location unavailable',
   }[locationStatus];
   const locationDescription = {
-    idle: 'Location is optional. Tap to request permission and sort by distance.',
+    idle: 'Location is optional. Tap to allow location access and see distances.',
     loading: 'Checking optional location permission.',
-    granted: 'Nearby results are sorted by distance.',
-    denied: 'Map and search still work; results are sorted by name.',
-    unavailable: 'Map and search still work; results are sorted by name.',
+    granted: 'Distances are shown. Tap Nearest to sort by distance.',
+    denied: 'Map and search still work without location.',
+    unavailable: 'Map and search still work without location.',
   }[locationStatus];
 
   return (
@@ -237,7 +247,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
             value={search}
             onChangeText={(value) => {
               setSearch(value);
-              setSelectedBathroomId(null);
+              closePlaceCard();
             }}
             placeholder="Search bathrooms or buildings"
             placeholderTextColor="#858FA0"
@@ -249,7 +259,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
             <Pressable
               onPress={() => {
                 setSearch('');
-                setSelectedBathroomId(null);
+                closePlaceCard();
               }}
               accessibilityRole="button"
               accessibilityLabel="Clear bathroom search"
@@ -264,107 +274,43 @@ export function CampusMapScreen({ bathrooms }: Props) {
         </View>
       </View>
 
-      <View style={styles.nearbyPanel}>
-        {selectedBathroom ? (
-          <ScrollView
-            contentContainerStyle={styles.detailsContent}
-            showsVerticalScrollIndicator
-            accessibilityLabel="Selected bathroom details"
-          >
-            <View style={styles.sheetHandle} />
-            <View style={styles.detailsHeader}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Back to bathroom list"
-                onPress={() => {
-                  setSelectedBathroomId(null);
-                  setWalkingRoute(null);
-                  setRouteMessage('');
-                }}
-                style={styles.backToList}
+      <BottomSheet
+        detent={sheetDetent}
+        onDetentChange={setSheetDetent}
+        header={selectedBathroom ? (
+          <View style={styles.placeHeader}>
+            <View style={styles.headerText}>
+              <Text style={styles.placeTitle} numberOfLines={2}>{selectedBathroom.building}</Text>
+              <Text style={styles.placeSubtitle} numberOfLines={1}>
+                All-gender restroom · {restroomRoomLabel(selectedBathroom.name)}
+              </Text>
+              <Text
+                style={[styles.walkLabel, styles.placeWalkLabel, selectedDistance === null && styles.walkLabelOff]}
+                numberOfLines={1}
               >
-                <MaterialCommunityIcons name="arrow-left" size={18} color="#225CC2" />
-                <Text style={styles.backToListText}>Bathroom list</Text>
-              </Pressable>
-              <Text style={styles.detailsKicker}>BUILDING RESTROOM</Text>
+                {formatWalkLabel(selectedDistance)}
+              </Text>
             </View>
-            <Text style={styles.detailsTitle}>{selectedBathroom.building}</Text>
-            <Text style={styles.detailsRoom}>
-              All-gender restroom · {restroomRoomLabel(selectedBathroom.name)}
-            </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={['Show route to', selectedBathroom.building, 'on the campus map'].join(' ')}
-              onPress={() => { void showRouteInApp(); }}
-              style={styles.directionsButton}
+              accessibilityLabel="Close bathroom details"
+              onPress={closePlaceCard}
+              hitSlop={8}
+              style={({ pressed }) => [styles.closeButton, pressed && styles.rowPressed]}
             >
-              {routeLoading
-                ? <ActivityIndicator size="small" color="#fff" />
-                : <MaterialCommunityIcons name="directions" size={20} color="#fff" />}
-              <Text style={styles.directionsButtonText}>
-                {routeLoading ? 'Finding walking route…' : 'Show walking route'}
-              </Text>
+              <MaterialCommunityIcons name="close" size={18} color="#475467" />
             </Pressable>
-            <Text style={styles.directionsNote}>
-              Uses campus paths and pedestrian-accessible roads. The destination is the building entrance area.
-            </Text>
-            {routeMessage ? <Text style={styles.directionsError}>{routeMessage}</Text> : null}
-            {walkingRoute ? (
-              <View style={styles.routeCard}>
-                <Text style={styles.routeTitle}>
-                  {Math.round(walkingRoute.distanceMeters)} m · about {Math.max(1, Math.round(walkingRoute.durationSeconds / 60))} min walk
-                </Text>
-                {walkingRoute.instructions.map((instruction, index) => (
-                  <Text key={instruction + index} style={styles.routeInstruction}>
-                    {index + 1}. {instruction}
-                  </Text>
-                ))}
-              </View>
-            ) : null}
-            <View style={styles.detailsSummary}>
-              <View style={styles.detailsMetric}>
-                <MaterialCommunityIcons name="star" size={17} color="#E89A18" />
-                <Text style={styles.detailsMetricValue}>
-                  {selectedBathroom.averageCleanliness?.toFixed(1) ?? 'N/A'}
-                </Text>
-                <Text style={styles.detailsMetricLabel}>cleanliness</Text>
-              </View>
-              <View style={styles.detailsMetric}>
-                <MaterialCommunityIcons name="account-group-outline" size={17} color="#3478F6" />
-                <Text style={styles.detailsMetricValue}>{selectedBathroom.busyness ?? 'No reports'}</Text>
-                <Text style={styles.detailsMetricLabel}>busyness</Text>
-              </View>
-            </View>
-            <View style={styles.directoryNote}>
-              <MaterialCommunityIcons
-                name={selectedBathroom.directoryVerified ? 'check-decagram-outline' : 'alert-circle-outline'}
-                size={18}
-                color={selectedBathroom.directoryVerified ? '#16845D' : '#8D5812'}
-              />
-              <Text style={styles.directoryNoteText}>
-                {selectedBathroom.directoryVerified
-                  ? 'Verified in the Cal Poly restroom directory.'
-                  : 'This location has not been verified in the campus directory.'}
-              </Text>
-            </View>
-            <BathroomDirectoryDetails
-              bathroom={selectedBathroom}
-              directionError=""
-              onOpenDirections={() => { void showRouteInApp(); }}
-              showDirections={false}
-            />
-          </ScrollView>
+          </View>
         ) : (
           <>
-        <View style={styles.sheetHandle} />
         <View style={styles.panelHeader}>
           <View style={styles.headerText}>
             <Text style={styles.panelTitle}>Bathrooms</Text>
-            <Text style={styles.panelSubtitle}>{location
+            <Text style={styles.panelSubtitle}>{sort === 'distance' && location
               ? 'Sorted by distance'
-              : locationStatus === 'denied' || locationStatus === 'unavailable'
-                ? 'Sorted by name; location unavailable'
-                : 'Location is optional; sorted by name'}</Text>
+              : sort === 'rating'
+                ? 'Sorted by cleanliness rating'
+                : 'Sorted A-Z by building'}</Text>
           </View>
           <Pressable
             accessibilityRole="button"
@@ -372,7 +318,10 @@ export function CampusMapScreen({ bathrooms }: Props) {
             accessibilityHint={locationDescription}
             accessibilityState={{ disabled: locationStatus === 'loading' }}
             disabled={locationStatus === 'loading'}
-            onPress={() => { void locateUser(); }}
+            onPress={() => {
+              if (needsSettings) void Linking.openSettings();
+              else void locateUser();
+            }}
             style={styles.locationButton}
           >
             {locationStatus === 'loading'
@@ -385,23 +334,29 @@ export function CampusMapScreen({ bathrooms }: Props) {
             <Text style={styles.locationText}>{locationLabel}</Text>
           </Pressable>
         </View>
-        {locationStatus === 'denied' || locationStatus === 'unavailable' ? (
-          <Text style={styles.permissionNote}>{locationDescription}</Text>
+        {locationHelpText ? (
+          <Text accessibilityRole="alert" style={styles.permissionNote}>{locationHelpText}</Text>
         ) : null}
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          style={styles.filterScroll}
-          contentContainerStyle={styles.filters}
-          accessibilityLabel="Bathroom filters"
-        >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ selected: sort === 'name' }}
-            onPress={() => setSort((current) => current === 'name' ? 'recommended' : 'name')}
-            style={[styles.filterChip, sort === 'name' && styles.filterSelected]}
-          >
-            <Text style={[styles.filterText, sort === 'name' && styles.filterTextSelected]}>Name A-Z</Text>
-          </Pressable>
+          </>
+        )}
+      >
+        {selectedBathroom && installationId ? (
+          <BathroomDetailsScreen
+            key={selectedBathroom.id}
+            variant="sheet"
+            bathroom={selectedBathroom}
+            installationId={installationId}
+            accessToken={accessToken}
+            onAuthenticated={saveAccessToken}
+            onClose={closePlaceCard}
+            onBathroomUpdated={updateBathroom}
+            distanceLabel={selectedDistance !== null ? formatDistance(selectedDistance) : null}
+            onRouteChange={handleRouteUpdate}
+            onRequestExpand={() => setSheetDetent('large')}
+          />
+        ) : (
+          <>
+        <View style={styles.filters} accessibilityLabel="Bathroom filters">
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ selected: sort === 'distance' }}
@@ -516,7 +471,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
               <Text style={styles.clearFiltersText}>Clear all</Text>
             </Pressable>
           ) : null}
-        </ScrollView>
+        </View>
 
         {orderedBathrooms.length === 0 ? (
           <View style={styles.emptyState}>
@@ -556,9 +511,17 @@ export function CampusMapScreen({ bathrooms }: Props) {
                     <MaterialCommunityIcons name="toilet" size={17} color="#00A978" />
                   </View>
                   <View style={styles.rowText}>
-                    <Text style={styles.bathroomName} numberOfLines={1}>
-                      {item.bathroom.building}
-                    </Text>
+                    <View style={styles.nameLine}>
+                      <Text style={[styles.bathroomName, styles.nameText]} numberOfLines={1}>
+                        {item.bathroom.building}
+                      </Text>
+                      <Text
+                        style={[styles.walkLabel, item.distanceKilometers === null && styles.walkLabelOff]}
+                        numberOfLines={1}
+                      >
+                        {formatWalkLabel(item.distanceKilometers)}
+                      </Text>
+                    </View>
                     <Text style={styles.buildingName} numberOfLines={1}>
                       {restroomRoomLabel(item.bathroom.name)}
                     </Text>
@@ -576,9 +539,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
                         {item.bathroom.averageCleanliness?.toFixed(1) ?? 'N/A'}
                       </Text>
                     </View>
-                    <Text style={styles.distanceText}>
-                      {formatDistance(item.distanceKilometers)}
-                    </Text>
                   </View>
                 </Pressable>
               );
@@ -587,14 +547,36 @@ export function CampusMapScreen({ bathrooms }: Props) {
         )}
           </>
         )}
-      </View>
+      </BottomSheet>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#F3F6FA' },
-  mapArea: { flex: 1, minHeight: 250, position: 'relative' },
+  mapArea: { flex: 1, minHeight: 0, position: 'relative' },
+  placeHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingBottom: 10 },
+  nameLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  nameText: { flexShrink: 1 },
+  walkLabel: {
+    flexShrink: 0,
+    overflow: 'hidden',
+    color: '#126B4B',
+    backgroundColor: '#E7F6EF',
+    borderRadius: 8,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  walkLabelOff: { color: '#667085', backgroundColor: '#F2F4F7' },
+  placeWalkLabel: { alignSelf: 'flex-start', marginTop: 6, fontSize: 12 },
+  placeTitle: { color: '#101828', fontSize: 22, fontWeight: '800' },
+  placeSubtitle: { color: '#667085', fontSize: 14, marginTop: 3 },
+  closeButton: {
+    width: 30, height: 30, borderRadius: 15, backgroundColor: '#EEF0F3',
+    alignItems: 'center', justifyContent: 'center',
+  },
   searchBar: {
     position: 'absolute',
     top: 12,
@@ -625,89 +607,6 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   mapTagText: { fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: '#475467' },
-  nearbyPanel: {
-    height: '59%',
-    minHeight: 410,
-    maxHeight: 650,
-    backgroundColor: '#fff',
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
-    paddingHorizontal: 18,
-    paddingTop: 9,
-    elevation: 10,
-    shadowColor: '#182230',
-    shadowOpacity: 0.12,
-    shadowRadius: 15,
-    shadowOffset: { width: 0, height: -4 },
-  },
-  sheetHandle: {
-    width: 38,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: '#DCE2EA',
-    alignSelf: 'center',
-    marginBottom: 12,
-  },
-  detailsContent: { paddingBottom: 18 },
-  detailsHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    marginBottom: 10,
-  },
-  backToList: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4 },
-  backToListText: { color: '#225CC2', fontSize: 13, fontWeight: '700' },
-  detailsKicker: { color: '#667085', fontSize: 11, fontWeight: '800', letterSpacing: 0.6 },
-  detailsTitle: { color: '#17212F', fontSize: 20, fontWeight: '800', lineHeight: 25 },
-  detailsRoom: { color: '#667085', fontSize: 14, lineHeight: 20, marginTop: 4 },
-  directionsButton: {
-    backgroundColor: '#3478F6',
-    borderRadius: 14,
-    minHeight: 48,
-    marginTop: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    gap: 8,
-  },
-  directionsButtonText: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  directionsNote: { color: '#667085', fontSize: 12, lineHeight: 17, marginTop: 8 },
-  directionsError: { color: '#B42318', fontSize: 12, lineHeight: 17, marginTop: 7 },
-  routeCard: {
-    backgroundColor: '#EEF4FF',
-    borderRadius: 12,
-    padding: 12,
-    marginTop: 12,
-  },
-  routeTitle: { color: '#225CC2', fontSize: 14, fontWeight: '800', marginBottom: 5 },
-  routeInstruction: { color: '#344054', fontSize: 13, lineHeight: 19, marginTop: 4 },
-  detailsSummary: {
-    flexDirection: 'row',
-    gap: 10,
-    marginTop: 14,
-  },
-  detailsMetric: {
-    flex: 1,
-    minHeight: 68,
-    padding: 10,
-    borderRadius: 12,
-    backgroundColor: '#F4F7FB',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  detailsMetricValue: { color: '#344054', fontSize: 15, fontWeight: '800', marginTop: 3 },
-  detailsMetricLabel: { color: '#667085', fontSize: 11, marginTop: 2 },
-  directoryNote: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-    backgroundColor: '#F0FDF8',
-    borderRadius: 12,
-    padding: 10,
-    marginTop: 12,
-  },
-  directoryNoteText: { flex: 1, color: '#126B4B', fontSize: 12, lineHeight: 17 },
   panelHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -729,14 +628,13 @@ const styles = StyleSheet.create({
   },
   locationText: { fontSize: 12, color: '#475467' },
   permissionNote: { color: '#667085', fontSize: 13, marginTop: -7, marginBottom: 7 },
-  filterScroll: { flexGrow: 0, maxHeight: 162, marginBottom: 11 },
-  filters: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 7, paddingRight: 4, paddingBottom: 4 },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginBottom: 10, flexShrink: 0 },
   filterChip: {
     borderWidth: 1,
     borderColor: '#D5DCE6',
-    borderRadius: 16,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    borderRadius: 14,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
     backgroundColor: '#fff',
   },
   filterSelected: { backgroundColor: '#EAF1FF', borderColor: '#3478F6' },
@@ -786,7 +684,6 @@ const styles = StyleSheet.create({
   rowMeta: { alignItems: 'flex-end', gap: 3 },
   ratingLine: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   ratingValue: { color: '#475467', fontSize: 13, fontWeight: '600' },
-  distanceText: { color: '#667085', fontSize: 12 },
   emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 7, paddingBottom: 12 },
   emptyTitle: { color: '#263244', fontWeight: '700', fontSize: 16 },
   emptyText: { color: '#667085', fontSize: 14, textAlign: 'center' },

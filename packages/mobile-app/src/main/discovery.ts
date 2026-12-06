@@ -1,4 +1,5 @@
 import type { Bathroom, Coordinates } from './types';
+import { getBathroomMapLocation } from '../2d/mapPage.ts';
 
 export type BathroomResult = {
   bathroom: Bathroom;
@@ -7,7 +8,8 @@ export type BathroomResult = {
 
 export type CleanlinessFilter = 'any' | 'four-plus';
 export type BusynessFilter = 'any' | Bathroom['busyness'];
-export type BathroomSort = 'recommended' | 'name' | 'distance' | 'rating';
+// 'recommended' is the default A-Z order by building name.
+export type BathroomSort = 'recommended' | 'distance' | 'rating';
 export type AccessibilityFilter = 'wheelchairAccessible' | 'grabBars' | 'accessibleSink' | 'stepFreeRoute';
 export type AmenityFilter = 'babyChanging' | 'menstrualProducts' | 'hooks' | 'shelves';
 
@@ -88,19 +90,8 @@ export function filterAndSortBathrooms(
     .filter((bathroom) => (
       !directoryFilters.verifiedCampusSafetyInfo || hasVerifiedCampusSafetyInfo(bathroom)
     ))
-    .map((bathroom) => ({
-      bathroom,
-      distanceKilometers: location && bathroom.latitude !== null && bathroom.longitude !== null
-        ? distanceBetween(location, {
-          latitude: bathroom.latitude,
-          longitude: bathroom.longitude,
-        })
-        : null,
-    }))
+    .map((bathroom) => ({ bathroom, distanceKilometers: distanceToBathroom(location, bathroom) }))
     .sort((first, second) => {
-      if (directoryFilters.sort === 'name') {
-        return first.bathroom.name.localeCompare(second.bathroom.name);
-      }
       if (directoryFilters.sort === 'rating') {
         const firstRating = first.bathroom.averageCleanliness ?? -1;
         const secondRating = second.bathroom.averageCleanliness ?? -1;
@@ -111,13 +102,14 @@ export function filterAndSortBathrooms(
         const secondDistance = second.distanceKilometers ?? Number.POSITIVE_INFINITY;
         if (firstDistance !== secondDistance) return firstDistance - secondDistance;
       }
-      if (location) {
-        const distanceDifference = (first.distanceKilometers ?? Number.POSITIVE_INFINITY)
-          - (second.distanceKilometers ?? Number.POSITIVE_INFINITY);
-        if (distanceDifference !== 0) return distanceDifference;
-      }
-      return first.bathroom.name.localeCompare(second.bathroom.name);
+      return compareAlphabetically(first.bathroom, second.bathroom);
     });
+}
+
+// A-Z by building (what the list shows), then by room name.
+function compareAlphabetically(first: Bathroom, second: Bathroom) {
+  return first.building.localeCompare(second.building)
+    || first.name.localeCompare(second.name);
 }
 
 export function formatDistance(kilometers: number | null) {
@@ -126,4 +118,55 @@ export function formatDistance(kilometers: number | null) {
   return miles < 0.1
     ? `${Math.round(miles * 5280)} ft away`
     : `${miles.toFixed(1)} mi away`;
+}
+
+// Walking pace used for "N min walk" (5 km/h, a typical campus walking speed).
+const WALK_METERS_PER_MINUTE = 5000 / 60;
+
+// Short label shown next to each bathroom name.
+export function formatWalkLabel(kilometers: number | null) {
+  if (kilometers === null) return 'Turn on location';
+  const miles = kilometers * 0.621371;
+  const distance = miles < 0.1 ? `${Math.round(miles * 5280)} ft` : `${miles.toFixed(1)} mi`;
+  const minutes = Math.max(1, Math.round((kilometers * 1000) / WALK_METERS_PER_MINUTE));
+  return `${distance} · ${minutes} min walk`;
+}
+
+export type LocationState = 'idle' | 'loading' | 'granted' | 'denied' | 'unavailable';
+
+// What to tell people when location is off, in their platform's terms.
+export function locationHelp(
+  platform: string,
+  status: LocationState,
+  canAskAgain: boolean,
+): string | null {
+  if (status === 'unavailable') {
+    return 'Your location could not be found. Check that location services are on, then tap Use location.';
+  }
+  if (status !== 'denied') return null;
+  if (platform === 'web') {
+    return 'Location is blocked in this browser. Click the icon at the left of the address bar, set Location to Allow, then tap Use location.';
+  }
+  if (canAskAgain) return 'Location access was not allowed. Tap Use location to be asked again.';
+  return platform === 'ios'
+    ? 'Location is turned off for this app. Open Settings, find Expo Go (or ToiletTracker), tap Location, and choose While Using the App.'
+    : 'Location is turned off for this app. Open Settings, then Apps, find Expo Go (or ToiletTracker), and allow Location under Permissions.';
+}
+
+// Groups results under building headers in the order the results are already
+// sorted (A-Z by default, or by distance/rating when chosen).
+export function groupByBuilding<T extends { bathroom: { building: string } }>(results: T[]) {
+  const byBuilding = new Map<string, T[]>();
+  results.forEach((item) => {
+    const building = item.bathroom.building || 'Other locations';
+    byBuilding.set(building, [...(byBuilding.get(building) ?? []), item]);
+  });
+  return [...byBuilding.entries()].map(([title, data]) => ({ title, data }));
+}
+
+// Bathrooms without their own coordinates use their building-center pin, the
+// same point the map shows.
+export function distanceToBathroom(location: Coordinates | null, bathroom: Bathroom) {
+  const point = getBathroomMapLocation(bathroom);
+  return location && point ? distanceBetween(location, point) : null;
 }

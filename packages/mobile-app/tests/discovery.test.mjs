@@ -91,18 +91,38 @@ test('search matches bathroom names and buildings and removes nonmatches', () =>
   assert.deepEqual(filterAndSortBathrooms(bathroomFixtures, 'missing', null), []);
 });
 
-test('results sort by distance with location and alphabetically without location', () => {
+const defaultFilters = {
+  restroomTypes: [], accessibility: [], amenities: [], verifiedCampusSafetyInfo: false,
+};
+const here = { latitude: 35.3, longitude: -120.66 };
+// 'far' gets a building that sorts first, so A-Z, distance and name order all differ.
+const alphabetFixtures = bathroomFixtures.map((bathroom) => (
+  bathroom.id === 'far' ? { ...bathroom, building: 'Aardvark Hall', name: 'Zeta Restroom' } : bathroom
+));
+const order = (sort, location) => filterAndSortBathrooms(
+  alphabetFixtures, '', location, 'any', 'any', { ...defaultFilters, sort },
+).map(({ bathroom }) => bathroom.id);
+
+test('default order is A-Z by building, with or without location', () => {
+  assert.deepEqual(order('recommended', null), ['far', 'near']);
+  assert.deepEqual(order('recommended', here), ['far', 'near']);
   assert.deepEqual(
-    filterAndSortBathrooms(
-      bathroomFixtures,
-      '',
-      { latitude: 35.3, longitude: -120.66 },
-    ).map(({ bathroom }) => bathroom.id),
-    ['near', 'far'],
+    filterAndSortBathrooms(alphabetFixtures, '', here).map(({ bathroom }) => bathroom.id),
+    ['far', 'near'],
   );
+});
+
+test('Nearest sorts by distance when location is known and falls back to A-Z without it', () => {
+  assert.deepEqual(order('distance', here), ['near', 'far']);
+  assert.deepEqual(order('distance', null), ['far', 'near']);
+});
+
+test('Top rated sorts by cleanliness and breaks ties A-Z by building', () => {
+  const tied = alphabetFixtures.map((bathroom) => ({ ...bathroom, averageCleanliness: 4 }));
   assert.deepEqual(
-    filterAndSortBathrooms(bathroomFixtures, '', null).map(({ bathroom }) => bathroom.id),
-    ['near', 'far'],
+    filterAndSortBathrooms(tied, '', here, 'any', 'any', { ...defaultFilters, sort: 'rating' })
+      .map(({ bathroom }) => bathroom.id),
+    ['far', 'near'],
   );
 });
 
@@ -276,4 +296,56 @@ test('bathroom parsing accepts omitted optional fields but rejects invalid coord
     /invalid latitude/,
   );
   assert.equal(parseBathroom({ ...fixture.bathroom, latitude: null, longitude: null }).latitude, null);
+});
+
+test('walk label shows distance and walking time once location is known', async () => {
+  const { formatWalkLabel } = await import('../src/main/discovery.ts');
+  assert.equal(formatWalkLabel(0.3219), '0.2 mi · 4 min walk');
+  assert.equal(formatWalkLabel(0.01), '33 ft · 1 min walk');
+  assert.equal(formatWalkLabel(2), '1.2 mi · 24 min walk');
+});
+
+test('walk label asks for location when it is not available', async () => {
+  const { formatWalkLabel } = await import('../src/main/discovery.ts');
+  assert.equal(formatWalkLabel(null), 'Turn on location');
+});
+
+test('location help explains how to turn location back on per platform', async () => {
+  const { locationHelp } = await import('../src/main/discovery.ts');
+  assert.match(locationHelp('web', 'denied', false), /address bar/);
+  assert.match(locationHelp('ios', 'denied', false), /Settings/);
+  assert.match(locationHelp('android', 'denied', true), /Use location/);
+  assert.match(locationHelp('web', 'unavailable', true), /could not be found/);
+  assert.equal(locationHelp('ios', 'granted', true), null);
+});
+
+test('distance falls back to the building-center pin when a bathroom has no coordinates', () => {
+  const pinned = bathroomFixtures.map((bathroom) => ({
+    ...bathroom, latitude: null, longitude: null, building: 'Business Building (3)',
+  }));
+  const [first] = filterAndSortBathrooms(pinned, '', { latitude: 35.3, longitude: -120.665 });
+  assert.notEqual(first.distanceKilometers, null);
+  assert.ok(first.distanceKilometers < 0.1, `expected under 100 m, got ${first.distanceKilometers}`);
+});
+
+test('building groups keep the chosen sort order instead of re-sorting A-Z', async () => {
+  const { groupByBuilding } = await import('../src/main/discovery.ts');
+  const results = [
+    { bathroom: { id: '1', building: 'Zeta Hall' }, distanceKilometers: 0.1 },
+    { bathroom: { id: '2', building: 'Alpha Hall' }, distanceKilometers: 0.5 },
+    { bathroom: { id: '3', building: 'Zeta Hall' }, distanceKilometers: 0.1 },
+    { bathroom: { id: '4', building: '' }, distanceKilometers: 0.9 },
+  ];
+  assert.deepEqual(
+    groupByBuilding(results).map(({ title, data }) => [title, data.map(({ bathroom }) => bathroom.id)]),
+    [['Zeta Hall', ['1', '3']], ['Alpha Hall', ['2']], ['Other locations', ['4']]],
+  );
+});
+
+test('distanceToBathroom uses the building-center pin and needs a location', async () => {
+  const { distanceToBathroom } = await import('../src/main/discovery.ts');
+  const bathroom = { ...bathroomFixtures[0], latitude: null, longitude: null, building: 'Business Building (3)' };
+  assert.ok(distanceToBathroom({ latitude: 35.3, longitude: -120.665 }, bathroom) < 0.1);
+  assert.equal(distanceToBathroom(null, bathroom), null);
+  assert.equal(distanceToBathroom({ latitude: 35.3, longitude: -120.665 }, { ...bathroom, building: 'Unknown Hall' }), null);
 });
