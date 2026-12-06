@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   SectionList,
@@ -12,6 +12,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import type { Bathroom, Coordinates } from '../main/types';
 import {
+  distanceBetween,
   filterAndSortBathrooms,
   formatDistance,
   hasVerifiedCampusSafetyInfo,
@@ -24,6 +25,7 @@ import {
 import { CampusMap } from './CampusMap';
 import { BottomSheet } from './BottomSheet';
 import type { SheetDetent } from './sheetDetents';
+import { routeUpdateFor, selectedBathroomFor, type RouteUpdate } from './placeCard';
 import { BathroomDetailsScreen } from '../rating/BathroomDetailsScreen';
 import { useAppData } from '../main/AppProvider';
 import type { WalkingRoute } from '../main/api';
@@ -140,14 +142,25 @@ export function CampusMapScreen({ bathrooms }: Props) {
     () => orderedBathrooms.map(({ bathroom }) => bathroom),
     [orderedBathrooms],
   );
-  const selectedIsVisible = visibleBathrooms.some(({ id }) => id === selectedBathroomId);
-  const focusedBathroomId = selectedIsVisible ? selectedBathroomId : null;
-  const selectedBathroom = focusedBathroomId
-    ? bathrooms.find(({ id }) => id === focusedBathroomId) ?? null
+  const selectedBathroom = selectedBathroomFor(bathrooms, selectedBathroomId);
+  const focusedBathroomId = selectedBathroom?.id ?? null;
+  // Read by late directions callbacks, which may come from a card that is gone.
+  const selectedIdRef = useRef<string | null>(null);
+  selectedIdRef.current = focusedBathroomId;
+  const selectedDistance = selectedBathroom && location
+    && selectedBathroom.latitude !== null && selectedBathroom.longitude !== null
+    ? distanceBetween(location, { latitude: selectedBathroom.latitude, longitude: selectedBathroom.longitude })
     : null;
-  const selectedDistance = focusedBathroomId
-    ? orderedBathrooms.find(({ bathroom }) => bathroom.id === focusedBathroomId)?.distanceKilometers ?? null
-    : null;
+
+  function handleRouteUpdate(update: RouteUpdate & { origin?: Coordinates }) {
+    const result = routeUpdateFor(selectedIdRef.current, update);
+    if (!result.apply) return;
+    setWalkingRoute(result.route);
+    if (result.route && update.origin) {
+      setLocation(update.origin);
+      setLocationStatus('granted');
+    }
+  }
   const hasActiveFilters = cleanlinessFilter !== 'any'
     || busynessFilter !== 'any'
     || restroomTypes.length > 0
@@ -222,7 +235,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
             value={search}
             onChangeText={(value) => {
               setSearch(value);
-              setSelectedBathroomId(null);
+              closePlaceCard();
             }}
             placeholder="Search bathrooms or buildings"
             placeholderTextColor="#858FA0"
@@ -234,7 +247,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
             <Pressable
               onPress={() => {
                 setSearch('');
-                setSelectedBathroomId(null);
+                closePlaceCard();
               }}
               accessibilityRole="button"
               accessibilityLabel="Clear bathroom search"
@@ -318,13 +331,8 @@ export function CampusMapScreen({ bathrooms }: Props) {
             onClose={closePlaceCard}
             onBathroomUpdated={updateBathroom}
             distanceLabel={selectedDistance !== null ? formatDistance(selectedDistance) : null}
-            onRouteChange={(next) => {
-              setWalkingRoute(next?.route ?? null);
-              if (next) {
-                setLocation(next.origin);
-                setLocationStatus('granted');
-              }
-            }}
+            onRouteChange={handleRouteUpdate}
+            onRequestExpand={() => setSheetDetent('large')}
           />
         ) : (
           <>
@@ -559,89 +567,6 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   mapTagText: { fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: '#475467' },
-  nearbyPanel: {
-    height: '59%',
-    minHeight: 410,
-    maxHeight: 650,
-    backgroundColor: '#fff',
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
-    paddingHorizontal: 18,
-    paddingTop: 9,
-    elevation: 10,
-    shadowColor: '#182230',
-    shadowOpacity: 0.12,
-    shadowRadius: 15,
-    shadowOffset: { width: 0, height: -4 },
-  },
-  sheetHandle: {
-    width: 38,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: '#DCE2EA',
-    alignSelf: 'center',
-    marginBottom: 12,
-  },
-  detailsContent: { paddingBottom: 18 },
-  detailsHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    marginBottom: 10,
-  },
-  backToList: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4 },
-  backToListText: { color: '#225CC2', fontSize: 13, fontWeight: '700' },
-  detailsKicker: { color: '#667085', fontSize: 11, fontWeight: '800', letterSpacing: 0.6 },
-  detailsTitle: { color: '#17212F', fontSize: 20, fontWeight: '800', lineHeight: 25 },
-  detailsRoom: { color: '#667085', fontSize: 14, lineHeight: 20, marginTop: 4 },
-  directionsButton: {
-    backgroundColor: '#3478F6',
-    borderRadius: 14,
-    minHeight: 48,
-    marginTop: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    gap: 8,
-  },
-  directionsButtonText: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  directionsNote: { color: '#667085', fontSize: 12, lineHeight: 17, marginTop: 8 },
-  directionsError: { color: '#B42318', fontSize: 12, lineHeight: 17, marginTop: 7 },
-  routeCard: {
-    backgroundColor: '#EEF4FF',
-    borderRadius: 12,
-    padding: 12,
-    marginTop: 12,
-  },
-  routeTitle: { color: '#225CC2', fontSize: 14, fontWeight: '800', marginBottom: 5 },
-  routeInstruction: { color: '#344054', fontSize: 13, lineHeight: 19, marginTop: 4 },
-  detailsSummary: {
-    flexDirection: 'row',
-    gap: 10,
-    marginTop: 14,
-  },
-  detailsMetric: {
-    flex: 1,
-    minHeight: 68,
-    padding: 10,
-    borderRadius: 12,
-    backgroundColor: '#F4F7FB',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  detailsMetricValue: { color: '#344054', fontSize: 15, fontWeight: '800', marginTop: 3 },
-  detailsMetricLabel: { color: '#667085', fontSize: 11, marginTop: 2 },
-  directoryNote: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-    backgroundColor: '#F0FDF8',
-    borderRadius: 12,
-    padding: 10,
-    marginTop: 12,
-  },
-  directoryNoteText: { flex: 1, color: '#126B4B', fontSize: 12, lineHeight: 17 },
   panelHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',

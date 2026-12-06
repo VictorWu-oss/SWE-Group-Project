@@ -1,4 +1,4 @@
-import { useRef, useState, type ComponentRef } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator,
   Modal,
@@ -37,7 +37,13 @@ type Props = {
   // routes go to the main map through onRouteChange.
   variant?: 'page' | 'sheet';
   distanceLabel?: string | null;
-  onRouteChange?: (route: { origin: Coordinates; route: WalkingRoute } | null) => void;
+  onRouteChange?: (update: {
+    bathroomId: string;
+    route: WalkingRoute | null;
+    origin?: Coordinates;
+  }) => void;
+  // Sheet only: ask the parent to expand so the keyboard doesn't cover inputs.
+  onRequestExpand?: () => void;
 };
 
 const cleanlinessOptions = [1, 2, 3, 4, 5] as const;
@@ -62,8 +68,12 @@ export function BathroomDetailsScreen({
   variant = 'page',
   distanceLabel = null,
   onRouteChange,
+  onRequestExpand,
 }: Props) {
   const inSheet = variant === 'sheet';
+  // Directions requests can finish after this card was closed or swapped.
+  const mounted = useRef(true);
+  useEffect(() => () => { mounted.current = false; }, []);
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const ratingY = useRef(0);
   const [cleanliness, setCleanliness] = useState<CleanlinessRating | null>(null);
@@ -167,14 +177,15 @@ export function BathroomDetailsScreen({
         longitude: position.coords.longitude,
       };
       const route = await fetchWalkingRoute(origin, destination);
+      if (!mounted.current) return;
       setRouteOrigin(origin);
       setWalkingRoute(route);
-      if (onRouteChange) onRouteChange({ origin, route });
+      if (onRouteChange) onRouteChange({ bathroomId: bathroom.id, origin, route });
       else setRouteVisible(true);
     } catch {
-      setDirectionError('A walking route could not be found right now. Please try again.');
+      if (mounted.current) setDirectionError('A walking route could not be found right now. Please try again.');
     } finally {
-      setRouteLoading(false);
+      if (mounted.current) setRouteLoading(false);
     }
   }
 
@@ -182,7 +193,7 @@ export function BathroomDetailsScreen({
     setRouteVisible(false);
     setWalkingRoute(null);
     setRouteOrigin(null);
-    onRouteChange?.(null);
+    onRouteChange?.({ bathroomId: bathroom.id, route: null });
   }
 
   const hoursLabel = bathroom.openStatus === 'open'
@@ -257,6 +268,7 @@ export function BathroomDetailsScreen({
         contentContainerStyle={inSheet ? styles.sheetContent : styles.content}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={!inSheet}
+        automaticallyAdjustKeyboardInsets
       >
         {inSheet ? (
           <>
@@ -384,6 +396,7 @@ export function BathroomDetailsScreen({
               autoCapitalize="none"
               autoCorrect={false}
               placeholder="Username"
+              onFocus={inSheet ? onRequestExpand : undefined}
               style={styles.authInput}
             />
             <TextInput
@@ -393,6 +406,7 @@ export function BathroomDetailsScreen({
               autoCorrect={false}
               secureTextEntry
               placeholder="Password"
+              onFocus={inSheet ? onRequestExpand : undefined}
               style={styles.authInput}
             />
             <View style={styles.authActions}>

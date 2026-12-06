@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import {
   Animated,
   PanResponder,
+  Platform,
   StyleSheet,
   View,
   useWindowDimensions,
@@ -25,6 +26,8 @@ export function BottomSheet({ detent, onDetentChange, header, children }: Props)
   const dragStart = useRef(heights[detent]);
   const latest = useRef({ heights, onDetentChange, detent });
   latest.current = { heights, onDetentChange, detent };
+  const settleRef = useRef<(dy: number, vy: number) => void>(() => {});
+  const settle = (dy: number, vy: number) => settleRef.current(dy, vy);
 
   useEffect(() => {
     Animated.spring(height, {
@@ -47,23 +50,30 @@ export function BottomSheet({ detent, onDetentChange, header, children }: Props)
       const next = Math.min(current.large, Math.max(current.small, dragStart.current - gesture.dy));
       height.setValue(next);
     },
-    onPanResponderRelease: (_event, gesture) => {
-      const { heights: current, onDetentChange: change, detent: active } = latest.current;
-      const released = dragStart.current - gesture.dy;
-      const target = snapToDetent(released, gesture.vy, current);
-      if (target === active) {
-        Animated.spring(height, {
-          toValue: current[target], useNativeDriver: false, bounciness: 0, speed: 18,
-        }).start();
-      }
-      change(target);
-    },
+    onPanResponderRelease: (_event, gesture) => settle(gesture.dy, gesture.vy),
+    // A cancelled gesture (system back swipe, call, browser panning) settles too,
+    // instead of leaving the sheet frozen mid-drag.
+    onPanResponderTerminate: (_event, gesture) => settle(gesture.dy, 0),
     onPanResponderTerminationRequest: () => false,
   }), [height]);
 
+  function settleImpl(dy: number, vy: number) {
+    const { heights: current, onDetentChange: change, detent: active } = latest.current;
+    const released = dragStart.current - dy;
+    const target = snapToDetent(released, vy, current);
+    if (target === active) {
+      Animated.spring(height, {
+        toValue: current[target], useNativeDriver: false, bounciness: 0, speed: 18,
+      }).start();
+    }
+    change(target);
+  }
+
+  settleRef.current = settleImpl;
+
   return (
     <Animated.View style={[styles.sheet, { height }]}>
-      <View {...panResponder.panHandlers} style={styles.dragArea}>
+      <View {...panResponder.panHandlers} style={[styles.dragArea, Platform.OS === 'web' && webGrab]}>
         <View
           accessibilityRole="adjustable"
           accessibilityLabel="Resize panel"
@@ -89,7 +99,7 @@ const styles = StyleSheet.create({
     elevation: 12,
     overflow: 'hidden',
   },
-  dragArea: { paddingTop: 7, cursor: 'grab' } as object,
+  dragArea: { paddingTop: 7 },
   grabber: {
     alignSelf: 'center',
     width: 38,
@@ -100,3 +110,6 @@ const styles = StyleSheet.create({
   },
   body: { flex: 1, minHeight: 0 },
 });
+
+// Grab cursor is web-only; native `cursor` accepts only auto/pointer.
+const webGrab = { cursor: 'grab' } as object;
