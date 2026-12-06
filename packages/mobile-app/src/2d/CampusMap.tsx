@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { Bathroom, Coordinates } from '../main/types';
@@ -14,17 +14,46 @@ type Props = {
   selectedBathroomId: string | null;
   routeCoordinates: Coordinates[] | null;
   onSelectBathroom: (bathroomId: string) => void;
+  // Live navigation: the page is built once and then moved with updates, so it
+  // doesn't reload (and flash) on every GPS fix.
+  navigation?: {
+    location: Coordinates;
+    heading: number | null;
+    follow: boolean;
+    headingUp: boolean;
+  } | null;
+  onUserPan?: () => void;
 };
 
 export function CampusMap({
   bathrooms, location, selectedBathroomId, routeCoordinates, onSelectBathroom,
+  navigation = null, onUserPan,
 }: Props) {
   const [mapError, setMapError] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const webViewRef = useRef<ComponentRef<typeof WebView> | null>(null);
+  const navigating = navigation !== null;
+  // While navigating, location changes go through live updates, not a rebuild.
+  const pageLocation = navigating ? null : location;
   const html = useMemo(
-    () => makeMapHtml(bathrooms, location, selectedBathroomId, routeCoordinates),
-    [bathrooms, location, selectedBathroomId, routeCoordinates],
+    () => makeMapHtml(bathrooms, pageLocation, selectedBathroomId, routeCoordinates, { navigation: navigating }),
+    [bathrooms, pageLocation, selectedBathroomId, routeCoordinates, navigating],
   );
+  const latestNavigation = useRef(navigation);
+  latestNavigation.current = navigation;
+
+  function sendNavigation() {
+    const update = latestNavigation.current;
+    if (!update) return;
+    const message = JSON.stringify({ type: 'navigation', ...update });
+    if (Platform.OS === 'web') iframeRef.current?.contentWindow?.postMessage(message, '*');
+    else webViewRef.current?.injectJavaScript(`window.__ttNav && window.__ttNav(${message}); true;`);
+  }
+
+  useEffect(() => {
+    sendNavigation();
+  }, [navigation?.location.latitude, navigation?.location.longitude, navigation?.heading,
+    navigation?.follow, navigation?.headingUp, html]);
 
   // Web: the map page runs in an iframe and posts to this window. Only accept
   // messages from that iframe so other frames or extensions can't select pins.
@@ -36,10 +65,11 @@ export function CampusMap({
       const message = parseMapMessage(event.data);
       if (message?.type === 'select') onSelectBathroom(message.id);
       else if (message?.type === 'error') setMapError(true);
+      else if (message?.type === 'userpan') onUserPan?.();
     }
     window.addEventListener('message', handleWindowMessage);
     return () => window.removeEventListener('message', handleWindowMessage);
-  }, [onSelectBathroom]);
+  }, [onSelectBathroom, onUserPan]);
 
   const mapErrorCard = mapError ? (
     <View style={styles.mapError}>
@@ -53,7 +83,7 @@ export function CampusMap({
   if (Platform.OS === 'web') {
     return (
       <View style={styles.mapFrame}>
-        <iframe ref={iframeRef} {...webMapFrameProps(html)} />
+        <iframe ref={iframeRef} {...webMapFrameProps(html)} onLoad={sendNavigation} />
         {mapErrorCard}
       </View>
     );
@@ -63,11 +93,14 @@ export function CampusMap({
     const message = parseMapMessage(event.nativeEvent.data);
     if (message?.type === 'select') onSelectBathroom(message.id);
     else if (message?.type === 'error') setMapError(true);
+    else if (message?.type === 'userpan') onUserPan?.();
   }
 
   return (
     <View style={styles.mapFrame}>
       <WebView
+        ref={webViewRef}
+        onLoadEnd={sendNavigation}
         source={{ html }}
         originWhitelist={['*']}
         javaScriptEnabled
