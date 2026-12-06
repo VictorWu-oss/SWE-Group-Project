@@ -1,10 +1,17 @@
 const {
-  createDatabase,
-  seedBathrooms
+  openDatabaseFromEnv,
+  seedBathrooms,
+  selectDatabaseTarget
 } = require("./db/database");
 const { createApiApp } = require("./app");
 
-const database = createDatabase();
+const target = selectDatabaseTarget(process.env);
+console.log(
+  target.kind === "turso"
+    ? "Database: Turso (hosted)"
+    : `Database: local SQLite file ${target.path}`
+);
+const database = openDatabaseFromEnv(process.env);
 seedBathrooms(database);
 const app = createApiApp(database);
 

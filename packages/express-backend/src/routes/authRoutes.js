@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const express = require("express");
 const { signAccessToken } = require("../auth/token");
+const { isUniqueConstraintError } = require("../db/database");
 
 const INVALID_CREDENTIALS = {
   error: "Invalid username or password."
@@ -53,10 +54,7 @@ function createAuthRouter(database, { tokenSecret }) {
         )
         .run(username, passwordHash, new Date().toISOString());
     } catch (error) {
-      if (
-        error.code === "ERR_SQLITE_CONSTRAINT" &&
-        /UNIQUE constraint failed/.test(error.message)
-      ) {
+      if (isUniqueConstraintError(error)) {
         return response.status(409).json({
           error: "That username is already registered."
         });

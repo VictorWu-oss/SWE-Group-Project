@@ -5,6 +5,7 @@ const losAngelesDate = new Intl.DateTimeFormat("en-US", {
   day: "2-digit"
 });
 const { mapDirectoryBathroom } = require("./directoryService");
+const { isUniqueConstraintError } = require("../db/database");
 const busynessLevels = ["Low", "Medium", "High"];
 
 function getLosAngelesDay(date = new Date()) {
@@ -155,10 +156,7 @@ function submitReview(database, input, now = new Date()) {
     database.exec("COMMIT");
   } catch (error) {
     database.exec("ROLLBACK");
-    if (
-      error.code === "ERR_SQLITE_ERROR" &&
-      /UNIQUE constraint failed/.test(error.message)
-    ) {
+    if (isUniqueConstraintError(error)) {
       throw new ReviewConflictError();
     }
     throw error;
