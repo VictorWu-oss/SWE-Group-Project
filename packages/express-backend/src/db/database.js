@@ -7,20 +7,123 @@ const seedPath = path.join(
   "../../data/bathrooms.seed.json"
 );
 
-function createDatabase(
-  databasePath = process.env.DATABASE_PATH ||
-    path.join(__dirname, "../../data/toilet-tracker.sqlite")
+const defaultDatabasePath = path.join(
+  __dirname,
+  "../../data/toilet-tracker.sqlite"
+);
+
+// Where the API keeps its data: a hosted Turso database when
+// TURSO_DATABASE_URL is set (production), otherwise a local SQLite file.
+function selectDatabaseTarget(env) {
+  if (env.TURSO_DATABASE_URL) {
+    if (!env.TURSO_AUTH_TOKEN) {
+      throw new Error(
+        "TURSO_DATABASE_URL is set but TURSO_AUTH_TOKEN is missing."
+      );
+    }
+    return {
+      kind: "turso",
+      url: env.TURSO_DATABASE_URL,
+      authToken: env.TURSO_AUTH_TOKEN
+    };
+  }
+  return {
+    kind: "file",
+    path: env.DATABASE_PATH || defaultDatabasePath
+  };
+}
+
+// libsql adds a `_metadata` key to get() rows; strip it so rows look the
+// same as node:sqlite rows (and never leak into API responses).
+function withoutMetadata(row) {
+  if (row && typeof row === "object" && "_metadata" in row) {
+    const rest = { ...row };
+    delete rest._metadata;
+    return rest;
+  }
+  return row;
+}
+
+function wrapLibsql(connection) {
+  return {
+    driver: "libsql",
+    exec: (sql) => connection.exec(sql),
+    prepare(sql) {
+      const statement = connection.prepare(sql);
+      return {
+        run: (...params) => statement.run(...params),
+        get: (...params) =>
+          withoutMetadata(statement.get(...params)),
+        all: (...params) =>
+          statement.all(...params).map(withoutMetadata)
+      };
+    },
+    close: () => connection.close()
+  };
+}
+
+function openConnection(
+  databasePath,
+  { driver = "node", authToken } = {}
 ) {
-  if (databasePath !== ":memory:") {
+  const isRemote = /^(libsql|https?|wss?):/.test(databasePath);
+  if (!isRemote && databasePath !== ":memory:") {
     fs.mkdirSync(path.dirname(databasePath), {
       recursive: true
     });
   }
-
+  if (driver === "libsql" || isRemote) {
+    const Libsql = require("libsql");
+    const options = authToken ? { authToken } : {};
+    const database = wrapLibsql(
+      new Libsql(databasePath, options)
+    );
+    database.exec(
+      isRemote
+        ? "PRAGMA foreign_keys = ON;"
+        : "PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;"
+    );
+    return database;
+  }
   const database = new DatabaseSync(databasePath);
+  database.driver = "node";
   database.exec(
     "PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;"
   );
+  return database;
+}
+
+function openDatabaseFromEnv(env) {
+  const target = selectDatabaseTarget(env);
+  return target.kind === "turso"
+    ? createDatabase(target.url, {
+        driver: "libsql",
+        authToken: target.authToken
+      })
+    : createDatabase(target.path);
+}
+
+// SQLite reports a UNIQUE violation differently per driver: node:sqlite
+// uses ERR_SQLITE_* codes, libsql uses SQLITE_CONSTRAINT_UNIQUE. Both carry
+// extended result code 2067 and the same message.
+function isUniqueConstraintError(error) {
+  if (!error) return false;
+  if (error.errcode === 2067 || error.rawCode === 2067)
+    return true;
+  return (
+    /^(ERR_SQLITE_|SQLITE_CONSTRAINT)/.test(
+      String(error.code || "")
+    ) &&
+    /UNIQUE constraint failed/.test(String(error.message || ""))
+  );
+}
+
+function createDatabase(
+  databasePath = process.env.DATABASE_PATH ||
+    defaultDatabasePath,
+  options = {}
+) {
+  const database = openConnection(databasePath, options);
   database.exec(`
     CREATE TABLE IF NOT EXISTS bathrooms (
       id TEXT PRIMARY KEY,
@@ -206,6 +309,9 @@ function seedBathrooms(
 
 module.exports = {
   createDatabase,
+  isUniqueConstraintError,
   migrateBathroomDirectory,
-  seedBathrooms
+  openDatabaseFromEnv,
+  seedBathrooms,
+  selectDatabaseTarget
 };
