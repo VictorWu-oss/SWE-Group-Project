@@ -23,7 +23,7 @@ jobs:
     name: Build and Deploy Job
     env:
       # The deployed site talks to the deployed API, never localhost.
-      VITE_API_URL: https://toilettracker.onrender.com/api
+      VITE_API_URL: ${{ vars.API_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
