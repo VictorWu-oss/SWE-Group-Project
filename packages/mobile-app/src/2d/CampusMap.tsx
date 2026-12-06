@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { Bathroom, Coordinates } from '../main/types';
@@ -18,18 +18,46 @@ export function CampusMap({
   bathrooms, location, selectedBathroomId, routeCoordinates, onSelectBathroom,
 }: Props) {
   const [mapError, setMapError] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const html = useMemo(
     () => makeMapHtml(bathrooms, location, selectedBathroomId, routeCoordinates),
     [bathrooms, location, selectedBathroomId, routeCoordinates],
   );
 
+  // Web: the map page runs in an iframe and posts to this window. Only accept
+  // messages from that iframe so other frames or extensions can't select pins.
+  useEffect(() => {
+    if (Platform.OS !== 'web') return undefined;
+    function handleWindowMessage(event: MessageEvent) {
+      const frameWindow = iframeRef.current?.contentWindow;
+      if (!frameWindow || event.source !== frameWindow) return;
+      const message = parseMapMessage(event.data);
+      if (message?.type === 'select') onSelectBathroom(message.id);
+      else if (message?.type === 'error') setMapError(true);
+    }
+    window.addEventListener('message', handleWindowMessage);
+    return () => window.removeEventListener('message', handleWindowMessage);
+  }, [onSelectBathroom]);
+
+  const mapErrorCard = mapError ? (
+    <View style={styles.mapError}>
+      <Text style={styles.mapErrorTitle}>Map tiles could not be loaded</Text>
+      <Text style={styles.mapErrorText}>
+        Check your internet connection. Bathroom search and the list remain available.
+      </Text>
+    </View>
+  ) : null;
+
   if (Platform.OS === 'web') {
     return (
-      <View style={styles.webFallback}>
-        <Text style={styles.webFallbackTitle}>Campus map preview</Text>
-        <Text style={styles.webFallbackText}>
-          The interactive map is available in the iOS and Android app. Use the bathroom list below in web mode.
-        </Text>
+      <View style={styles.mapFrame}>
+        <iframe
+          ref={iframeRef}
+          srcDoc={html}
+          title="Campus map"
+          style={{ border: 0, width: '100%', height: '100%', display: 'block' }}
+        />
+        {mapErrorCard}
       </View>
     );
   }
@@ -52,14 +80,7 @@ export function CampusMap({
         renderLoading={() => <ActivityIndicator style={styles.loading} color="#3478F6" />}
         style={styles.webView}
       />
-      {mapError ? (
-        <View style={styles.mapError}>
-          <Text style={styles.mapErrorTitle}>Map tiles could not be loaded</Text>
-          <Text style={styles.mapErrorText}>
-            Check your internet connection. Bathroom search and the list remain available.
-          </Text>
-        </View>
-      ) : null}
+      {mapErrorCard}
     </View>
   );
 }
@@ -79,7 +100,4 @@ const styles = StyleSheet.create({
   },
   mapErrorTitle: { color: '#253143', fontSize: 13, fontWeight: '700' },
   mapErrorText: { color: '#667085', fontSize: 11, lineHeight: 16, marginTop: 4 },
-  webFallback: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, backgroundColor: '#E8EDF2' },
-  webFallbackTitle: { color: '#253143', fontSize: 18, fontWeight: '700' },
-  webFallbackText: { color: '#667085', fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 8, maxWidth: 360 },
 });
