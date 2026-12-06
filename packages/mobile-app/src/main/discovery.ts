@@ -7,7 +7,8 @@ export type BathroomResult = {
 
 export type CleanlinessFilter = 'any' | 'four-plus';
 export type BusynessFilter = 'any' | Bathroom['busyness'];
-export type BathroomSort = 'recommended' | 'name' | 'distance' | 'rating';
+// 'recommended' is the default A-Z order by building name.
+export type BathroomSort = 'recommended' | 'distance' | 'rating';
 export type AccessibilityFilter = 'wheelchairAccessible' | 'grabBars' | 'accessibleSink' | 'stepFreeRoute';
 export type AmenityFilter = 'babyChanging' | 'menstrualProducts' | 'hooks' | 'shelves';
 
@@ -98,9 +99,6 @@ export function filterAndSortBathrooms(
         : null,
     }))
     .sort((first, second) => {
-      if (directoryFilters.sort === 'name') {
-        return first.bathroom.name.localeCompare(second.bathroom.name);
-      }
       if (directoryFilters.sort === 'rating') {
         const firstRating = first.bathroom.averageCleanliness ?? -1;
         const secondRating = second.bathroom.averageCleanliness ?? -1;
@@ -111,13 +109,14 @@ export function filterAndSortBathrooms(
         const secondDistance = second.distanceKilometers ?? Number.POSITIVE_INFINITY;
         if (firstDistance !== secondDistance) return firstDistance - secondDistance;
       }
-      if (location) {
-        const distanceDifference = (first.distanceKilometers ?? Number.POSITIVE_INFINITY)
-          - (second.distanceKilometers ?? Number.POSITIVE_INFINITY);
-        if (distanceDifference !== 0) return distanceDifference;
-      }
-      return first.bathroom.name.localeCompare(second.bathroom.name);
+      return compareAlphabetically(first.bathroom, second.bathroom);
     });
+}
+
+// A-Z by building (what the list shows), then by room name.
+function compareAlphabetically(first: Bathroom, second: Bathroom) {
+  return first.building.localeCompare(second.building)
+    || first.name.localeCompare(second.name);
 }
 
 export function formatDistance(kilometers: number | null) {

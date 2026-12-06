@@ -91,18 +91,38 @@ test('search matches bathroom names and buildings and removes nonmatches', () =>
   assert.deepEqual(filterAndSortBathrooms(bathroomFixtures, 'missing', null), []);
 });
 
-test('results sort by distance with location and alphabetically without location', () => {
+const defaultFilters = {
+  restroomTypes: [], accessibility: [], amenities: [], verifiedCampusSafetyInfo: false,
+};
+const here = { latitude: 35.3, longitude: -120.66 };
+// 'far' gets a building that sorts first, so A-Z, distance and name order all differ.
+const alphabetFixtures = bathroomFixtures.map((bathroom) => (
+  bathroom.id === 'far' ? { ...bathroom, building: 'Aardvark Hall', name: 'Zeta Restroom' } : bathroom
+));
+const order = (sort, location) => filterAndSortBathrooms(
+  alphabetFixtures, '', location, 'any', 'any', { ...defaultFilters, sort },
+).map(({ bathroom }) => bathroom.id);
+
+test('default order is A-Z by building, with or without location', () => {
+  assert.deepEqual(order('recommended', null), ['far', 'near']);
+  assert.deepEqual(order('recommended', here), ['far', 'near']);
   assert.deepEqual(
-    filterAndSortBathrooms(
-      bathroomFixtures,
-      '',
-      { latitude: 35.3, longitude: -120.66 },
-    ).map(({ bathroom }) => bathroom.id),
-    ['near', 'far'],
+    filterAndSortBathrooms(alphabetFixtures, '', here).map(({ bathroom }) => bathroom.id),
+    ['far', 'near'],
   );
+});
+
+test('Nearest sorts by distance when location is known and falls back to A-Z without it', () => {
+  assert.deepEqual(order('distance', here), ['near', 'far']);
+  assert.deepEqual(order('distance', null), ['far', 'near']);
+});
+
+test('Top rated sorts by cleanliness and breaks ties A-Z by building', () => {
+  const tied = alphabetFixtures.map((bathroom) => ({ ...bathroom, averageCleanliness: 4 }));
   assert.deepEqual(
-    filterAndSortBathrooms(bathroomFixtures, '', null).map(({ bathroom }) => bathroom.id),
-    ['near', 'far'],
+    filterAndSortBathrooms(tied, '', here, 'any', 'any', { ...defaultFilters, sort: 'rating' })
+      .map(({ bathroom }) => bathroom.id),
+    ['far', 'near'],
   );
 });
 

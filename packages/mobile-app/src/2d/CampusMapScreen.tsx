@@ -214,11 +214,11 @@ export function CampusMapScreen({ bathrooms }: Props) {
     unavailable: 'Location unavailable',
   }[locationStatus];
   const locationDescription = {
-    idle: 'Location is optional. Tap to request permission and sort by distance.',
+    idle: 'Location is optional. Tap to allow location access and see distances.',
     loading: 'Checking optional location permission.',
-    granted: 'Nearby results are sorted by distance.',
-    denied: 'Map and search still work; results are sorted by name.',
-    unavailable: 'Map and search still work; results are sorted by name.',
+    granted: 'Distances are shown. Tap Nearest to sort by distance.',
+    denied: 'Map and search still work without location.',
+    unavailable: 'Map and search still work without location.',
   }[locationStatus];
 
   return (
@@ -360,11 +360,11 @@ export function CampusMapScreen({ bathrooms }: Props) {
         <View style={styles.panelHeader}>
           <View style={styles.headerText}>
             <Text style={styles.panelTitle}>Bathrooms</Text>
-            <Text style={styles.panelSubtitle}>{location
+            <Text style={styles.panelSubtitle}>{sort === 'distance' && location
               ? 'Sorted by distance'
-              : locationStatus === 'denied' || locationStatus === 'unavailable'
-                ? 'Sorted by name; location unavailable'
-                : 'Location is optional; sorted by name'}</Text>
+              : sort === 'rating'
+                ? 'Sorted by cleanliness rating'
+                : 'Sorted A-Z by building'}</Text>
           </View>
           <Pressable
             accessibilityRole="button"
@@ -388,20 +388,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
         {locationStatus === 'denied' || locationStatus === 'unavailable' ? (
           <Text style={styles.permissionNote}>{locationDescription}</Text>
         ) : null}
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          style={styles.filterScroll}
-          contentContainerStyle={styles.filters}
-          accessibilityLabel="Bathroom filters"
-        >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityState={{ selected: sort === 'name' }}
-            onPress={() => setSort((current) => current === 'name' ? 'recommended' : 'name')}
-            style={[styles.filterChip, sort === 'name' && styles.filterSelected]}
-          >
-            <Text style={[styles.filterText, sort === 'name' && styles.filterTextSelected]}>Name A-Z</Text>
-          </Pressable>
+        <View style={styles.filters} accessibilityLabel="Bathroom filters">
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ selected: sort === 'distance' }}
@@ -516,7 +503,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
               <Text style={styles.clearFiltersText}>Clear all</Text>
             </Pressable>
           ) : null}
-        </ScrollView>
+        </View>
 
         {orderedBathrooms.length === 0 ? (
           <View style={styles.emptyState}>
@@ -729,8 +716,7 @@ const styles = StyleSheet.create({
   },
   locationText: { fontSize: 12, color: '#475467' },
   permissionNote: { color: '#667085', fontSize: 13, marginTop: -7, marginBottom: 7 },
-  filterScroll: { flexGrow: 0, maxHeight: 162, marginBottom: 11 },
-  filters: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 7, paddingRight: 4, paddingBottom: 4 },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginBottom: 10, flexShrink: 0 },
   filterChip: {
     borderWidth: 1,
     borderColor: '#D5DCE6',
