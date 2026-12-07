@@ -483,3 +483,38 @@ export async function deleteAccount(
     body: JSON.stringify({ username, password })
   });
 }
+
+function parseFavorites(body: unknown): string[] {
+  const favorites = responseField(body, "favorites");
+  if (
+    !Array.isArray(favorites) ||
+    !favorites.every((id) => typeof id === "string")
+  )
+    throw apiInvalidResponseError("Invalid favorites list.");
+  return favorites;
+}
+
+export async function fetchFavorites(
+  accessToken: string
+): Promise<string[]> {
+  return parseFavorites(
+    await request("/me/favorites", authHeaders(accessToken))
+  );
+}
+
+// Star or un-star a bathroom; returns the account's updated favorites.
+export async function setFavorite(
+  bathroomId: string,
+  favorite: boolean,
+  accessToken: string
+): Promise<string[]> {
+  return parseFavorites(
+    await request(
+      `/me/favorites/${encodeURIComponent(bathroomId)}`,
+      {
+        ...authHeaders(accessToken),
+        method: favorite ? "PUT" : "DELETE"
+      }
+    )
+  );
+}

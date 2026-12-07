@@ -409,3 +409,75 @@ test("deleting an account needs the username and password again", async () => {
     );
   });
 });
+
+test("favorites are saved per account and listed in the order starred", async () => {
+  await withApi(async (call) => {
+    const lia = { user: "lia" };
+    assert.equal(
+      (await call("GET", "/me/favorites")).status,
+      401
+    );
+    assert.equal(
+      (await call("PUT", "/me/favorites/b1")).status,
+      401
+    );
+
+    const first = await call("PUT", "/me/favorites/b2", lia);
+    assert.equal(first.status, 200);
+    assert.deepEqual(first.body, { favorites: ["b2"] });
+    assert.deepEqual(
+      (await call("PUT", "/me/favorites/b1", lia)).body,
+      {
+        favorites: ["b2", "b1"]
+      }
+    );
+    // Starring twice is harmless.
+    assert.deepEqual(
+      (await call("PUT", "/me/favorites/b1", lia)).body,
+      {
+        favorites: ["b2", "b1"]
+      }
+    );
+    assert.equal(
+      (await call("PUT", "/me/favorites/nope", lia)).status,
+      404
+    );
+    assert.deepEqual(
+      (await call("GET", "/me/favorites", lia)).body,
+      {
+        favorites: ["b2", "b1"]
+      }
+    );
+    assert.deepEqual(
+      (await call("GET", "/me/favorites", { user: "sam" }))
+        .body,
+      { favorites: [] }
+    );
+
+    const removed = await call(
+      "DELETE",
+      "/me/favorites/b2",
+      lia
+    );
+    assert.equal(removed.status, 200);
+    assert.deepEqual(removed.body, { favorites: ["b1"] });
+  });
+});
+
+test("deleting an account deletes its favorites", async () => {
+  await withApi(async (call, database) => {
+    await signup(call, "lia");
+    await call("PUT", "/me/favorites/b1", { user: "lia" });
+    const deleted = await call("DELETE", "/auth/account", {
+      user: "lia",
+      body: { username: "lia", password: "a-strong-pass" }
+    });
+    assert.equal(deleted.status, 200);
+    assert.equal(
+      database
+        .prepare("SELECT COUNT(*) AS n FROM favorites")
+        .get().n,
+      0
+    );
+  });
+});

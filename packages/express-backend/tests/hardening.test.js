@@ -202,3 +202,23 @@ test("extra allowed origins come from ALLOWED_ORIGINS", async () => {
     { allowedOrigins: "https://teammate.example.com" }
   );
 });
+
+test("starring favorites shares the write rate limit", async () => {
+  await withApi(
+    async (apiUrl) => {
+      const statuses = [];
+      for (let i = 0; i < 3; i += 1) {
+        const response = await fetch(
+          `${apiUrl}/me/favorites/b1`,
+          {
+            method: "PUT"
+          }
+        );
+        statuses.push(response.status);
+      }
+      // Unauthenticated (401) until the limit, then 429.
+      assert.deepEqual(statuses, [401, 401, 429]);
+    },
+    { rateLimits: { auth: 100, writes: 2 } }
+  );
+});

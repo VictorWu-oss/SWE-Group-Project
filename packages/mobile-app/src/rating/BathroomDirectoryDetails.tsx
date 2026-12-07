@@ -4,7 +4,10 @@ import {
   Text,
   View
 } from "react-native";
-import { formatHoursInterval } from "../main/hoursFormat";
+import {
+  formatHoursInterval,
+  verifiedLine
+} from "../main/hoursFormat";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import type { Bathroom } from "../main/types";
 import {
@@ -106,7 +109,7 @@ export function BathroomDirectoryDetails({
     <>
       <Text style={styles.directoryStatus}>
         {bathroom.directoryVerified
-          ? `Directory verified${bathroom.verificationSource ? ` from ${bathroom.verificationSource}` : ""}${bathroom.verifiedAt ? ` on ${formatReportedAt(bathroom.verifiedAt)}` : ""}.`
+          ? verifiedLine(bathroom)
           : "Directory information is unverified. Confirm details locally before relying on them."}
       </Text>
 

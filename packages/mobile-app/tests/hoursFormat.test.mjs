@@ -24,3 +24,24 @@ test("hours read like a sign, not a timetable", () => {
     "8 PM – 2 AM (next day)"
   );
 });
+
+import { verifiedLine } from "../src/main/hoursFormat.ts";
+
+test("verified line names who verified it and the calendar date", () => {
+  assert.equal(
+    verifiedLine({
+      verifiedBy: "Cal Poly Facilities",
+      verificationSource: "https://example.edu/list.pdf",
+      verifiedAt: "2024-02-01"
+    }),
+    "Directory verified by Cal Poly Facilities on Feb 1, 2024."
+  );
+  assert.equal(
+    verifiedLine({
+      verifiedBy: null,
+      verificationSource: null,
+      verifiedAt: null
+    }),
+    "Directory verified."
+  );
+});

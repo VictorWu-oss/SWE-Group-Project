@@ -181,6 +181,12 @@ function createDatabase(
   );
   CREATE INDEX IF NOT EXISTS maintenance_bathroom_idx
     ON maintenance_reports(bathroom_id, created_at DESC);
+  CREATE TABLE IF NOT EXISTS favorites (
+    username TEXT NOT NULL,
+    bathroom_id TEXT NOT NULL REFERENCES bathrooms(id),
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (username, bathroom_id)
+  );
   `);
   migrateReviewColumns(database);
   addMissingColumns(database, "maintenance_reports", {
