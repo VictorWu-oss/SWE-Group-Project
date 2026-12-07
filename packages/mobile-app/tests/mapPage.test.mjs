@@ -157,3 +157,94 @@ test("dark mode darkens map tiles and the page background", () => {
   const light = makeMapHtml([], null, null, null, {});
   assert.doesNotMatch(light, /invert\(1\)/);
 });
+
+test("hovering a pin shows its building name, as text, not 'Approximate building pin'", () => {
+  const html = makeMapHtml(
+    [
+      {
+        id: "x",
+        name: "Room 1",
+        building: "Business Building (3)",
+        latitude: null,
+        longitude: null
+      }
+    ],
+    null,
+    null,
+    null
+  );
+  assert.ok(!html.includes("Approximate building pin"));
+  assert.match(
+    html,
+    /tip\.textContent=bathroom\.building;marker\.bindTooltip\(tip/
+  );
+});
+
+const pin = (id, building) => ({
+  id,
+  name: "Room 1",
+  building,
+  latitude: null,
+  longitude: null
+});
+const me = { latitude: 35.3, longitude: -120.66 };
+
+test("while searching, the map fits the matching pins instead of centering on me", () => {
+  const html = makeMapHtml(
+    [
+      pin("a", "Business Building (3)"),
+      pin("b", "Engineering Building (13)")
+    ],
+    me,
+    null,
+    null,
+    { fitToPins: true }
+  );
+  assert.match(html, /const fitToPins=true;/);
+  assert.match(html, /const focus=null;/);
+  assert.match(html, /map\.fitBounds\(points/);
+});
+
+test("a search with no matches shows campus, not my location", () => {
+  const html = makeMapHtml([], me, null, null, {
+    fitToPins: true
+  });
+  assert.match(html, /const focus=null;/);
+});
+
+test("without a search the map still opens on my location", () => {
+  const html = makeMapHtml(
+    [pin("a", "Business Building (3)")],
+    me,
+    null,
+    null
+  );
+  assert.match(html, /const fitToPins=false;/);
+  assert.ok(
+    html.includes(`const focus=${JSON.stringify(me)};`)
+  );
+});
+
+test("center on me wins over a search and a selected bathroom", () => {
+  const html = makeMapHtml(
+    [pin("a", "Business Building (3)")],
+    me,
+    "a",
+    null,
+    { fitToPins: true, centerOnUser: true, recenter: 2 }
+  );
+  assert.ok(
+    html.includes(`const focus=${JSON.stringify(me)};`)
+  );
+  assert.match(html, /const fitToPins=false;/);
+});
+
+test("each center-on-me press changes the page so the map moves again", () => {
+  const options = (recenter) => ({
+    centerOnUser: true,
+    recenter
+  });
+  const first = makeMapHtml([], me, null, null, options(1));
+  const second = makeMapHtml([], me, null, null, options(2));
+  assert.notEqual(first, second);
+});

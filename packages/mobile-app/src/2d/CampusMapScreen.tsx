@@ -43,6 +43,10 @@ import {
 import { useDeviceHeading } from "../navigation/useDeviceHeading";
 import { useNavigationTracking } from "../navigation/useNavigationTracking";
 import { BottomSheet } from "./BottomSheet";
+import {
+  exploreMapFraming,
+  type RecenterPress
+} from "./mapFraming";
 import type { SheetDetent } from "./sheetDetents";
 import {
   routeUpdateFor,
@@ -324,6 +328,37 @@ export function CampusMapScreen({ bathrooms }: Props) {
     amenities.length > 0 ||
     verifiedCampusSafetyInfo ||
     sort !== "recommended";
+  // What the map is showing; a "center on me" press lasts until this changes.
+  const mapViewKey = JSON.stringify([
+    search.trim(),
+    cleanlinessFilter,
+    busynessFilter,
+    restroomTypes,
+    accessibility,
+    amenities,
+    verifiedCampusSafetyInfo,
+    sort,
+    focusedBathroomId
+  ]);
+  const [recenterPress, setRecenterPress] =
+    useState<RecenterPress | null>(null);
+  const mapFraming = exploreMapFraming({
+    search,
+    hasActiveFilters,
+    viewKey: mapViewKey,
+    recenter: recenterPress
+  });
+  function centerOnMe() {
+    if (needsSettings) {
+      void Linking.openSettings();
+      return;
+    }
+    setRecenterPress((current) => ({
+      count: (current?.count ?? 0) + 1,
+      viewKey: mapViewKey
+    }));
+    void locateUser(true);
+  }
   const bathroomSections = useMemo(
     () => groupByBuilding(orderedBathrooms),
     [orderedBathrooms]
@@ -398,6 +433,9 @@ export function CampusMapScreen({ bathrooms }: Props) {
               : null
           }
           onUserPan={stopFollowing}
+          fitToPins={mapFraming.fitToPins}
+          centerOnUser={mapFraming.centerOnUser}
+          recenter={mapFraming.recenter}
         />
         {navigating ? null : (
           <View style={styles.searchBar}>
@@ -444,6 +482,34 @@ export function CampusMapScreen({ bathrooms }: Props) {
               BUILDING-CENTER PINS
             </Text>
           </View>
+        )}
+        {navigating ? null : (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Center map on my location"
+            accessibilityState={{
+              disabled: locationStatus === "loading"
+            }}
+            disabled={locationStatus === "loading"}
+            onPress={centerOnMe}
+            style={styles.centerOnMeButton}>
+            {locationStatus === "loading" ? (
+              <ActivityIndicator
+                size="small"
+                color={colors.blue}
+              />
+            ) : (
+              <MaterialCommunityIcons
+                name={
+                  mapFraming.centerOnUser
+                    ? "crosshairs-gps"
+                    : "crosshairs"
+                }
+                size={22}
+                color={colors.blue}
+              />
+            )}
+          </Pressable>
         )}
       </View>
 
@@ -1075,6 +1141,22 @@ const createStyles = (colors: Palette) =>
       ...(Platform.OS === "web"
         ? ({ outlineStyle: "none", outlineWidth: 0 } as object)
         : null)
+    },
+    centerOnMeButton: {
+      position: "absolute",
+      top: 70,
+      right: 16,
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      backgroundColor: colors.card,
+      alignItems: "center",
+      justifyContent: "center",
+      elevation: 4,
+      shadowColor: "#000",
+      shadowOpacity: 0.12,
+      shadowRadius: 12,
+      shadowOffset: { width: 0, height: 4 }
     },
     mapTag: {
       position: "absolute",

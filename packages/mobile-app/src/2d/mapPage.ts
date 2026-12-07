@@ -241,9 +241,24 @@ export function makeMapHtml(
   location: Coordinates | null,
   selectedId: string | null,
   routeCoordinates: Coordinates[] | null,
-  options: { navigation?: boolean; dark?: boolean } = {}
+  options: {
+    navigation?: boolean;
+    dark?: boolean;
+    // Searching or filtering: frame the matching pins, not the user.
+    fitToPins?: boolean;
+    // The user pressed "center on me"; recenter counts presses so each press
+    // produces a new page (and moves the map) even if nothing else changed.
+    centerOnUser?: boolean;
+    recenter?: number;
+  } = {}
 ) {
   const navigation = options.navigation === true;
+  const centerOnUser =
+    options.centerOnUser === true && location !== null;
+  const fitToPins =
+    options.fitToPins === true &&
+    !centerOnUser &&
+    selectedId === null;
   // Dark mode: invert the OpenStreetMap tiles (pins and controls keep their
   // colors) so the map matches the dark sheet, like Apple Maps at night.
   const darkCss = options.dark
@@ -273,12 +288,16 @@ export function makeMapHtml(
   const selectedBathroom = mapBathrooms.find(
     (bathroom) => bathroom.id === selectedId
   );
-  const focus = selectedBathroom
-    ? {
-        latitude: selectedBathroom.mapLatitude,
-        longitude: selectedBathroom.mapLongitude
-      }
-    : location;
+  const focus = centerOnUser
+    ? location
+    : selectedBathroom
+      ? {
+          latitude: selectedBathroom.mapLatitude,
+          longitude: selectedBathroom.mapLongitude
+        }
+      : fitToPins
+        ? null
+        : location;
   const focusJson = safeJson(focus);
 
   return `<!DOCTYPE html>
@@ -298,7 +317,7 @@ ${navigation ? '<script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet
 <script>
 const bathrooms=${bathroomJson}; const userLocation=${locationJson}; const selectedId=${selectedJson};
 const routeCoordinates=${routeJson};
-const focus=${focusJson}; const defaultCenter=[35.3003,-120.6625];
+const focus=${focusJson}; const fitToPins=${fitToPins ? "true" : "false"}; const recenter=${safeJson(options.recenter ?? 0)}; const defaultCenter=[35.3003,-120.6625];
 const center=focus?[focus.latitude,focus.longitude]:defaultCenter;
 function post(message){const data=JSON.stringify(message);if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(data);}else if(window.parent&&window.parent!==window){window.parent.postMessage(data,'*');}}
 window.onerror=()=>post({type:'error'});
@@ -315,9 +334,14 @@ bathrooms.forEach((bathroom)=>{
   const active=bathroom.id===selectedId;
   const icon=L.divIcon({className:'',html:'<div class="toilet-pin '+(active?'active':'')+'">&#128701;</div>',iconSize:[38,38],iconAnchor:[19,19]});
   const marker=L.marker([bathroom.mapLatitude,bathroom.mapLongitude],{icon}).addTo(map);
-  if(bathroom.approximatePin){marker.bindTooltip('Approximate building pin',{direction:'top'});}
+  // Hover label: the building name, set as text so names are never read as HTML.
+  const tip=document.createElement('span');tip.textContent=bathroom.building;marker.bindTooltip(tip,{direction:'top'});
   marker.on('click',()=>post({type:'select',id:bathroom.id}));
 });
+if(fitToPins&&bathrooms.length>0){
+  const points=bathrooms.map((bathroom)=>[bathroom.mapLatitude,bathroom.mapLongitude]);
+  map.fitBounds(points,{paddingTopLeft:[40,90],paddingBottomRight:[40,40],maxZoom:18});
+}
 if(userLocation&&!navigation){L.marker([userLocation.latitude,userLocation.longitude],{icon:L.divIcon({className:'',html:'<div class="me-pin"></div>',iconSize:[19,19],iconAnchor:[9,9]})}).addTo(map)}
 // Live navigation updates from the app: move the walker's dot, point its
 // heading cone, follow them, and turn the map heading-up when asked.

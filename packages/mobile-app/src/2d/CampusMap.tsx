@@ -47,6 +47,11 @@ type Props = {
     headingUp: boolean;
   } | null;
   onUserPan?: () => void;
+  // Explore map framing: fit the search/filter matches, or center on the
+  // user after they press the locate button (each press bumps recenter).
+  fitToPins?: boolean;
+  centerOnUser?: boolean;
+  recenter?: number;
 };
 
 export function CampusMap({
@@ -56,7 +61,10 @@ export function CampusMap({
   routeCoordinates,
   onSelectBathroom,
   navigation = null,
-  onUserPan
+  onUserPan,
+  fitToPins = false,
+  centerOnUser = false,
+  recenter = 0
 }: Props) {
   const { colors, isDark } = useTheme();
   const styles = useThemedStyles(createStyles);
@@ -75,7 +83,13 @@ export function CampusMap({
         pageLocation,
         selectedBathroomId,
         routeCoordinates,
-        { navigation: navigating, dark: isDark }
+        {
+          navigation: navigating,
+          dark: isDark,
+          fitToPins: !navigating && fitToPins,
+          centerOnUser: !navigating && centerOnUser,
+          recenter
+        }
       ),
     [
       bathrooms,
@@ -83,7 +97,10 @@ export function CampusMap({
       selectedBathroomId,
       routeCoordinates,
       navigating,
-      isDark
+      isDark,
+      fitToPins,
+      centerOnUser,
+      recenter
     ]
   );
   const latestNavigation = useRef(navigation);

@@ -7,7 +7,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-cotchett-119-128",
@@ -17,7 +18,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-business-115-116",
@@ -27,7 +29,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-rdc-101",
@@ -37,7 +40,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-aero-hangar-102",
@@ -47,17 +51,30 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-architecture-208-227-405",
-    "name": "All-gender restrooms · Rooms 208, 227, 405",
+    "name": "All-gender restrooms · Rooms 208, 227",
     "building": "Architecture & Environmental Design Building (5)",
     "demo": false,
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
+  },
+  {
+    "id": "cal-poly-architecture-405",
+    "name": "All-gender restroom · Room 405",
+    "building": "Architecture & Environmental Design Building (5)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
+    "verifiedAt": "2024-02-01",
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-atl-12-13",
@@ -67,7 +84,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-bioresource-06b",
@@ -77,17 +95,30 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-farm-shop-7-8",
-    "name": "All-gender restrooms · Rooms 7, 8",
+    "name": "All-gender restroom · Room 7",
     "building": "Farm Shop Building (9)",
     "demo": false,
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
+  },
+  {
+    "id": "cal-poly-farm-shop-8",
+    "name": "All-gender restroom · Room 8",
+    "building": "Farm Shop Building (9)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
+    "verifiedAt": "2024-02-01",
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-engineering-130-131",
@@ -97,7 +128,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-pilling-220-225",
@@ -107,7 +139,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-beef-unit-101-102",
@@ -117,7 +150,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-dairy-science-103-104",
@@ -127,7 +161,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-engineering-east-125",
@@ -137,7 +172,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-cee-209",
@@ -147,7 +183,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-engineering-west-136f",
@@ -157,7 +194,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-food-processing-115",
@@ -167,17 +205,30 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-graphic-arts-117-119-210a",
-    "name": "All-gender restrooms · Rooms 117, 119, 210A",
+    "name": "All-gender restrooms · Rooms 117, 119",
     "building": "Graphic Arts Building (26)",
     "demo": false,
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
+  },
+  {
+    "id": "cal-poly-graphic-arts-210a",
+    "name": "All-gender restroom · Room 210A",
+    "building": "Graphic Arts Building (26)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
+    "verifiedAt": "2024-02-01",
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-health-center-174-175-185-186",
@@ -187,7 +238,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-fisher-234",
@@ -197,7 +249,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-dexter-136-139",
@@ -207,7 +260,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-brown-215-216",
@@ -217,7 +271,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-recreation-112-173",
@@ -227,7 +282,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-kinesiology-250a-250d",
@@ -237,7 +293,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-music-109",
@@ -247,7 +304,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-natatorium-13b-100b",
@@ -257,7 +315,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-faculty-north-11j-21h-23r-25j-26j-34j",
@@ -267,7 +326,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-ehs-103",
@@ -277,7 +337,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-bishop-8",
@@ -287,7 +348,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-rose-float-102",
@@ -297,7 +359,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-science-d32",
@@ -307,7 +370,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-swine-3",
@@ -317,7 +381,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-veterinary-106-109",
@@ -327,7 +392,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-crandall-106",
@@ -337,7 +403,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-university-union-108-109",
@@ -347,7 +414,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-facilities-101-102",
@@ -357,7 +425,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-plant-conservatory-107c",
@@ -367,7 +436,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-eucalyptus-102",
@@ -377,7 +447,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-library-service-108a-108b",
@@ -387,7 +458,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-corporation-105",
@@ -397,7 +469,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-chase-107-210",
@@ -407,7 +480,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-jespersen-104-207",
@@ -417,7 +491,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-student-services-221",
@@ -427,7 +502,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-animal-nutrition-101-102",
@@ -437,7 +513,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-gallo-119",
@@ -447,7 +524,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-lohr-winery-107-108",
@@ -457,7 +535,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-aliso-31-32",
@@ -467,7 +546,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-inyo",
@@ -481,13 +561,25 @@
   },
   {
     "id": "cal-poly-baker-103-104-201",
-    "name": "All-gender restrooms · Rooms 103, 104, 201",
+    "name": "All-gender restrooms · Rooms 103, 104",
     "building": "Warren J. Baker Center for Science and Mathematics Building (180)",
     "demo": false,
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
+  },
+  {
+    "id": "cal-poly-baker-201",
+    "name": "All-gender restroom · Room 201",
+    "building": "Warren J. Baker Center for Science and Mathematics Building (180)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
+    "verifiedAt": "2024-02-01",
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-frost-108-109",
@@ -497,7 +589,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-construction-a109-a212-a312",
@@ -507,7 +600,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "single-stall"
   },
   {
     "id": "cal-poly-engineering-iv-216-217-316-317",
@@ -517,7 +611,8 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   },
   {
     "id": "cal-poly-engineering-iv-111-112",
@@ -527,6 +622,7 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "restroomType": "multi-stall"
   }
 ]

@@ -334,8 +334,21 @@ function seedBathrooms(
     verified_by = excluded.verified_by
   WHERE bathrooms.directory_verified = 0
   `);
+  // Verified rows are otherwise left alone, but a row that has never been
+  // given a restroom type takes the seed's type (and its matching room list,
+  // which changes when a mixed building is split into two entries).
+  const fillType = database.prepare(`
+  UPDATE bathrooms SET restroom_type = ?, name = ?
+  WHERE id = ? AND restroom_type IS NULL
+  `);
 
   for (const bathroom of seedData) {
+    if (bathroom.restroomType)
+      fillType.run(
+        bathroom.restroomType,
+        bathroom.name,
+        bathroom.id
+      );
     upsert.run(
       bathroom.id,
       bathroom.name,

@@ -316,3 +316,33 @@ test("the API refuses browsers on other sites (CORS) and rate limits stay on", a
       "present"
   ).toBeTruthy();
 });
+
+test("searching frames the matching pins; the locate button centers on me", async ({
+  browser
+}) => {
+  const me = { latitude: 35.2989, longitude: -120.6602 };
+  const context = await browser.newContext({
+    geolocation: me,
+    permissions: ["geolocation"]
+  });
+  const page = await context.newPage();
+  await openApp(page);
+  const map = page.locator('iframe[title="Campus map"]');
+  const srcdoc = () => map.getAttribute("srcdoc");
+  await expect
+    .poll(srcdoc)
+    .toContain(`"latitude":${me.latitude}`);
+
+  await page
+    .getByPlaceholder("Search bathrooms or buildings")
+    .fill("Business");
+  await expect.poll(srcdoc).toContain("const fitToPins=true;");
+  expect(await srcdoc()).toContain("const focus=null;");
+
+  await page.getByLabel("Center map on my location").click();
+  await expect.poll(srcdoc).toContain("const fitToPins=false;");
+  expect(await srcdoc()).toContain(
+    `const focus=${JSON.stringify(me)};`
+  );
+  await context.close();
+});
