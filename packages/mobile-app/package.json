@@ -34,7 +34,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "test:unit": "node --experimental-strip-types --test tests/discovery.test.mjs tests/apiDiagnostics.test.mjs tests/apiUrl.test.mjs tests/mapPage.test.mjs tests/sheetDetents.test.mjs tests/placeCard.test.mjs tests/navigationProgress.test.mjs tests/navigationTracker.test.mjs tests/reviews.test.mjs tests/account.test.mjs tests/palette.test.mjs tests/mapFraming.test.mjs tests/directionList.test.mjs tests/issues.test.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/discovery.test.mjs tests/apiDiagnostics.test.mjs tests/apiUrl.test.mjs tests/mapPage.test.mjs tests/sheetDetents.test.mjs tests/placeCard.test.mjs tests/navigationProgress.test.mjs tests/navigationTracker.test.mjs tests/reviews.test.mjs tests/account.test.mjs tests/palette.test.mjs tests/mapFraming.test.mjs tests/directionList.test.mjs tests/issues.test.mjs tests/hoursFormat.test.mjs",
     "test:system": "node --experimental-strip-types --test tests/apiContract.test.mjs",
     "test:ui": "jest --runInBand tests/maintenanceReports.ui.test.tsx tests/navigationDirections.ui.test.tsx"
   },

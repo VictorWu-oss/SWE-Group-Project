@@ -4,6 +4,7 @@ import {
   Text,
   View
 } from "react-native";
+import { formatHoursInterval } from "../main/hoursFormat";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import type { Bathroom } from "../main/types";
 import {
@@ -140,9 +141,8 @@ export function BathroomDirectoryDetails({
                   : intervals.length === 0
                     ? "Closed"
                     : intervals
-                        .map(
-                          ({ open, close }) =>
-                            `${open}–${close}${close < open ? " (next day)" : ""}`
+                        .map(({ open, close }) =>
+                          formatHoursInterval(open, close)
                         )
                         .join(", ")}
               </Text>

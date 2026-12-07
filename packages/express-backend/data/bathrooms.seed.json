@@ -283,7 +283,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-kinesiology-250a-250d",
@@ -415,7 +460,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "00:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "00:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-facilities-101-102",
@@ -624,5 +714,72 @@
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
     "restroomType": "multi-stall"
+  },
+  {
+    "id": "cal-poly-kennedy-library",
+    "name": "All-gender restrooms · Rooms 125, 127, 222, 223, 322, 323, 422, 423, 525, 526",
+    "building": "Robert E. Kennedy Library (35)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/Gender_Inclusive_Restroom/FeatureServer/40",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "Cal Poly Facilities (interactive map)",
+    "hours": {
+      "sun": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "mon": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "tue": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "wed": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "thu": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "fri": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "sat": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Levels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours."
+  },
+  {
+    "id": "cal-poly-1901-marketplace",
+    "name": "All-gender restroom · Room not specified",
+    "building": "1901 Marketplace (19)",
+    "demo": false,
+    "restroomType": "single-stall",
+    "directoryVerified": true,
+    "verificationSource": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/Gender_Inclusive_Restroom/FeatureServer/40",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "Cal Poly Facilities (interactive map)"
   }
 ]

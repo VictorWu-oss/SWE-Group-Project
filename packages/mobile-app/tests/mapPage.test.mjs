@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  getBathroomMapLocation,
   makeMapHtml,
   parseMapMessage
 } from "../src/2d/mapPage.ts";
@@ -293,4 +294,23 @@ test("a selected pin with an open issue stays red (selection shown by a ring)", 
   assert.ok(activeIssue > -1);
   // It must come after the plain .active rule so it wins.
   assert.ok(activeIssue > css.indexOf(".toilet-pin.active{"));
+});
+
+test("Kennedy Library and 1901 Marketplace have official building pins", () => {
+  assert.deepEqual(
+    getBathroomMapLocation({
+      ...pin("k", "Robert E. Kennedy Library (35)"),
+      latitude: null,
+      longitude: null
+    }),
+    { latitude: 35.301804, longitude: -120.663796 }
+  );
+  assert.deepEqual(
+    getBathroomMapLocation({
+      ...pin("m", "1901 Marketplace (19)"),
+      latitude: null,
+      longitude: null
+    }),
+    { latitude: 35.299558, longitude: -120.65969 }
+  );
 });

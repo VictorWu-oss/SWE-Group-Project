@@ -318,9 +318,10 @@ function seedBathrooms(
   const upsert = database.prepare(`
   INSERT INTO bathrooms (
     id, name, building, latitude, longitude, demo, restroom_type,
-    directory_verified, verification_source, verified_at, verified_by
+    directory_verified, verification_source, verified_at, verified_by,
+    hours_json, timezone, indoor_directions
   )
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   ON CONFLICT(id) DO UPDATE SET
     name = excluded.name,
     building = excluded.building,
@@ -331,7 +332,10 @@ function seedBathrooms(
     directory_verified = excluded.directory_verified,
     verification_source = excluded.verification_source,
     verified_at = excluded.verified_at,
-    verified_by = excluded.verified_by
+    verified_by = excluded.verified_by,
+    hours_json = excluded.hours_json,
+    timezone = excluded.timezone,
+    indoor_directions = excluded.indoor_directions
   WHERE bathrooms.directory_verified = 0
   `);
   // Verified rows are otherwise left alone, but a row that has never been
@@ -342,7 +346,21 @@ function seedBathrooms(
   WHERE id = ? AND restroom_type IS NULL
   `);
 
+  // Same idea for hours: published hours fill a verified row that has none,
+  // without overwriting hours an editor already set.
+  const fillHours = database.prepare(`
+  UPDATE bathrooms SET hours_json = ?, timezone = ?, indoor_directions = ?
+  WHERE id = ? AND hours_json IS NULL
+  `);
+
   for (const bathroom of seedData) {
+    if (bathroom.hours)
+      fillHours.run(
+        JSON.stringify(bathroom.hours),
+        bathroom.timezone || null,
+        bathroom.indoorDirections || null,
+        bathroom.id
+      );
     if (bathroom.restroomType)
       fillType.run(
         bathroom.restroomType,
@@ -360,7 +378,10 @@ function seedBathrooms(
       bathroom.directoryVerified ? 1 : 0,
       bathroom.verificationSource || null,
       bathroom.verifiedAt || null,
-      bathroom.verifiedBy || null
+      bathroom.verifiedBy || null,
+      bathroom.hours ? JSON.stringify(bathroom.hours) : null,
+      bathroom.timezone || null,
+      bathroom.indoorDirections || null
     );
   }
 }

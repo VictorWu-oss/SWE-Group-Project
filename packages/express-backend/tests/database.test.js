@@ -167,7 +167,10 @@ test("every seeded Cal Poly restroom has a type except Inyo", () => {
   const untyped = seed
     .filter((bathroom) => !bathroom.restroomType)
     .map((bathroom) => bathroom.id);
-  assert.deepEqual(untyped, ["cal-poly-inyo"]);
+  assert.deepEqual(untyped.sort(), [
+    "cal-poly-inyo",
+    "cal-poly-kennedy-library"
+  ]);
   for (const bathroom of seed) {
     if (bathroom.restroomType)
       assert.ok(
@@ -176,4 +179,80 @@ test("every seeded Cal Poly restroom has a type except Inyo", () => {
         )
       );
   }
+});
+
+const LA = "America/Los_Angeles";
+const weekdays = (open, close) => [{ open, close }];
+
+test("seed fills missing hours on verified bathrooms but keeps edited ones", () => {
+  const database = createDatabase(":memory:");
+  const hours = {
+    sun: weekdays("08:00", "22:00"),
+    mon: weekdays("06:00", "00:00"),
+    tue: weekdays("06:00", "00:00"),
+    wed: weekdays("06:00", "00:00"),
+    thu: weekdays("06:00", "00:00"),
+    fri: weekdays("06:00", "00:00"),
+    sat: weekdays("08:00", "22:00")
+  };
+  const base = {
+    id: "v1",
+    name: "Room 1",
+    building: "Hall (1)",
+    directoryVerified: true,
+    restroomType: "multi-stall"
+  };
+  seedBathrooms(database, [base]);
+  seedBathrooms(database, [
+    {
+      ...base,
+      hours,
+      timezone: LA,
+      indoorDirections: "Level 1."
+    }
+  ]);
+  const read = () =>
+    database
+      .prepare(
+        "SELECT hours_json, timezone, indoor_directions FROM bathrooms WHERE id = 'v1'"
+      )
+      .get();
+  assert.deepEqual(JSON.parse(read().hours_json), hours);
+  assert.equal(read().timezone, LA);
+  assert.equal(read().indoor_directions, "Level 1.");
+
+  database
+    .prepare(
+      "UPDATE bathrooms SET hours_json = '{\"edited\":true}' WHERE id = 'v1'"
+    )
+    .run();
+  seedBathrooms(database, [{ ...base, hours, timezone: LA }]);
+  assert.equal(read().hours_json, '{"edited":true}');
+});
+
+test("seed adds Kennedy Library and 1901 Marketplace with valid hours", () => {
+  const { validateHours } = require("../src/services/hours");
+  const seed = require("../data/bathrooms.seed.json");
+  const byBuilding = (text) =>
+    seed.find((bathroom) => bathroom.building.includes(text));
+  const kennedy = byBuilding("Kennedy Library (35)");
+  assert.ok(kennedy);
+  assert.match(kennedy.name, /125, 127, 222/);
+  assert.equal(
+    byBuilding("1901 Marketplace (19)").restroomType,
+    "single-stall"
+  );
+  const withHours = seed.filter((bathroom) => bathroom.hours);
+  assert.deepEqual(
+    withHours.map((bathroom) => bathroom.building).sort(),
+    [
+      "Recreation Center Building (43)",
+      "Robert E. Kennedy Library (35)",
+      "University Union Building (65)"
+    ]
+  );
+  for (const bathroom of withHours)
+    assert.doesNotThrow(() =>
+      validateHours(bathroom.hours, bathroom.timezone)
+    );
 });
