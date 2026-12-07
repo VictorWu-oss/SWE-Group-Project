@@ -122,10 +122,10 @@ restroom entrances.
   stall filters work. Buildings with both kinds are split into two entries.
   Inyo (no room listed) and Kennedy Library (both kinds, rooms not broken
   down by type) stay untyped.
-- **Hours:** only where Cal Poly publishes them: Recreation Center and
+- **Hours:** published hours where Cal Poly has them: Recreation Center and
   University Union (ASI hours pages) and Kennedy Library (levels 1–2 open 24
-  hours with a PolyCard). Cal Poly does not publish general hours for
-  academic buildings, so those show "Hours unknown" rather than a guess.
+  hours with a PolyCard). Every other building uses the team default of
+  7 AM – 10 PM daily, since Cal Poly does not publish general building hours.
   Seeding fills hours and stall types only where none are set, so edits made
   through the directory API are kept.
 - No ratings or busyness values are seeded. New bathrooms without reports

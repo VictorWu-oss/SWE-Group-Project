@@ -242,17 +242,25 @@ test("seed adds Kennedy Library and 1901 Marketplace with valid hours", () => {
     byBuilding("1901 Marketplace (19)").restroomType,
     "single-stall"
   );
-  const withHours = seed.filter((bathroom) => bathroom.hours);
-  assert.deepEqual(
-    withHours.map((bathroom) => bathroom.building).sort(),
-    [
-      "Recreation Center Building (43)",
-      "Robert E. Kennedy Library (35)",
-      "University Union Building (65)"
-    ]
-  );
-  for (const bathroom of withHours)
+  const published = [
+    "Recreation Center Building (43)",
+    "Robert E. Kennedy Library (35)",
+    "University Union Building (65)"
+  ];
+  const sevenToTen = [{ open: "07:00", close: "22:00" }];
+  for (const bathroom of seed) {
+    assert.ok(bathroom.hours, `${bathroom.id} has hours`);
+    assert.equal(bathroom.timezone, "America/Los_Angeles");
     assert.doesNotThrow(() =>
       validateHours(bathroom.hours, bathroom.timezone)
     );
+    // Everything without published hours defaults to 7 AM – 10 PM daily.
+    if (!published.includes(bathroom.building))
+      for (const day of Object.values(bathroom.hours))
+        assert.deepEqual(day, sevenToTen);
+  }
+  assert.deepEqual(
+    byBuilding("Recreation Center Building (43)").hours.sat,
+    [{ open: "08:00", close: "22:00" }]
+  );
 });

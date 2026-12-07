@@ -8,7 +8,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-cotchett-119-128",
@@ -19,7 +64,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-business-115-116",
@@ -30,7 +120,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-rdc-101",
@@ -41,7 +176,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-aero-hangar-102",
@@ -52,7 +232,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-architecture-208-227-405",
@@ -63,7 +288,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-architecture-405",
@@ -74,7 +344,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-atl-12-13",
@@ -85,7 +400,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-bioresource-06b",
@@ -96,7 +456,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-farm-shop-7-8",
@@ -107,7 +512,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-farm-shop-8",
@@ -118,7 +568,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-engineering-130-131",
@@ -129,7 +624,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-pilling-220-225",
@@ -140,7 +680,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-beef-unit-101-102",
@@ -151,7 +736,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-dairy-science-103-104",
@@ -162,7 +792,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-engineering-east-125",
@@ -173,7 +848,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-cee-209",
@@ -184,7 +904,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-engineering-west-136f",
@@ -195,7 +960,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-food-processing-115",
@@ -206,7 +1016,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-graphic-arts-117-119-210a",
@@ -217,7 +1072,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-graphic-arts-210a",
@@ -228,7 +1128,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-health-center-174-175-185-186",
@@ -239,7 +1184,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-fisher-234",
@@ -250,7 +1240,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-dexter-136-139",
@@ -261,7 +1296,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-brown-215-216",
@@ -272,7 +1352,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-recreation-112-173",
@@ -339,7 +1464,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-music-109",
@@ -350,7 +1520,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-natatorium-13b-100b",
@@ -361,7 +1576,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-faculty-north-11j-21h-23r-25j-26j-34j",
@@ -372,7 +1632,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-ehs-103",
@@ -383,7 +1688,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-bishop-8",
@@ -394,7 +1744,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-rose-float-102",
@@ -405,7 +1800,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-science-d32",
@@ -416,7 +1856,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-swine-3",
@@ -427,7 +1912,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-veterinary-106-109",
@@ -438,7 +1968,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-crandall-106",
@@ -449,7 +2024,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-university-union-108-109",
@@ -516,7 +2136,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-plant-conservatory-107c",
@@ -527,7 +2192,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-eucalyptus-102",
@@ -538,7 +2248,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-library-service-108a-108b",
@@ -549,7 +2304,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-corporation-105",
@@ -560,7 +2360,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-chase-107-210",
@@ -571,7 +2416,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-jespersen-104-207",
@@ -582,7 +2472,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-student-services-221",
@@ -593,7 +2528,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-animal-nutrition-101-102",
@@ -604,7 +2584,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-gallo-119",
@@ -615,7 +2640,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-lohr-winery-107-108",
@@ -626,7 +2696,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-aliso-31-32",
@@ -637,7 +2752,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-inyo",
@@ -647,7 +2807,52 @@
     "directoryVerified": true,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
-    "verifiedBy": "Cal Poly Facilities"
+    "verifiedBy": "Cal Poly Facilities",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-baker-103-104-201",
@@ -658,7 +2863,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-baker-201",
@@ -669,7 +2919,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-frost-108-109",
@@ -680,7 +2975,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-construction-a109-a212-a312",
@@ -691,7 +3031,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "single-stall"
+    "restroomType": "single-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-engineering-iv-216-217-316-317",
@@ -702,7 +3087,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-engineering-iv-111-112",
@@ -713,7 +3143,52 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   },
   {
     "id": "cal-poly-kennedy-library",
@@ -780,6 +3255,51 @@
     "directoryVerified": true,
     "verificationSource": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/Gender_Inclusive_Restroom/FeatureServer/40",
     "verifiedAt": "2026-12-06",
-    "verifiedBy": "Cal Poly Facilities (interactive map)"
+    "verifiedBy": "Cal Poly Facilities (interactive map)",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   }
 ]
