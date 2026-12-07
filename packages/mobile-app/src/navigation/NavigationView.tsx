@@ -23,6 +23,8 @@ type Props = {
   route: WalkingRoute;
   progress: NavigationProgress | null;
   destinationName: string;
+  // Inside-the-building steps (rooms and floors), shown after arriving.
+  indoorSteps?: string[];
   followMode: FollowMode;
   error: string;
   onCompassPress: () => void;
@@ -48,6 +50,7 @@ export function NavigationView({
   route,
   progress,
   destinationName,
+  indoorSteps = [],
   followMode,
   error,
   onCompassPress,
@@ -108,6 +111,13 @@ export function NavigationView({
                   numberOfLines={2}>
                   {destinationName}
                 </Text>
+                {indoorSteps[0] ? (
+                  <Text
+                    style={styles.bannerIndoor}
+                    numberOfLines={2}>
+                    {indoorSteps[0]}
+                  </Text>
+                ) : null}
               </>
             ) : (
               <>
@@ -129,7 +139,7 @@ export function NavigationView({
             )}
           </View>
         </View>
-        {rows.length ? (
+        {rows.length || indoorSteps.length ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={
@@ -203,6 +213,25 @@ export function NavigationView({
                 ) : null}
               </View>
             ))}
+            {indoorSteps.length ? (
+              <>
+                <Text style={styles.indoorHeader}>
+                  Inside the building
+                </Text>
+                {indoorSteps.map((step) => (
+                  <View key={step} style={styles.directionRow}>
+                    <MaterialCommunityIcons
+                      name="stairs-up"
+                      size={22}
+                      color="#3478F6"
+                    />
+                    <Text style={styles.directionText}>
+                      {step}
+                    </Text>
+                  </View>
+                ))}
+              </>
+            ) : null}
           </ScrollView>
         ) : null}
         {error ? (
@@ -321,6 +350,21 @@ const styles = StyleSheet.create({
     elevation: 8
   },
   directionListContent: { paddingVertical: 6 },
+  indoorHeader: {
+    color: "#667085",
+    fontSize: 12,
+    fontWeight: "700",
+    textTransform: "uppercase",
+    paddingHorizontal: 14,
+    paddingTop: 10,
+    paddingBottom: 2
+  },
+  bannerIndoor: {
+    color: "#D1E4FF",
+    fontSize: 15,
+    fontWeight: "600",
+    marginTop: 4
+  },
   directionRow: {
     flexDirection: "row",
     alignItems: "center",

@@ -327,3 +327,36 @@ test("pins with an open maintenance issue are red and their hover lists the issu
   assert.match(html, /bathroom\.issues\.length\?' issue':''/);
   assert.match(html, /line\.textContent=text;/);
 });
+
+test("a selected pin with an open issue stays red (selection shown by a ring)", () => {
+  const html = makeMapHtml([], null, null, null);
+  const css = html.slice(
+    html.indexOf("<style>"),
+    html.indexOf("</style>")
+  );
+  const activeIssue = css.indexOf(
+    ".toilet-pin.issue.active{background:#e5383b"
+  );
+  assert.ok(activeIssue > -1);
+  // It must come after the plain .active rule so it wins.
+  assert.ok(activeIssue > css.indexOf(".toilet-pin.active{"));
+});
+
+test("Kennedy Library and 1901 Marketplace have official building pins", () => {
+  assert.deepEqual(
+    getBathroomMapLocation({
+      ...pin("k", "Robert E. Kennedy Library (35)"),
+      latitude: null,
+      longitude: null
+    }),
+    { latitude: 35.301804, longitude: -120.663796 }
+  );
+  assert.deepEqual(
+    getBathroomMapLocation({
+      ...pin("m", "1901 Marketplace (19)"),
+      latitude: null,
+      longitude: null
+    }),
+    { latitude: 35.299558, longitude: -120.65969 }
+  );
+});

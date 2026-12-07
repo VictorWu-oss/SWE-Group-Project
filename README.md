@@ -7,8 +7,9 @@ milestone includes the 2D map, search, synchronized directory filters,
 bathroom details, ratings, directions, operating-hours states, and maintenance
 reports. A campus safety-information label and filter are available for
 bathrooms with verified source entries; the source is pending approval, so no
-safety locations are currently populated. A staff interface, 3D maps, and
-text chat remain future work.
+safety locations are currently populated. Signed-in users can star favorites,
+see their own reviews and reports, and delete their account; an admin account
+can delete any review or report. 3D maps and text chat remain future work.
 
 ## Try It
 
@@ -340,8 +341,17 @@ stay usable. The list is A-Z by building by default; **Nearest** and **Top
 rated** are optional sorts. The optional rating filters use the community
 cleanliness average (4+) and latest busyness report.
 
+Typing a search or turning on a filter moves the map to fit the matching
+pins (it no longer jumps to your location). The round **locate** button under
+the search bar centers the map on you. The **Your location** pill is an
+on/off switch: press it while on to stop using your location.
+
 Tapping a marker or list item opens an Apple Maps-style place card in the
 bottom sheet (drag the top edge between small, half, and almost-full heights).
+On the place card, **Rate** scrolls to the rating form. **Directions**
+previews the walking route; **Go** starts live navigation, where a dropdown
+under the turn banner lists every step (walked steps greyed out, the next
+turn highlighted) and the banner always shows the next turn.
 `/bathroom/<id>` still opens a full details page for direct links.
 
 The app uses Expo Router for its discovery and bathroom-details screens. Its
@@ -415,6 +425,17 @@ remembered on the device), list their reviews and maintenance reports, sign
 out, or delete their account. Deleting requires typing the username and
 password again; it removes the account and all its reviews, and keeps the
 person's maintenance reports without their name.
+
+Signed-in users can **star** bathrooms (the blue star on a list row or on
+the place card). Starred bathrooms appear in a **Favorites** section at the
+top of the list, are saved to the account (so they follow you to other
+devices), and are deleted with the account. Tapping a star while signed out
+opens sign-in.
+
+The list shows how many bathrooms match ("57/59 bathrooms available").
+Bathrooms with an open maintenance report get a red **Issue** box on their
+row and a red map pin; hovering the box (or tapping it on a phone) shows the
+issue, and hovering the pin lists it under the building name.
 
 Maintenance reports show red while open and green once resolved. Any
 signed-in user can **Mark resolved**; the card then shows who resolved it and

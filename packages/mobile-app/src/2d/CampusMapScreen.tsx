@@ -57,7 +57,13 @@ import {
 } from "./placeCard";
 import { BathroomDetailsScreen } from "../rating/BathroomDetailsScreen";
 import { useAppData } from "../main/AppProvider";
-import type { WalkingRoute } from "../main/api";
+import {
+  fetchFavorites,
+  setFavorite,
+  type WalkingRoute
+} from "../main/api";
+import { withFavoritesSection } from "../main/favorites";
+import { indoorSteps } from "../main/indoor";
 import {
   useTheme,
   useThemedStyles
@@ -116,9 +122,44 @@ export function CampusMapScreen({ bathrooms }: Props) {
   } = useAppData();
   const [sheetDetent, setSheetDetent] =
     useState<SheetDetent>("medium");
+  // Starred bathrooms, saved to the signed-in account.
+  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(
+    () => new Set()
+  );
+  useEffect(() => {
+    if (!accessToken) {
+      setFavoriteIds(new Set());
+      return undefined;
+    }
+    let active = true;
+    fetchFavorites(accessToken)
+      .then((ids) => {
+        if (active) setFavoriteIds(new Set(ids));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [accessToken]);
+  function toggleFavorite(bathroomId: string) {
+    if (!accessToken) {
+      setAccountOpen(true);
+      return;
+    }
+    const favorite = !favoriteIds.has(bathroomId);
+    const previous = favoriteIds;
+    const next = new Set(previous);
+    if (favorite) next.add(bathroomId);
+    else next.delete(bathroomId);
+    setFavoriteIds(next);
+    setFavorite(bathroomId, favorite, accessToken)
+      .then((ids) => setFavoriteIds(new Set(ids)))
+      .catch(() => setFavoriteIds(previous));
+  }
   const [accountOpen, setAccountOpen] = useState(false);
   const [navTarget, setNavTarget] = useState<{
     name: string;
+    indoorSteps: string[];
     destination: Coordinates;
     origin: Coordinates;
     route: WalkingRoute;
@@ -375,8 +416,12 @@ export function CampusMapScreen({ bathrooms }: Props) {
     else void locateUser();
   }
   const bathroomSections = useMemo(
-    () => groupByBuilding(orderedBathrooms),
-    [orderedBathrooms]
+    () =>
+      withFavoritesSection(
+        groupByBuilding(orderedBathrooms),
+        favoriteIds
+      ),
+    [orderedBathrooms, favoriteIds]
   );
 
   function clearFilters() {
@@ -533,6 +578,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
           route={tracking.route}
           progress={tracking.progress}
           destinationName={navTarget.name}
+          indoorSteps={navTarget.indoorSteps}
           followMode={followMode}
           error={tracking.error}
           onCompassPress={() => {
@@ -571,6 +617,16 @@ export function CampusMapScreen({ bathrooms }: Props) {
                     {formatWalkLabel(selectedDistance)}
                   </Text>
                 </View>
+                <FavoriteStar
+                  favorite={favoriteIds.has(
+                    selectedBathroom.id
+                  )}
+                  name={selectedBathroom.building}
+                  onPress={() =>
+                    toggleFavorite(selectedBathroom.id)
+                  }
+                  size={22}
+                />
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel="Close bathroom details"
@@ -695,6 +751,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                 setFollowMode("follow");
                 setNavTarget({
                   name: selectedBathroom.building,
+                  indoorSteps: indoorSteps(selectedBathroom),
                   destination,
                   origin,
                   route
@@ -1063,6 +1120,15 @@ export function CampusMapScreen({ bathrooms }: Props) {
                           />
                         </View>
                         <View style={styles.rowMeta}>
+                          <FavoriteStar
+                            favorite={favoriteIds.has(
+                              item.bathroom.id
+                            )}
+                            name={item.bathroom.building}
+                            onPress={() =>
+                              toggleFavorite(item.bathroom.id)
+                            }
+                          />
                           <View style={styles.ratingLine}>
                             <MaterialCommunityIcons
                               name="star"
@@ -1094,6 +1160,39 @@ export function CampusMapScreen({ bathrooms }: Props) {
         }}
       />
     </View>
+  );
+}
+
+// Favorite toggle. Blue so it isn't mistaken for the yellow rating star.
+function FavoriteStar({
+  favorite,
+  name,
+  onPress,
+  size = 20
+}: {
+  favorite: boolean;
+  name: string;
+  onPress: () => void;
+  size?: number;
+}) {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: favorite }}
+      accessibilityLabel={
+        favorite
+          ? `Remove ${name} from favorites`
+          : `Add ${name} to favorites`
+      }
+      onPress={onPress}
+      hitSlop={8}>
+      <MaterialCommunityIcons
+        name={favorite ? "star" : "star-outline"}
+        size={size}
+        color={favorite ? colors.blue : colors.tertiaryLabel}
+      />
+    </Pressable>
   );
 }
 

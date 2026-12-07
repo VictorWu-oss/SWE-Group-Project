@@ -4,6 +4,11 @@ import {
   Text,
   View
 } from "react-native";
+import { indoorSteps } from "../main/indoor";
+import {
+  formatHoursInterval,
+  verifiedLine
+} from "../main/hoursFormat";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import type { Bathroom } from "../main/types";
 import {
@@ -101,11 +106,14 @@ export function BathroomDirectoryDetails({
 }: Props) {
   const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
+  const insideSteps = bathroom.directoryVerified
+    ? indoorSteps(bathroom)
+    : [];
   return (
     <>
       <Text style={styles.directoryStatus}>
         {bathroom.directoryVerified
-          ? `Directory verified${bathroom.verificationSource ? ` from ${bathroom.verificationSource}` : ""}${bathroom.verifiedAt ? ` on ${formatReportedAt(bathroom.verifiedAt)}` : ""}.`
+          ? verifiedLine(bathroom)
           : "Directory information is unverified. Confirm details locally before relying on them."}
       </Text>
 
@@ -140,9 +148,8 @@ export function BathroomDirectoryDetails({
                   : intervals.length === 0
                     ? "Closed"
                     : intervals
-                        .map(
-                          ({ open, close }) =>
-                            `${open}–${close}${close < open ? " (next day)" : ""}`
+                        .map(({ open, close }) =>
+                          formatHoursInterval(open, close)
                         )
                         .join(", ")}
               </Text>
@@ -191,12 +198,23 @@ export function BathroomDirectoryDetails({
           ) : null}
         </>
       ) : null}
-      {bathroom.indoorDirections &&
-      bathroom.directoryVerified ? (
-        <Text style={styles.sectionNote}>
-          Verified building directions:{" "}
-          {bathroom.indoorDirections}
-        </Text>
+      {insideSteps.length ? (
+        <View style={styles.hoursCard}>
+          <Text style={styles.sectionTitle}>
+            Inside the building
+          </Text>
+          {insideSteps.map((step) => (
+            <Text key={step} style={styles.hoursLine}>
+              {step}
+            </Text>
+          ))}
+          <Text style={styles.sectionNote}>
+            From Cal Poly Facilities&apos; building floor plans
+            (2023 space survey; drafts for reference). Floors
+            marked "estimated" come from the room number.
+            Hillside buildings may enter on an upper floor.
+          </Text>
+        </View>
       ) : null}
 
       <DirectoryFeatureList

@@ -167,7 +167,10 @@ test("verified seed entries have a valid restroom type when known", () => {
   const untyped = seed
     .filter((bathroom) => bathroom.directoryVerified && !bathroom.restroomType)
     .map((bathroom) => bathroom.id);
-  assert.deepEqual(untyped, ["cal-poly-inyo"]);
+  assert.deepEqual(untyped.sort(), [
+    "cal-poly-inyo",
+    "cal-poly-kennedy-library"
+  ]);
   for (const bathroom of seed) {
     if (bathroom.restroomType)
       assert.ok(
@@ -176,4 +179,199 @@ test("verified seed entries have a valid restroom type when known", () => {
         )
       );
   }
+});
+
+const LA = "America/Los_Angeles";
+const weekdays = (open, close) => [{ open, close }];
+
+test("seed fills missing hours on verified bathrooms but keeps edited ones", () => {
+  const database = createDatabase(":memory:");
+  const hours = {
+    sun: weekdays("08:00", "22:00"),
+    mon: weekdays("06:00", "00:00"),
+    tue: weekdays("06:00", "00:00"),
+    wed: weekdays("06:00", "00:00"),
+    thu: weekdays("06:00", "00:00"),
+    fri: weekdays("06:00", "00:00"),
+    sat: weekdays("08:00", "22:00")
+  };
+  const base = {
+    id: "v1",
+    name: "Room 1",
+    building: "Hall (1)",
+    directoryVerified: true,
+    restroomType: "multi-stall"
+  };
+  seedBathrooms(database, [base]);
+  seedBathrooms(database, [
+    {
+      ...base,
+      hours,
+      timezone: LA,
+      indoorDirections: "Level 1."
+    }
+  ]);
+  const read = () =>
+    database
+      .prepare(
+        "SELECT hours_json, timezone, indoor_directions FROM bathrooms WHERE id = 'v1'"
+      )
+      .get();
+  assert.deepEqual(JSON.parse(read().hours_json), hours);
+  assert.equal(read().timezone, LA);
+  assert.equal(read().indoor_directions, "Level 1.");
+
+  database
+    .prepare(
+      "UPDATE bathrooms SET hours_json = '{\"edited\":true}' WHERE id = 'v1'"
+    )
+    .run();
+  seedBathrooms(database, [{ ...base, hours, timezone: LA }]);
+  assert.equal(read().hours_json, '{"edited":true}');
+});
+
+test("seed adds Kennedy Library and 1901 Marketplace with valid hours", () => {
+  const { validateHours } = require("../src/services/hours");
+  const seed = require("../data/bathrooms.seed.json");
+  const byBuilding = (text) =>
+    seed.find((bathroom) => bathroom.building.includes(text));
+  const kennedy = byBuilding("Kennedy Library (35)");
+  assert.ok(kennedy);
+  assert.match(kennedy.name, /125, 127, 222/);
+  assert.equal(
+    byBuilding("1901 Marketplace (19)").restroomType,
+    "single-stall"
+  );
+  const published = [
+    "Recreation Center Building (43)",
+    "Robert E. Kennedy Library (35)",
+    "University Union Building (65)"
+  ];
+  const sevenToTen = [{ open: "07:00", close: "22:00" }];
+  for (const bathroom of seed) {
+    assert.ok(bathroom.hours, `${bathroom.id} has hours`);
+    assert.equal(bathroom.timezone, "America/Los_Angeles");
+    assert.doesNotThrow(() =>
+      validateHours(bathroom.hours, bathroom.timezone)
+    );
+    // Everything without published hours defaults to 7 AM – 10 PM daily.
+    if (!published.includes(bathroom.building))
+      for (const day of Object.values(bathroom.hours))
+        assert.deepEqual(day, sevenToTen);
+  }
+  assert.deepEqual(
+    byBuilding("Recreation Center Building (43)").hours.sat,
+    [{ open: "08:00", close: "22:00" }]
+  );
+});
+
+test("seed fills a missing building note even when hours are already set", () => {
+  const database = createDatabase(":memory:");
+  const hours = {
+    sun: [{ open: "07:00", close: "22:00" }],
+    mon: [{ open: "07:00", close: "22:00" }],
+    tue: [{ open: "07:00", close: "22:00" }],
+    wed: [{ open: "07:00", close: "22:00" }],
+    thu: [{ open: "07:00", close: "22:00" }],
+    fri: [{ open: "07:00", close: "22:00" }],
+    sat: [{ open: "07:00", close: "22:00" }]
+  };
+  const base = {
+    id: "f1",
+    name: "Rooms 101, 102",
+    building: "Facilities Building (70)",
+    directoryVerified: true,
+    restroomType: "single-stall",
+    hours,
+    timezone: "America/Los_Angeles"
+  };
+  seedBathrooms(database, [base]);
+  seedBathrooms(database, [
+    { ...base, indoorDirections: "2nd floor, end of hall." }
+  ]);
+  const note = () =>
+    database
+      .prepare(
+        "SELECT indoor_directions FROM bathrooms WHERE id = 'f1'"
+      )
+      .get().indoor_directions;
+  assert.equal(note(), "2nd floor, end of hall.");
+  database
+    .prepare(
+      "UPDATE bathrooms SET indoor_directions = 'Edited.' WHERE id = 'f1'"
+    )
+    .run();
+  seedBathrooms(database, [
+    { ...base, indoorDirections: "2nd floor, end of hall." }
+  ]);
+  assert.equal(note(), "Edited.");
+});
+
+test("Facilities Building carries Cal Poly's location note", () => {
+  const seed = require("../data/bathrooms.seed.json");
+  const facilities = seed.find(
+    (bathroom) => bathroom.id === "cal-poly-facilities-101-102"
+  );
+  assert.match(
+    facilities.indoorDirections,
+    /2nd floor, end of hall/
+  );
+});
+
+test("seed replaces a note only when it is still the old seeded text", () => {
+  const database = createDatabase(":memory:");
+  const base = {
+    id: "k1",
+    name: "Rooms 125",
+    building: "Library (35)",
+    directoryVerified: true,
+    restroomType: "multi-stall",
+    indoorDirections: "Old hours note."
+  };
+  seedBathrooms(database, [base]);
+  const update = {
+    ...base,
+    indoorDirections: "Room 125: 1st floor\nOld hours note.",
+    previousIndoorDirections: ["Old hours note."]
+  };
+  seedBathrooms(database, [update]);
+  const note = () =>
+    database
+      .prepare(
+        "SELECT indoor_directions FROM bathrooms WHERE id = 'k1'"
+      )
+      .get().indoor_directions;
+  assert.equal(note(), "Room 125: 1st floor\nOld hours note.");
+
+  database
+    .prepare(
+      "UPDATE bathrooms SET indoor_directions = 'Edited.' WHERE id = 'k1'"
+    )
+    .run();
+  seedBathrooms(database, [update]);
+  assert.equal(note(), "Edited.");
+});
+
+test("every seeded bathroom with rooms has floor-plan directions", () => {
+  const seed = require("../data/bathrooms.seed.json");
+  const admin = seed.find(
+    (bathroom) =>
+      bathroom.id === "cal-poly-administration-103-203a"
+  );
+  assert.equal(
+    admin.indoorDirections.split("\n")[0],
+    "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs"
+  );
+  const missing = seed
+    .filter(
+      (bathroom) =>
+        !/not specified/.test(bathroom.name) &&
+        !bathroom.indoorDirections
+    )
+    .map((bathroom) => bathroom.id);
+  // Cal Poly publishes no floor plans for these two buildings (4A, 20A).
+  assert.deepEqual(missing, [
+    "cal-poly-aero-hangar-102",
+    "cal-poly-cee-209"
+  ]);
 });

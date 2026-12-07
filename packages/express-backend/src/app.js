@@ -80,10 +80,12 @@ function createApiApp(
         ? authLimiter(request, response, next)
         : next()
   );
-  app.use("/api/bathrooms", (request, response, next) =>
-    request.method === "GET"
-      ? next()
-      : writeLimiter(request, response, next)
+  app.use(
+    ["/api/bathrooms", "/api/me/favorites"],
+    (request, response, next) =>
+      request.method === "GET"
+        ? next()
+        : writeLimiter(request, response, next)
   );
   app.use(express.json({ limit: "16kb" }));
   app.get("/api/health", (_request, response) =>

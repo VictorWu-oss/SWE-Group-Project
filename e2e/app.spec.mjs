@@ -450,3 +450,96 @@ test("count of bathrooms shown, and open issues are red with a hover popup", asy
     '"issues":["Supplies: Soap dispenser is empty."]'
   );
 });
+
+test("favorites: star a bathroom, it moves to the top and stays after reload", async ({
+  page
+}) => {
+  const username = `e2e_${unique()}`;
+  await openApp(page);
+  const search = page.getByPlaceholder(
+    "Search bathrooms or buildings"
+  );
+  await search.fill("Kennedy");
+
+  // Signed out, the star opens sign-in instead.
+  await page
+    .getByLabel(
+      "Add Robert E. Kennedy Library (35) to favorites"
+    )
+    .click();
+  await expect(page.getByLabel("Close account")).toBeVisible();
+  await page.getByPlaceholder("Username").last().fill(username);
+  await page
+    .getByPlaceholder("Password")
+    .last()
+    .fill("e2e-password-1");
+  await page
+    .getByText("Create account", { exact: true })
+    .last()
+    .click();
+  await expect(
+    page.getByText(username, { exact: true })
+  ).toBeVisible();
+  await page.getByLabel("Close account").click();
+
+  await page
+    .getByLabel(
+      "Add Robert E. Kennedy Library (35) to favorites"
+    )
+    .click();
+  await page.getByLabel("Clear bathroom search").click();
+  await expect(search).toHaveValue("");
+  // Favorites sits above the building sections, which are still listed.
+  const favoritesHeader = page.getByText("Favorites", {
+    exact: true
+  });
+  // The section header; the row shows the same name, so take the first.
+  const firstBuilding = page
+    .getByText("Administration Building (1)", { exact: true })
+    .first();
+  await expect(favoritesHeader).toBeVisible();
+  await expect(firstBuilding).toBeVisible();
+  expect((await favoritesHeader.boundingBox()).y).toBeLessThan(
+    (await firstBuilding.boundingBox()).y
+  );
+  await expect(
+    page.getByLabel(
+      "Remove Robert E. Kennedy Library (35) from favorites"
+    )
+  ).toBeVisible();
+
+  await page.reload();
+  await expect(
+    page.getByLabel(
+      "Remove Robert E. Kennedy Library (35) from favorites"
+    )
+  ).toBeVisible();
+  await page
+    .getByLabel(
+      "Remove Robert E. Kennedy Library (35) from favorites"
+    )
+    .click();
+  await expect(
+    page.getByText("Favorites", { exact: true })
+  ).toHaveCount(0);
+});
+
+test("the place card gives each room's floor and neighbors from Cal Poly floor plans", async ({
+  page
+}) => {
+  await openApp(page);
+  await openAdministrationBathroom(page);
+  await expect(
+    page.getByText("Inside the building")
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs"
+    )
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Room 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs"
+    )
+  ).toBeVisible();
+});
