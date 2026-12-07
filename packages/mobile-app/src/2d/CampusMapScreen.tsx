@@ -63,6 +63,7 @@ import {
   type WalkingRoute
 } from "../main/api";
 import { withFavoritesSection } from "../main/favorites";
+import { indoorSteps } from "../main/indoor";
 import {
   useTheme,
   useThemedStyles
@@ -158,6 +159,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
   const [accountOpen, setAccountOpen] = useState(false);
   const [navTarget, setNavTarget] = useState<{
     name: string;
+    indoorSteps: string[];
     destination: Coordinates;
     origin: Coordinates;
     route: WalkingRoute;
@@ -576,6 +578,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
           route={tracking.route}
           progress={tracking.progress}
           destinationName={navTarget.name}
+          indoorSteps={navTarget.indoorSteps}
           followMode={followMode}
           error={tracking.error}
           onCompassPress={() => {
@@ -748,6 +751,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                 setFollowMode("follow");
                 setNavTarget({
                   name: selectedBathroom.building,
+                  indoorSteps: indoorSteps(selectedBathroom),
                   destination,
                   origin,
                   route
