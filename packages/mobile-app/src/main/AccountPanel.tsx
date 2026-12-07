@@ -63,7 +63,8 @@ export function AccountPanel({
   const { colors, preference, setPreference } = useTheme();
   const styles = useThemedStyles(createStyles);
   const insets = useSafeAreaInsets();
-  const { accessToken, saveAccessToken, signOut } = useAppData();
+  const { accessToken, saveAccessToken, signOut } =
+    useAppData();
 
   const [me, setMe] = useState<Me | null>(null);
   const [myReviews, setMyReviews] = useState<MyReview[]>([]);

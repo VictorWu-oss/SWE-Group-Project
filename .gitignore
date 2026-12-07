@@ -9,3 +9,8 @@ coverage/
 *.sqlite-wal
 .DS_Store
 *.log
+
+# Playwright end-to-end output
+e2e/test-results/
+playwright-report/
+test-results/

@@ -265,3 +265,23 @@ administrator name; unauthenticated management is not available.
 - [`bathrooms-empty.json`](./fixtures/bathrooms-empty.json): no search matches.
 - [`bathroom-missing-optionals.json`](./fixtures/bathroom-missing-optionals.json):
   compatibility shape with optional fields omitted.
+
+## Accounts, admin and report resolution
+
+All of these need `Authorization: Bearer <JWT>` unless noted.
+
+| Endpoint | Purpose | Responses |
+|---|---|---|
+| `GET /auth/me` | Who is signed in | `200 { "user": { "username", "isAdmin" } }`, `401` |
+| `GET /me/reviews` | Your reviews (incl. anonymous), newest first, with `bathroomName` | `200 { "reviews": [...] }`, `401` |
+| `GET /me/reports` | Reports you sent while signed in, with `bathroomName` | `200 { "reports": [...] }`, `401` |
+| `DELETE /auth/account` body `{ "username", "password" }` | Delete your account and reviews (reports stay, unnamed) | `200 { "deleted": true }`, `400` wrong username, `401` wrong password/signed out |
+| `POST /bathrooms/:id/maintenance-reports/:reportId/resolve` | Any signed-in user marks a report resolved | `200 { "report" }` with `status: "resolved"`, `resolvedAt`, `resolvedBy`; `401`; `404` |
+| `DELETE /bathrooms/:id/maintenance-reports/:reportId` | Admin deletes a report | `200 { "deleted": true }`, `401`, `403` not admin, `404` |
+| `DELETE /bathrooms/:id/reviews/:reviewId` | Author **or admin** deletes a review | as above; admins cannot edit others' reviews (`PATCH` → `403`) |
+
+Report objects now include `resolvedAt`, `resolvedBy` and `canDelete` (true
+for admins). Review list items include `canDelete` (author or admin).
+`POST /bathrooms/:id/maintenance-reports` accepts an optional sign-in to link
+the report to the reporter. Review comments and report descriptions with
+slurs or strong swearing return `400`. Rate-limited requests return `429`.

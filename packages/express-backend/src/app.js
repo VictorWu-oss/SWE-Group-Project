@@ -57,13 +57,17 @@ function createApiApp(
     ...tooMany(
       "Too many sign-in attempts. Try again in 15 minutes."
     ),
-    limit: rateLimits.auth ?? 10
+    limit:
+      rateLimits.auth ??
+      (Number(process.env.RATE_LIMIT_AUTH) || 10)
   });
   const writeLimiter = rateLimit({
     ...tooMany(
       "Too many changes in a short time. Try again in a few minutes."
     ),
-    limit: rateLimits.writes ?? 30
+    limit:
+      rateLimits.writes ??
+      (Number(process.env.RATE_LIMIT_WRITES) || 30)
   });
   app.use(
     [

@@ -224,7 +224,12 @@ function createBathroomRouter(
           new Date(),
           request.user?.username ?? null
         );
-        return response.status(201).json({ report });
+        return response.status(201).json({
+          report: {
+            ...report,
+            canDelete: isAdmin(request.user?.username)
+          }
+        });
       } catch (error) {
         return sendServiceError(error, response, next);
       }

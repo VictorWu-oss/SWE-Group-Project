@@ -71,7 +71,8 @@ test("maintenance report submission persists and returns the report in the list"
       createdAt: report.createdAt,
       updatedAt: report.updatedAt,
       resolvedAt: null,
-      resolvedBy: null
+      resolvedBy: null,
+      canDelete: false
     });
     assert.ok(Number.isFinite(Date.parse(report.createdAt)));
     assert.equal(report.updatedAt, report.createdAt);
@@ -82,7 +83,7 @@ test("maintenance report submission persists and returns the report in the list"
     assert.equal(listResponse.status, 200);
     // Lists add canDelete (true only for admins).
     assert.deepEqual(await listResponse.json(), {
-      reports: [{ ...report, canDelete: false }]
+      reports: [report]
     });
   });
 });
