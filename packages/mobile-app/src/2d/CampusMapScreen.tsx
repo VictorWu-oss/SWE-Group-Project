@@ -359,6 +359,19 @@ export function CampusMapScreen({ bathrooms }: Props) {
     }));
     void locateUser(true);
   }
+  // The "Your location" pill is a switch: on → off clears the location
+  // (cancelling any lookup still in flight); off → on asks for it again.
+  function toggleLocation() {
+    if (location && locationStatus === "granted") {
+      locationRequest.current += 1;
+      setLocation(null);
+      setLocationStatus("idle");
+      setRecenterPress(null);
+      return;
+    }
+    if (needsSettings) void Linking.openSettings();
+    else void locateUser();
+  }
   const bathroomSections = useMemo(
     () => groupByBuilding(orderedBathrooms),
     [orderedBathrooms]
@@ -400,7 +413,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
     idle: "Location is optional. Tap to allow location access and see distances.",
     loading: "Checking optional location permission.",
     granted:
-      "Distances are shown. Tap Nearest to sort by distance.",
+      "Distances are shown. Tap to turn your location off.",
     denied: "Map and search still work without location.",
     unavailable: "Map and search still work without location."
   }[locationStatus];
@@ -608,17 +621,18 @@ export function CampusMapScreen({ bathrooms }: Props) {
                   </Pressable>
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel="Use my current location"
+                    accessibilityLabel={
+                      location
+                        ? "Turn off my location"
+                        : "Use my current location"
+                    }
                     accessibilityHint={locationDescription}
                     accessibilityState={{
-                      disabled: locationStatus === "loading"
+                      disabled: locationStatus === "loading",
+                      checked: location !== null
                     }}
                     disabled={locationStatus === "loading"}
-                    onPress={() => {
-                      if (needsSettings)
-                        void Linking.openSettings();
-                      else void locateUser();
-                    }}
+                    onPress={toggleLocation}
                     style={styles.locationButton}>
                     {locationStatus === "loading" ? (
                       <ActivityIndicator

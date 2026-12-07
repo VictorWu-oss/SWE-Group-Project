@@ -36,7 +36,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:unit": "node --experimental-strip-types --test tests/discovery.test.mjs tests/apiDiagnostics.test.mjs tests/apiUrl.test.mjs tests/mapPage.test.mjs tests/sheetDetents.test.mjs tests/placeCard.test.mjs tests/navigationProgress.test.mjs tests/navigationTracker.test.mjs tests/reviews.test.mjs tests/account.test.mjs tests/palette.test.mjs",
     "test:system": "node --experimental-strip-types --test tests/apiContract.test.mjs",
-    "test:ui": "jest --runInBand tests/maintenanceReports.ui.test.tsx"
+    "test:ui": "jest --runInBand tests/maintenanceReports.ui.test.tsx tests/navigationDirections.ui.test.tsx"
   },
   "private": true,
   "jest": {

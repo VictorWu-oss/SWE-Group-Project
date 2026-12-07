@@ -208,3 +208,47 @@ export function upcomingManeuvers(
     next + 1 <= last ? steps[next + 1] : null
   ];
 }
+
+export type DirectionRow = {
+  key: string;
+  instruction: string;
+  icon: string;
+  distance: string | null;
+  // done: already walked (greyed out); next: the turn in the banner.
+  status: "done" | "next" | "upcoming";
+};
+
+// The navigation map's dropdown list of every direction. stepIndex is the
+// step being walked (null before the first GPS fix, treated as the first);
+// the banner announces the step after it, so that one is "next".
+export function directionRows(
+  steps: RouteStep[],
+  instructions: string[],
+  stepIndex: number | null,
+  arrived: boolean
+): DirectionRow[] {
+  if (!steps.length)
+    return instructions.map((instruction, index) => ({
+      key: `${index}`,
+      instruction,
+      icon: "arrow-up",
+      distance: null,
+      status: arrived ? "done" : "upcoming"
+    }));
+  const next = Math.min((stepIndex ?? 0) + 1, steps.length - 1);
+  return steps.map((step, index) => ({
+    key: `${index}`,
+    instruction: step.instruction,
+    icon: maneuverIcon(step.type),
+    distance:
+      step.distanceMeters > 0
+        ? formatShortDistance(step.distanceMeters)
+        : null,
+    status:
+      arrived || index < next
+        ? "done"
+        : index === next
+          ? "next"
+          : "upcoming"
+  }));
+}
