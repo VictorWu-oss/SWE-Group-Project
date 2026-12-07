@@ -280,3 +280,17 @@ test("pins with an open maintenance issue are red and their hover lists the issu
   assert.match(html, /bathroom\.issues\.length\?' issue':''/);
   assert.match(html, /line\.textContent=text;/);
 });
+
+test("a selected pin with an open issue stays red (selection shown by a ring)", () => {
+  const html = makeMapHtml([], null, null, null);
+  const css = html.slice(
+    html.indexOf("<style>"),
+    html.indexOf("</style>")
+  );
+  const activeIssue = css.indexOf(
+    ".toilet-pin.issue.active{background:#e5383b"
+  );
+  assert.ok(activeIssue > -1);
+  // It must come after the plain .active rule so it wins.
+  assert.ok(activeIssue > css.indexOf(".toilet-pin.active{"));
+});
