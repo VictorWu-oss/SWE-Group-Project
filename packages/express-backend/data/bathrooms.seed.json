@@ -53,7 +53,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs\nRoom 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs"
   },
   {
     "id": "cal-poly-cotchett-119-128",
@@ -109,7 +110,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 119: 1st floor (estimated from the room number)\nRoom 128: 1st floor (estimated from the room number)"
   },
   {
     "id": "cal-poly-business-115-116",
@@ -165,7 +167,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 115: 1st floor; next to Rooms 117 and 114; near the elevator\nRoom 116: 1st floor; next to Rooms 117 and 117A; near the elevator and stairs"
   },
   {
     "id": "cal-poly-rdc-101",
@@ -221,7 +224,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 101: 1st floor; next to Room 100"
   },
   {
     "id": "cal-poly-aero-hangar-102",
@@ -333,7 +337,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 208: 2nd floor (go up 1 floor) (estimated from the room number)\nRoom 227: 2nd floor (go up 1 floor) (estimated from the room number)"
   },
   {
     "id": "cal-poly-architecture-405",
@@ -389,7 +394,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 405: 4th floor (go up 3 floors) (estimated from the room number)"
   },
   {
     "id": "cal-poly-atl-12-13",
@@ -445,7 +451,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 12: 1st floor; next to Rooms 11 and 14\nRoom 13: 1st floor; next to Rooms 14 and 11"
   },
   {
     "id": "cal-poly-bioresource-06b",
@@ -501,7 +508,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 06B"
   },
   {
     "id": "cal-poly-farm-shop-7-8",
@@ -557,7 +565,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 7: next to Rooms 8 and 2B"
   },
   {
     "id": "cal-poly-farm-shop-8",
@@ -613,7 +622,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 8: next to Rooms 7 and 2B"
   },
   {
     "id": "cal-poly-engineering-130-131",
@@ -669,7 +679,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 130: 1st floor; next to Rooms 128A and 128B; near the stairs\nRoom 131: 1st floor; next to Rooms 128B and 124A"
   },
   {
     "id": "cal-poly-pilling-220-225",
@@ -725,7 +736,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 220: 2nd floor (go up 1 floor); next to Rooms 219 and 221\nRoom 225: 2nd floor (go up 1 floor); next to Rooms 226 and 223"
   },
   {
     "id": "cal-poly-beef-unit-101-102",
@@ -781,7 +793,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 101: 1st floor; next to Room 107A\nRoom 102: 1st floor; next to Rooms 102A and 103A"
   },
   {
     "id": "cal-poly-dairy-science-103-104",
@@ -837,7 +850,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 103: 1st floor\nRoom 104: 1st floor; next to Room 105; near the lobby"
   },
   {
     "id": "cal-poly-engineering-east-125",
@@ -893,7 +907,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 125: 1st floor (estimated from the room number)"
   },
   {
     "id": "cal-poly-cee-209",
@@ -1005,7 +1020,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 136F: 1st floor (estimated from the room number)"
   },
   {
     "id": "cal-poly-food-processing-115",
@@ -1061,7 +1077,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 115: 1st floor; next to Rooms 115C and 115F"
   },
   {
     "id": "cal-poly-graphic-arts-117-119-210a",
@@ -1117,7 +1134,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 117: 1st floor; next to Room 116\nRoom 119: 1st floor; next to Room 118; near the elevator"
   },
   {
     "id": "cal-poly-graphic-arts-210a",
@@ -1173,7 +1191,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 210A: 2nd floor (go up 1 floor) (estimated from the room number)"
   },
   {
     "id": "cal-poly-health-center-174-175-185-186",
@@ -1229,7 +1248,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 174: main level; next to Rooms 177 and 176; near the lobby\nRoom 175: main level; next to Rooms 176 and 177; near the lobby\nRoom 185: main level; next to Rooms 182 and 181; near the stairs\nRoom 186: main level; next to Rooms 187 and 181; near the stairs"
   },
   {
     "id": "cal-poly-fisher-234",
@@ -1285,7 +1305,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 234: 2nd floor (go up 1 floor); next to Rooms 233 and 234A"
   },
   {
     "id": "cal-poly-dexter-136-139",
@@ -1341,7 +1362,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 136: 1st floor; next to Rooms 137 and 137A; near the elevator and stairs\nRoom 139: 1st floor; next to Rooms 140 and 138; near the elevator and stairs"
   },
   {
     "id": "cal-poly-brown-215-216",
@@ -1397,7 +1419,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 215: 2nd floor (go up 1 floor); next to Rooms 214 and 250A; near the elevator\nRoom 216: 2nd floor (go up 1 floor); next to Rooms 250A and 214; near the elevator"
   },
   {
     "id": "cal-poly-recreation-112-173",
@@ -1453,7 +1476,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 112: 1st floor; next to Rooms 104 and 105; near the elevator\nRoom 173: 1st floor; next to Rooms 174 and 172"
   },
   {
     "id": "cal-poly-kinesiology-250a-250d",
@@ -1509,7 +1533,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 250A: 2nd floor (go up 1 floor); next to Rooms 250B and 251\nRoom 250D: 2nd floor (go up 1 floor)"
   },
   {
     "id": "cal-poly-music-109",
@@ -1565,7 +1590,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 109: 1st floor; next to Rooms 108A and 110"
   },
   {
     "id": "cal-poly-natatorium-13b-100b",
@@ -1621,7 +1647,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 13B: next to Rooms 13C and 13A\nRoom 100B: 1st floor (estimated from the room number); next to Room 100A"
   },
   {
     "id": "cal-poly-faculty-north-11j-21h-23r-25j-26j-34j",
@@ -1677,7 +1704,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 11J: 1st floor; next to Rooms 11G and 11H\nRoom 21H: 2nd floor (go up 1 floor); next to Rooms 21J and 21K\nRoom 23R: 2nd floor (go up 1 floor); next to Rooms 23J and 23T\nRoom 25J: 2nd floor (go up 1 floor); next to Room 22A; near the elevator\nRoom 26J: 2nd floor (go up 1 floor); next to Rooms 26K and 26L\nRoom 34J: 3rd floor (go up 2 floors); next to Rooms 34K and 34L"
   },
   {
     "id": "cal-poly-ehs-103",
@@ -1733,7 +1761,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 103: 1st floor (estimated from the room number); next to Rooms 102 and 101C"
   },
   {
     "id": "cal-poly-bishop-8",
@@ -1789,7 +1818,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 8"
   },
   {
     "id": "cal-poly-rose-float-102",
@@ -1845,7 +1875,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 102: 1st floor (estimated from the room number); next to Room 103"
   },
   {
     "id": "cal-poly-science-d32",
@@ -1901,7 +1932,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room D32: next to Rooms D32B and D32A; near the elevator"
   },
   {
     "id": "cal-poly-swine-3",
@@ -1957,7 +1989,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 3: next to Room 1"
   },
   {
     "id": "cal-poly-veterinary-106-109",
@@ -2013,7 +2046,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 106: 1st floor (estimated from the room number)\nRoom 109: 1st floor (estimated from the room number); next to Rooms 110C and 110B"
   },
   {
     "id": "cal-poly-crandall-106",
@@ -2069,7 +2103,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 106: 1st floor (estimated from the room number); next to Rooms 107 and 101B"
   },
   {
     "id": "cal-poly-university-union-108-109",
@@ -2125,7 +2160,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 108: 1st floor; next to Rooms 111 and 110; near the elevator and stairs\nRoom 109: 1st floor (estimated from the room number)"
   },
   {
     "id": "cal-poly-facilities-101-102",
@@ -2182,7 +2218,10 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Cal Poly's restroom map: 2nd floor, end of hall. Office building, open 8 AM–5 PM."
+    "indoorDirections": "Cal Poly's restroom map: 2nd floor, end of hall. Office building, open 8 AM–5 PM.\nRoom 101\nRoom 102: next to Room 103; near the stairs",
+    "previousIndoorDirections": [
+      "Cal Poly's restroom map: 2nd floor, end of hall. Office building, open 8 AM–5 PM."
+    ]
   },
   {
     "id": "cal-poly-plant-conservatory-107c",
@@ -2238,7 +2277,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 107C: 1st floor; next to Rooms 107D and 107B"
   },
   {
     "id": "cal-poly-eucalyptus-102",
@@ -2294,7 +2334,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 102: 1st floor"
   },
   {
     "id": "cal-poly-library-service-108a-108b",
@@ -2350,7 +2391,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 108A: 1st floor (estimated from the room number); next to Room 109A\nRoom 108B: 1st floor (estimated from the room number)"
   },
   {
     "id": "cal-poly-corporation-105",
@@ -2406,7 +2448,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 105: 1st floor"
   },
   {
     "id": "cal-poly-chase-107-210",
@@ -2462,7 +2505,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 107: 1st floor; next to Room 106\nRoom 210: 2nd floor (go up 1 floor); next to Rooms 210B and 211B; near the stairs"
   },
   {
     "id": "cal-poly-jespersen-104-207",
@@ -2518,7 +2562,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 104: 1st floor; next to Rooms 105 and 106; near the lobby\nRoom 207: 2nd floor (go up 1 floor); next to Rooms 210A and 209"
   },
   {
     "id": "cal-poly-student-services-221",
@@ -2574,7 +2619,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 221: 2nd floor (go up 1 floor); next to Rooms 220 and 223A"
   },
   {
     "id": "cal-poly-animal-nutrition-101-102",
@@ -2630,7 +2676,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 101: 1st floor; next to Rooms 103 and 104\nRoom 102: 1st floor; next to Rooms 103 and 112"
   },
   {
     "id": "cal-poly-gallo-119",
@@ -2686,7 +2733,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 119: 1st floor (estimated from the room number)"
   },
   {
     "id": "cal-poly-lohr-winery-107-108",
@@ -2742,7 +2790,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 107: 1st floor; next to Rooms 106 and 105\nRoom 108: 1st floor"
   },
   {
     "id": "cal-poly-aliso-31-32",
@@ -2798,7 +2847,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 31\nRoom 32"
   },
   {
     "id": "cal-poly-inyo",
@@ -2909,7 +2959,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 103: 1st floor (estimated from the room number)\nRoom 104: 1st floor (estimated from the room number)"
   },
   {
     "id": "cal-poly-baker-201",
@@ -2965,7 +3016,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 201: 2nd floor (go up 1 floor); next to Rooms 260 and 201A"
   },
   {
     "id": "cal-poly-frost-108-109",
@@ -3021,7 +3073,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 108: 1st floor; next to Room 107\nRoom 109: 1st floor; next to Room 110"
   },
   {
     "id": "cal-poly-construction-a109-a212-a312",
@@ -3077,7 +3130,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room A109: 1st floor; next to Rooms A110 and A108\nRoom A212: 2nd floor (go up 1 floor); next to Rooms A213 and A211\nRoom A312: 3rd floor (go up 2 floors); next to Rooms A313 and A311"
   },
   {
     "id": "cal-poly-engineering-iv-216-217-316-317",
@@ -3133,7 +3187,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 216: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 217: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 316: 3rd floor (go up 2 floors); next to Rooms 316A and 319; near the elevator\nRoom 317: 3rd floor (go up 2 floors); next to Rooms 319 and 316A; near the elevator"
   },
   {
     "id": "cal-poly-engineering-iv-111-112",
@@ -3189,7 +3244,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 111: 1st floor\nRoom 112: 1st floor"
   },
   {
     "id": "cal-poly-kennedy-library",
@@ -3245,7 +3301,10 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Levels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours."
+    "indoorDirections": "Room 125: 1st floor; next to Rooms 101M and 129\nRoom 127: 1st floor; next to Rooms 126 and 129\nRoom 222: 2nd floor (go up 1 floor); next to Rooms 221 and 224\nRoom 223: 2nd floor (go up 1 floor); next to Rooms 224 and 221\nRoom 322: 3rd floor (go up 2 floors) (estimated from the room number)\nRoom 323: 3rd floor (go up 2 floors) (estimated from the room number)\nRoom 422: 4th floor (go up 3 floors); next to Room 421\nRoom 423: 4th floor (go up 3 floors); next to Room 421\nRoom 525: 5th floor (go up 4 floors) (estimated from the room number)\nRoom 526: 5th floor (go up 4 floors) (estimated from the room number)\nLevels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours.",
+    "previousIndoorDirections": [
+      "Levels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours."
+    ]
   },
   {
     "id": "cal-poly-1901-marketplace",

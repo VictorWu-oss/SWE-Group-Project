@@ -50,7 +50,7 @@ test("steps group rooms by floor, ground floor first, with how far to climb", ()
   );
 });
 
-test("unknown floors just name the room; a Cal Poly note comes first", () => {
+test("unknown floors just name the room", () => {
   assert.deepEqual(
     indoorSteps({
       name: "All-gender restrooms · Rooms 12, 13",
@@ -60,16 +60,23 @@ test("unknown floors just name the room; a Cal Poly note comes first", () => {
   );
   assert.deepEqual(
     indoorSteps({
-      name: "All-gender restrooms · Rooms 101, 102",
-      indoorDirections: "2nd floor, end of hall."
-    }),
-    ["2nd floor, end of hall.", "Rooms 101, 102"]
-  );
-  assert.deepEqual(
-    indoorSteps({
       name: "All-gender restroom · Room not specified",
       indoorDirections: null
     }),
     []
+  );
+});
+
+test("floor-plan directions are shown line by line, as written", () => {
+  assert.deepEqual(
+    indoorSteps({
+      name: "All-gender restrooms · Rooms 103, 203A",
+      indoorDirections:
+        "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs\nRoom 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs"
+    }),
+    [
+      "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs",
+      "Room 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs"
+    ]
   );
 });

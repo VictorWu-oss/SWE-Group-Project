@@ -128,6 +128,14 @@ restroom entrances.
   7 AM – 10 PM daily, since Cal Poly does not publish general building hours.
   Seeding fills hours and stall types only where none are set, so edits made
   through the directory API are kept.
+- **Inside the building:** each restroom room's floor, neighboring rooms and
+  nearby stairs/elevator/lobby, read from Cal Poly Facilities'
+  [building floor plans](https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/)
+  (2023 space survey; drafts for reference). Rooms not found on a plan are
+  marked "estimated from the room number". Aero Hangar (4A) and the Center
+  for Engineering Excellence (20A) have no published plan; Architecture (5)
+  still needs its plan re-read. Shown on the place card and at the end of the
+  navigation directions.
 - No ratings or busyness values are seeded. New bathrooms without reports
   show "No reviews yet."
 

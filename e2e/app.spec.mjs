@@ -524,7 +524,7 @@ test("favorites: star a bathroom, it moves to the top and stays after reload", a
   ).toHaveCount(0);
 });
 
-test("the place card lists rooms by floor under Inside the building", async ({
+test("the place card gives each room's floor and neighbors from Cal Poly floor plans", async ({
   page
 }) => {
   await openApp(page);
@@ -533,9 +533,13 @@ test("the place card lists rooms by floor under Inside the building", async ({
     page.getByText("Inside the building")
   ).toBeVisible();
   await expect(
-    page.getByText("1st floor: Room 103")
+    page.getByText(
+      "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs"
+    )
   ).toBeVisible();
   await expect(
-    page.getByText("2nd floor (go up 1 floor): Room 203A")
+    page.getByText(
+      "Room 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs"
+    )
   ).toBeVisible();
 });

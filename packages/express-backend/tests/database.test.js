@@ -317,3 +317,61 @@ test("Facilities Building carries Cal Poly's location note", () => {
     /2nd floor, end of hall/
   );
 });
+
+test("seed replaces a note only when it is still the old seeded text", () => {
+  const database = createDatabase(":memory:");
+  const base = {
+    id: "k1",
+    name: "Rooms 125",
+    building: "Library (35)",
+    directoryVerified: true,
+    restroomType: "multi-stall",
+    indoorDirections: "Old hours note."
+  };
+  seedBathrooms(database, [base]);
+  const update = {
+    ...base,
+    indoorDirections: "Room 125: 1st floor\nOld hours note.",
+    previousIndoorDirections: ["Old hours note."]
+  };
+  seedBathrooms(database, [update]);
+  const note = () =>
+    database
+      .prepare(
+        "SELECT indoor_directions FROM bathrooms WHERE id = 'k1'"
+      )
+      .get().indoor_directions;
+  assert.equal(note(), "Room 125: 1st floor\nOld hours note.");
+
+  database
+    .prepare(
+      "UPDATE bathrooms SET indoor_directions = 'Edited.' WHERE id = 'k1'"
+    )
+    .run();
+  seedBathrooms(database, [update]);
+  assert.equal(note(), "Edited.");
+});
+
+test("every seeded bathroom with rooms has floor-plan directions", () => {
+  const seed = require("../data/bathrooms.seed.json");
+  const admin = seed.find(
+    (bathroom) =>
+      bathroom.id === "cal-poly-administration-103-203a"
+  );
+  assert.equal(
+    admin.indoorDirections.split("\n")[0],
+    "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs"
+  );
+  const missing = seed
+    .filter(
+      (bathroom) =>
+        !/not specified/.test(bathroom.name) &&
+        !bathroom.indoorDirections
+    )
+    .map((bathroom) => bathroom.id);
+  // Cal Poly publishes no floor plans for these two buildings (4A, 20A).
+  assert.deepEqual(missing, [
+    "cal-poly-aero-hangar-102",
+    "cal-poly-cee-209"
+  ]);
+});

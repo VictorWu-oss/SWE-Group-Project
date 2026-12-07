@@ -358,14 +358,27 @@ function seedBathrooms(
   UPDATE bathrooms SET indoor_directions = ?
   WHERE id = ? AND indoor_directions IS NULL
   `);
+  // A note the seed wrote earlier may be upgraded, but never one an editor changed.
+  const replaceNote = database.prepare(`
+  UPDATE bathrooms SET indoor_directions = ?
+  WHERE id = ? AND indoor_directions = ?
+  `);
   const fillHours = database.prepare(`
   UPDATE bathrooms SET hours_json = ?, timezone = ?, indoor_directions = ?
   WHERE id = ? AND hours_json IS NULL
   `);
 
   for (const bathroom of seedData) {
-    if (bathroom.indoorDirections)
+    if (bathroom.indoorDirections) {
       fillNote.run(bathroom.indoorDirections, bathroom.id);
+      for (const previous of bathroom.previousIndoorDirections ??
+        [])
+        replaceNote.run(
+          bathroom.indoorDirections,
+          bathroom.id,
+          previous
+        );
+    }
     if (bathroom.hours)
       fillHours.run(
         JSON.stringify(bathroom.hours),

@@ -209,10 +209,10 @@ export function BathroomDirectoryDetails({
             </Text>
           ))}
           <Text style={styles.sectionNote}>
-            Floors are estimated from room numbers (103 is
-            usually on the 1st floor); Cal Poly doesn&apos;t
-            publish floor plans. Hillside buildings may enter on
-            an upper floor.
+            From Cal Poly Facilities&apos; building floor plans
+            (2023 space survey; drafts for reference). Floors
+            marked "estimated" come from the room number.
+            Hillside buildings may enter on an upper floor.
           </Text>
         </View>
       ) : null}

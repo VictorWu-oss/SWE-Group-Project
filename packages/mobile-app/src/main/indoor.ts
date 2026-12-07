@@ -44,6 +44,12 @@ export function indoorSteps({
 }): string[] {
   const rooms = roomsFromName(name);
   const note = indoorDirections?.trim() || null;
+  // Directions written from Cal Poly's floor plans: one line per room.
+  if (note && note.includes("\n"))
+    return note
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
   // A note that already says the floor is Cal Poly's word: don't second-guess it.
   if (note && /floor/i.test(note))
     return rooms.length ? [note, roomsLabel(rooms)] : [note];
