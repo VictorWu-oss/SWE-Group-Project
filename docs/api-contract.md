@@ -24,6 +24,7 @@ Every successful list, details, and review response uses the following shape:
 | `busynessStatus` | `unknown`, `current`, or `stale` | `current` means reported within 24 hours; future/invalid timestamps are unknown |
 | `reviewedToday` | boolean | Whether this installation submitted today in the LA calendar |
 | `restroomType` | `single-stall`, `multi-stall`, or `null` | Unknown until entered by an authorized directory editor |
+| `openIssues` | Array of `{ id, category, description, status, createdAt }` | Open or in-progress maintenance reports, newest first; `[]` when none. The app marks these bathrooms red. |
 | `amenities` | object or `null` | Tri-state fields: `babyChanging`, `menstrualProducts`, `hooks`, `shelves`; values are facts only for a verified directory |
 | `accessibility` | object or `null` | Tri-state fields: `wheelchairAccessible`, `grabBars`, `accessibleSink`, `stepFreeRoute`; unknown is not false |
 | `hours` | weekly object or `null` | Days `sun` through `sat`; `null` means unknown, `[]` means explicitly closed, intervals use local `HH:MM` and support overnight closing |

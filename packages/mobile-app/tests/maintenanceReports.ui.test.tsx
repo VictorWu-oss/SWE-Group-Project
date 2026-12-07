@@ -197,3 +197,40 @@ test("an admin can delete a report", async () => {
     await screen.findByText("No maintenance reports yet.")
   ).toBeTruthy();
 });
+
+test("filing or resolving a report tells the parent so the red issue badge updates", async () => {
+  const user = userEvent.setup();
+  const onReportsChanged = jest.fn();
+  submitReportMock.mockResolvedValue(savedReport);
+  resolveReportMock.mockResolvedValue({
+    ...savedReport,
+    status: "resolved",
+    resolvedAt: "2026-12-06T19:00:00.000Z",
+    resolvedBy: "lia"
+  });
+  await render(
+    <MaintenanceReportsSection
+      bathroomId="bathroom-1"
+      installationId="installation-12345678"
+      accessToken="token"
+      onReportsChanged={onReportsChanged}
+    />
+  );
+  await screen.findByText("No maintenance reports yet.");
+  await user.press(screen.getByText("supplies"));
+  await user.type(
+    screen.getByLabelText("Maintenance issue description"),
+    "Paper towels are out."
+  );
+  await user.press(
+    screen.getByRole("button", {
+      name: "Submit maintenance report"
+    })
+  );
+  await screen.findByText("Paper towels are out.");
+  expect(onReportsChanged).toHaveBeenCalledTimes(1);
+
+  await user.press(screen.getByText("Mark resolved"));
+  await screen.findByText(/Resolved .* by lia/);
+  expect(onReportsChanged).toHaveBeenCalledTimes(2);
+});

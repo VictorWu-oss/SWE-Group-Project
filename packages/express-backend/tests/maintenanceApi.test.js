@@ -124,3 +124,39 @@ test("invalid maintenance report descriptions return validation errors without p
     );
   });
 });
+
+test("bathroom list carries each bathroom's open maintenance issues", async () => {
+  await withApi(async (apiUrl, database) => {
+    const listIssues = async () => {
+      const response = await fetch(`${apiUrl}/bathrooms`);
+      const { bathrooms } = await response.json();
+      return bathrooms[0].openIssues;
+    };
+    assert.deepEqual(await listIssues(), []);
+
+    await postReport(apiUrl, "Out of paper towels.");
+    const [issue] = await listIssues();
+    assert.deepEqual(
+      { ...issue, createdAt: "t" },
+      {
+        id: 1,
+        category: "supplies",
+        description: "Out of paper towels.",
+        status: "open",
+        createdAt: "t"
+      }
+    );
+
+    const single = await fetch(
+      `${apiUrl}/bathrooms/system-bathroom`
+    ).then((response) => response.json());
+    assert.equal(single.bathroom.openIssues.length, 1);
+
+    database
+      .prepare(
+        "UPDATE maintenance_reports SET status = 'resolved'"
+      )
+      .run();
+    assert.deepEqual(await listIssues(), []);
+  });
+});

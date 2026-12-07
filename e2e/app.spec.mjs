@@ -346,3 +346,107 @@ test("searching frames the matching pins; the locate button centers on me", asyn
   );
   await context.close();
 });
+
+test("the location pill turns location off and back on", async ({
+  browser
+}) => {
+  const me = { latitude: 35.2989, longitude: -120.6602 };
+  const context = await browser.newContext({
+    geolocation: me,
+    permissions: ["geolocation"]
+  });
+  const page = await context.newPage();
+  await openApp(page);
+  const map = page.locator('iframe[title="Campus map"]');
+  const srcdoc = () => map.getAttribute("srcdoc");
+  await expect
+    .poll(srcdoc)
+    .toContain(`"latitude":${me.latitude}`);
+
+  await page.getByLabel("Turn off my location").click();
+  await expect(page.getByText("Use location")).toBeVisible();
+  await expect
+    .poll(srcdoc)
+    .toContain("const userLocation=null;");
+
+  await page.getByLabel("Use my current location").click();
+  await expect(page.getByText("Your location")).toBeVisible();
+  await expect
+    .poll(srcdoc)
+    .toContain(`"latitude":${me.latitude}`);
+  await context.close();
+});
+
+test("Rate scrolls the bathroom card to Rate cleanliness", async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 420, height: 860 });
+  await openApp(page);
+  await signUpInAccountPanel(
+    page,
+    `e2e_${unique()}`,
+    "e2e-password-1"
+  );
+  await page.getByLabel("Close account").click();
+  await openAdministrationBathroom(page);
+  const heading = page.getByText("Rate cleanliness", {
+    exact: true
+  });
+  await expect(heading).not.toBeInViewport();
+  await page.getByLabel("Rate this bathroom").click();
+  // Scrolled up to the top half of the screen, not just peeking at the bottom.
+  await expect
+    .poll(async () => (await heading.boundingBox())?.y ?? 9999)
+    .toBeLessThan(430);
+});
+
+test("count of bathrooms shown, and open issues are red with a hover popup", async ({
+  page,
+  request
+}) => {
+  const created = await request.post(
+    `${API}/bathrooms/cal-poly-bishop-8/maintenance-reports`,
+    {
+      data: {
+        installationId: `e2e-install-${unique()}`,
+        category: "supplies",
+        description: "Soap dispenser is empty."
+      }
+    }
+  );
+  expect(created.status()).toBe(201);
+  const total = (
+    await (await request.get(`${API}/bathrooms`)).json()
+  ).bathrooms.length;
+
+  await openApp(page);
+  await expect(
+    page.getByText(`${total}/${total} bathrooms available`)
+  ).toBeVisible();
+
+  await page
+    .getByPlaceholder("Search bathrooms or buildings")
+    .fill("Bishop");
+  await expect(
+    page.getByText(`1/${total} bathrooms available`)
+  ).toBeVisible();
+
+  const badge = page.getByLabel(
+    "Maintenance issue: Supplies: Soap dispenser is empty."
+  );
+  const popup = page.getByTestId("issue-popup");
+  await expect(popup).toHaveCount(0);
+  await badge.hover();
+  await expect(popup).toContainText(
+    "Supplies: Soap dispenser is empty."
+  );
+  await page.mouse.move(5, 5);
+  await expect(popup).toHaveCount(0);
+
+  const srcdoc = await page
+    .locator('iframe[title="Campus map"]')
+    .getAttribute("srcdoc");
+  expect(srcdoc).toContain(
+    '"issues":["Supplies: Soap dispenser is empty."]'
+  );
+});

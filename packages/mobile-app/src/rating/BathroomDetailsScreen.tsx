@@ -121,6 +121,19 @@ export function BathroomDetailsScreen({
   const scrollRef =
     useRef<ComponentRef<typeof ScrollView>>(null);
   const ratingY = useRef(0);
+  // Rate: open the sheet fully, then scroll to the rating form ("Rate
+  // cleanliness", or sign-in if signed out). The wait lets the sheet grow.
+  function scrollToRating() {
+    onRequestExpand?.();
+    setTimeout(
+      () =>
+        scrollRef.current?.scrollTo({
+          y: ratingY.current,
+          animated: true
+        }),
+      onRequestExpand ? 250 : 0
+    );
+  }
   const [cleanliness, setCleanliness] =
     useState<CleanlinessRating | null>(null);
   const [busyness, setBusyness] = useState<Busyness | null>(
@@ -361,18 +374,6 @@ export function BathroomDetailsScreen({
               />
             </View>
           ) : null}
-          <ScrollView
-            contentContainerStyle={styles.routeInstructions}>
-            {walkingRoute?.instructions.map(
-              (instruction, index) => (
-                <Text
-                  key={`${instruction}-${index}`}
-                  style={styles.routeInstruction}>
-                  {index + 1}. {instruction}
-                </Text>
-              )
-            )}
-          </ScrollView>
         </View>
       </Modal>
       {inSheet ? null : (
@@ -440,12 +441,7 @@ export function BathroomDetailsScreen({
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Rate this bathroom"
-                onPress={() =>
-                  scrollRef.current?.scrollTo({
-                    y: ratingY.current,
-                    animated: true
-                  })
-                }
+                onPress={scrollToRating}
                 style={({ pressed }) => [
                   styles.secondaryAction,
                   pressed && styles.pressed
@@ -498,15 +494,6 @@ export function BathroomDetailsScreen({
                     <Text style={styles.goText}>Go</Text>
                   </Pressable>
                 ) : null}
-                {walkingRoute.instructions.map(
-                  (instruction, index) => (
-                    <Text
-                      key={`${instruction}-${index}`}
-                      style={styles.routeInstruction}>
-                      {index + 1}. {instruction}
-                    </Text>
-                  )
-                )}
               </View>
             ) : null}
             <View style={styles.infoStrip}>
@@ -571,11 +558,7 @@ export function BathroomDetailsScreen({
           />
         ) : null}
 
-        <View
-          style={styles.summaryRow}
-          onLayout={(event) => {
-            ratingY.current = event.nativeEvent.layout.y;
-          }}>
+        <View style={styles.summaryRow}>
           <View style={styles.summaryCell}>
             <View style={styles.summaryValueRow}>
               <MaterialCommunityIcons
@@ -625,181 +608,187 @@ export function BathroomDetailsScreen({
           onBathroomUpdated={onBathroomUpdated}
         />
 
-        {!accessToken ? (
-          <View style={styles.form}>
-            <Text style={styles.formTitle}>
-              Sign in to submit a rating
-            </Text>
-            <Text style={styles.sectionNote}>
-              Create an account or sign in. Your password is
-              stored as a secure hash.
-            </Text>
-            <TextInput
-              value={username}
-              onChangeText={setUsername}
-              autoCapitalize="none"
-              autoCorrect={false}
-              placeholder="Username"
-              onFocus={inSheet ? onRequestExpand : undefined}
-              style={styles.authInput}
-            />
-            <TextInput
-              value={password}
-              onChangeText={setPassword}
-              autoCapitalize="none"
-              autoCorrect={false}
-              secureTextEntry
-              placeholder="Password"
-              onFocus={inSheet ? onRequestExpand : undefined}
-              style={styles.authInput}
-            />
-            <View style={styles.authActions}>
-              <Pressable
-                accessibilityRole="button"
-                disabled={authenticating}
-                onPress={() => {
-                  void handleAuthentication("signin");
-                }}
-                style={[
-                  styles.authButton,
-                  authenticating && styles.submitDisabled
-                ]}>
-                <Text style={styles.authButtonText}>
-                  Sign in
-                </Text>
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                disabled={authenticating}
-                onPress={() => {
-                  void handleAuthentication("signup");
-                }}
-                style={[
-                  styles.authButton,
-                  styles.secondaryAuthButton,
-                  authenticating && styles.submitDisabled
-                ]}>
-                <Text style={styles.secondaryAuthButtonText}>
-                  Create account
-                </Text>
-              </Pressable>
-            </View>
-          </View>
-        ) : bathroom.reviewedToday ? (
-          <View style={styles.alreadyReviewed}>
-            <MaterialCommunityIcons
-              name="check-circle-outline"
-              size={19}
-              color={colors.greenText}
-            />
-            <Text style={styles.alreadyReviewedText}>
-              You&apos;ve submitted today&apos;s review for this
-              bathroom.
-            </Text>
-          </View>
-        ) : (
-          <View style={styles.form}>
-            <Text style={styles.formTitle}>
-              Rate cleanliness
-            </Text>
-            <View style={styles.stars}>
-              {cleanlinessOptions.map((value) => (
-                <Pressable
-                  key={value}
-                  onPress={() => setCleanliness(value)}
-                  accessibilityRole="radio"
-                  accessibilityState={{
-                    selected: cleanliness === value
-                  }}
-                  accessibilityLabel={`${value} out of 5 cleanliness`}
-                  style={styles.starButton}>
-                  <MaterialCommunityIcons
-                    name={
-                      cleanliness !== null &&
-                      value <= cleanliness
-                        ? "star"
-                        : "star-outline"
-                    }
-                    size={30}
-                    color={
-                      cleanliness !== null &&
-                      value <= cleanliness
-                        ? colors.star
-                        : colors.starEmpty
-                    }
-                  />
-                </Pressable>
-              ))}
-              <Text style={styles.ratingHint}>
-                {cleanliness === null
-                  ? "Tap a star"
-                  : `${cleanliness}/5`}
+        <View
+          testID="rating-section"
+          onLayout={(event) => {
+            ratingY.current = event.nativeEvent.layout.y;
+          }}>
+          {!accessToken ? (
+            <View style={styles.form}>
+              <Text style={styles.formTitle}>
+                Sign in to submit a rating
               </Text>
-            </View>
-
-            <Text
-              style={[
-                styles.formTitle,
-                styles.busynessHeading
-              ]}>
-              Report busyness
-            </Text>
-            <View style={styles.busynessOptions}>
-              {busynessOptions.map((option) => (
+              <Text style={styles.sectionNote}>
+                Create an account or sign in. Your password is
+                stored as a secure hash.
+              </Text>
+              <TextInput
+                value={username}
+                onChangeText={setUsername}
+                autoCapitalize="none"
+                autoCorrect={false}
+                placeholder="Username"
+                onFocus={inSheet ? onRequestExpand : undefined}
+                style={styles.authInput}
+              />
+              <TextInput
+                value={password}
+                onChangeText={setPassword}
+                autoCapitalize="none"
+                autoCorrect={false}
+                secureTextEntry
+                placeholder="Password"
+                onFocus={inSheet ? onRequestExpand : undefined}
+                style={styles.authInput}
+              />
+              <View style={styles.authActions}>
                 <Pressable
-                  key={option}
-                  accessibilityRole="radio"
-                  accessibilityState={{
-                    selected: busyness === option
+                  accessibilityRole="button"
+                  disabled={authenticating}
+                  onPress={() => {
+                    void handleAuthentication("signin");
                   }}
-                  accessibilityLabel={`${option} busyness`}
-                  onPress={() => setBusyness(option)}
                   style={[
-                    styles.busynessOption,
-                    busyness === option &&
-                      styles.busynessSelected
+                    styles.authButton,
+                    authenticating && styles.submitDisabled
                   ]}>
-                  <Text
-                    style={[
-                      styles.busynessOptionText,
-                      busyness === option &&
-                        styles.busynessSelectedText
-                    ]}>
-                    {option}
+                  <Text style={styles.authButtonText}>
+                    Sign in
                   </Text>
                 </Pressable>
-              ))}
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={authenticating}
+                  onPress={() => {
+                    void handleAuthentication("signup");
+                  }}
+                  style={[
+                    styles.authButton,
+                    styles.secondaryAuthButton,
+                    authenticating && styles.submitDisabled
+                  ]}>
+                  <Text style={styles.secondaryAuthButtonText}>
+                    Create account
+                  </Text>
+                </Pressable>
+              </View>
             </View>
-            <Text
-              style={[
-                styles.formTitle,
-                styles.busynessHeading
-              ]}>
-              Comment
-            </Text>
-            <CommentField
-              value={comment}
-              onChange={setComment}
-              onFocus={inSheet ? onRequestExpand : undefined}
-            />
-            <AnonymousToggle
-              value={anonymous}
-              onChange={setAnonymous}
-            />
-            <Text style={styles.formNote}>
-              {anonymous
-                ? "Your review will show as Anonymous. You can still edit or delete it."
-                : "Your username will be shown with your review."}{" "}
-              One review per bathroom each day.
-            </Text>
-            {cleanliness === null || busyness === null ? (
-              <Text style={styles.sectionNote}>
-                Choose a cleanliness rating and busyness level
-                to submit.
+          ) : bathroom.reviewedToday ? (
+            <View style={styles.alreadyReviewed}>
+              <MaterialCommunityIcons
+                name="check-circle-outline"
+                size={19}
+                color={colors.greenText}
+              />
+              <Text style={styles.alreadyReviewedText}>
+                You&apos;ve submitted today&apos;s review for
+                this bathroom.
               </Text>
-            ) : null}
-          </View>
-        )}
+            </View>
+          ) : (
+            <View style={styles.form}>
+              <Text style={styles.formTitle}>
+                Rate cleanliness
+              </Text>
+              <View style={styles.stars}>
+                {cleanlinessOptions.map((value) => (
+                  <Pressable
+                    key={value}
+                    onPress={() => setCleanliness(value)}
+                    accessibilityRole="radio"
+                    accessibilityState={{
+                      selected: cleanliness === value
+                    }}
+                    accessibilityLabel={`${value} out of 5 cleanliness`}
+                    style={styles.starButton}>
+                    <MaterialCommunityIcons
+                      name={
+                        cleanliness !== null &&
+                        value <= cleanliness
+                          ? "star"
+                          : "star-outline"
+                      }
+                      size={30}
+                      color={
+                        cleanliness !== null &&
+                        value <= cleanliness
+                          ? colors.star
+                          : colors.starEmpty
+                      }
+                    />
+                  </Pressable>
+                ))}
+                <Text style={styles.ratingHint}>
+                  {cleanliness === null
+                    ? "Tap a star"
+                    : `${cleanliness}/5`}
+                </Text>
+              </View>
+
+              <Text
+                style={[
+                  styles.formTitle,
+                  styles.busynessHeading
+                ]}>
+                Report busyness
+              </Text>
+              <View style={styles.busynessOptions}>
+                {busynessOptions.map((option) => (
+                  <Pressable
+                    key={option}
+                    accessibilityRole="radio"
+                    accessibilityState={{
+                      selected: busyness === option
+                    }}
+                    accessibilityLabel={`${option} busyness`}
+                    onPress={() => setBusyness(option)}
+                    style={[
+                      styles.busynessOption,
+                      busyness === option &&
+                        styles.busynessSelected
+                    ]}>
+                    <Text
+                      style={[
+                        styles.busynessOptionText,
+                        busyness === option &&
+                          styles.busynessSelectedText
+                      ]}>
+                      {option}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+              <Text
+                style={[
+                  styles.formTitle,
+                  styles.busynessHeading
+                ]}>
+                Comment
+              </Text>
+              <CommentField
+                value={comment}
+                onChange={setComment}
+                onFocus={inSheet ? onRequestExpand : undefined}
+              />
+              <AnonymousToggle
+                value={anonymous}
+                onChange={setAnonymous}
+              />
+              <Text style={styles.formNote}>
+                {anonymous
+                  ? "Your review will show as Anonymous. You can still edit or delete it."
+                  : "Your username will be shown with your review."}{" "}
+                One review per bathroom each day.
+              </Text>
+              {cleanliness === null || busyness === null ? (
+                <Text style={styles.sectionNote}>
+                  Choose a cleanliness rating and busyness level
+                  to submit.
+                </Text>
+              ) : null}
+            </View>
+          )}
+        </View>
 
         {error ? (
           <Text
@@ -855,6 +844,12 @@ export function BathroomDetailsScreen({
           bathroomId={bathroom.id}
           installationId={installationId}
           accessToken={accessToken}
+          onReportsChanged={() => {
+            // Best effort: the badge catches up on the next reload if this fails.
+            fetchBathroom(bathroom.id, installationId)
+              .then(onBathroomUpdated)
+              .catch(() => {});
+          }}
         />
       </ScrollView>
     </View>
@@ -1233,12 +1228,5 @@ const createStyles = (colors: Palette) =>
       fontSize: 14,
       fontWeight: "700"
     },
-    routeFullMap: { flex: 1, minHeight: 320 },
-    routeInstructions: { padding: 18, paddingBottom: 28 },
-    routeInstruction: {
-      color: colors.secondaryLabel,
-      fontSize: 13,
-      lineHeight: 19,
-      marginTop: 6
-    }
+    routeFullMap: { flex: 1, minHeight: 320 }
   });

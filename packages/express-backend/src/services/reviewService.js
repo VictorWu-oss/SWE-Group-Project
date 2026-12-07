@@ -36,15 +36,52 @@ class BathroomNotFoundError extends Error {
   }
 }
 
+// Open (or in-progress) maintenance reports, newest first, keyed by bathroom,
+// so the map and list can flag bathrooms with a known problem.
+function openIssuesByBathroom(database, bathroomId) {
+  const rows = database
+    .prepare(
+      `SELECT id, bathroom_id, category, description, status, created_at
+       FROM maintenance_reports
+       WHERE status IN ('open', 'in_progress')
+         ${bathroomId ? "AND bathroom_id = ?" : ""}
+       ORDER BY created_at DESC, id DESC`
+    )
+    .all(...(bathroomId ? [bathroomId] : []));
+  const issues = new Map();
+  for (const row of rows) {
+    const list = issues.get(row.bathroom_id) ?? [];
+    list.push({
+      id: row.id,
+      category: row.category,
+      description: row.description,
+      status: row.status,
+      createdAt: row.created_at
+    });
+    issues.set(row.bathroom_id, list);
+  }
+  return issues;
+}
+
+function withOpenIssues(bathroom, issues) {
+  return {
+    ...bathroom,
+    openIssues: issues.get(bathroom.id) ?? []
+  };
+}
+
 function getBathroomSummaries(
   database,
   installationId,
   date = new Date(),
   search = ""
 ) {
+  const issues = openIssuesByBathroom(database);
   return getBathroomRows(database, installationId, date, {
     search
-  }).map((row) => mapDirectoryBathroom(row, date));
+  }).map((row) =>
+    withOpenIssues(mapDirectoryBathroom(row, date), issues)
+  );
 }
 
 function getBathroomSummary(
@@ -59,7 +96,12 @@ function getBathroomSummary(
     date,
     { bathroomId }
   );
-  return row ? mapDirectoryBathroom(row, date) : null;
+  return row
+    ? withOpenIssues(
+        mapDirectoryBathroom(row, date),
+        openIssuesByBathroom(database, bathroomId)
+      )
+    : null;
 }
 
 function getBathroomRows(

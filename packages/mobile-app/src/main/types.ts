@@ -1,3 +1,5 @@
+import { parseOpenIssues, type OpenIssue } from "./issues.ts";
+
 export type Busyness = "Low" | "Medium" | "High";
 export type CleanlinessRating = 1 | 2 | 3 | 4 | 5;
 
@@ -44,6 +46,8 @@ export type Bathroom = {
   verificationSource: string | null;
   verifiedAt: string | null;
   verifiedBy: string | null;
+  // Open maintenance reports, newest first (empty when none).
+  openIssues: OpenIssue[];
 };
 
 export type Coordinates = {
@@ -463,6 +467,7 @@ export function parseBathroom(value: unknown): Bathroom {
     directoryVerified,
     verificationSource,
     verifiedAt,
-    verifiedBy
+    verifiedBy,
+    openIssues: parseOpenIssues(value.openIssues)
   };
 }

@@ -174,10 +174,7 @@ test("hovering a pin shows its building name, as text, not 'Approximate building
     null
   );
   assert.ok(!html.includes("Approximate building pin"));
-  assert.match(
-    html,
-    /tip\.textContent=bathroom\.building;marker\.bindTooltip\(tip/
-  );
+  assert.match(html, /title\.textContent=bathroom\.building;/);
 });
 
 const pin = (id, building) => ({
@@ -247,4 +244,39 @@ test("each center-on-me press changes the page so the map moves again", () => {
   const first = makeMapHtml([], me, null, null, options(1));
   const second = makeMapHtml([], me, null, null, options(2));
   assert.notEqual(first, second);
+});
+
+test("pins with an open maintenance issue are red and their hover lists the issue", () => {
+  const html = makeMapHtml(
+    [
+      {
+        ...pin("ok", "Business Building (3)"),
+        openIssues: []
+      },
+      {
+        ...pin("bad", "Engineering Building (13)"),
+        openIssues: [
+          {
+            id: 1,
+            category: "supplies",
+            description: "Out of <b>towels</b>",
+            status: "open",
+            createdAt: "2026-12-06T18:00:00.000Z"
+          }
+        ]
+      }
+    ],
+    null,
+    null,
+    null
+  );
+  assert.ok(
+    html.includes(
+      '"issues":["Supplies: Out of \\u003cb>towels\\u003c/b>"]'
+    )
+  );
+  assert.ok(html.includes('"issues":[]'));
+  assert.match(html, /\.toilet-pin\.issue\{background:#e5383b/);
+  assert.match(html, /bathroom\.issues\.length\?' issue':''/);
+  assert.match(html, /line\.textContent=text;/);
 });

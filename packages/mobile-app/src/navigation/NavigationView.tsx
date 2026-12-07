@@ -1,5 +1,7 @@
+import { useState } from "react";
 import {
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View
@@ -7,6 +9,7 @@ import {
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import type { WalkingRoute } from "../main/api";
 import {
+  directionRows,
   formatArrival,
   formatShortDistance,
   maneuverIcon,
@@ -64,6 +67,15 @@ export function NavigationView({
   const miles = progress
     ? (progress.remainingMeters / 1609.344).toFixed(1)
     : null;
+  // Every direction lives in a dropdown under the banner. Closed, the banner
+  // still shows the next turn; open, walked steps are greyed out.
+  const [listOpen, setListOpen] = useState(false);
+  const rows = directionRows(
+    route.steps,
+    route.instructions,
+    progress?.stepIndex ?? null,
+    arrived
+  );
 
   return (
     <View
@@ -117,12 +129,81 @@ export function NavigationView({
             )}
           </View>
         </View>
-        {nextStep && !arrived ? (
-          <View style={styles.thenBar}>
+        {rows.length ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={
+              listOpen
+                ? "Hide all directions"
+                : "Show all directions"
+            }
+            accessibilityState={{ expanded: listOpen }}
+            onPress={() => setListOpen((open) => !open)}
+            style={({ pressed }) => [
+              styles.thenBar,
+              pressed && styles.pressed
+            ]}>
             <Text style={styles.thenText} numberOfLines={1}>
-              Then: {nextStep.instruction}
+              {listOpen
+                ? "All directions"
+                : nextStep && !arrived
+                  ? `Then: ${nextStep.instruction}`
+                  : "All directions"}
             </Text>
-          </View>
+            <MaterialCommunityIcons
+              name={listOpen ? "chevron-up" : "chevron-down"}
+              size={20}
+              color="#E5E5EA"
+            />
+          </Pressable>
+        ) : null}
+        {listOpen ? (
+          <ScrollView
+            style={styles.directionList}
+            contentContainerStyle={styles.directionListContent}>
+            {rows.map((row) => (
+              <View
+                key={row.key}
+                accessibilityLabel={`${row.instruction}${row.status === "done" ? ", done" : row.status === "next" ? ", next" : ""}`}
+                style={[
+                  styles.directionRow,
+                  row.status === "next" &&
+                    styles.directionRowNext
+                ]}>
+                <MaterialCommunityIcons
+                  name={
+                    (row.status === "done"
+                      ? "check-circle"
+                      : row.icon) as keyof typeof MaterialCommunityIcons.glyphMap
+                  }
+                  size={22}
+                  color={
+                    row.status === "done"
+                      ? "#8E8E93"
+                      : "#3478F6"
+                  }
+                />
+                <Text
+                  style={[
+                    styles.directionText,
+                    row.status === "done" &&
+                      styles.directionTextDone
+                  ]}>
+                  {row.instruction}
+                </Text>
+                {row.distance ? (
+                  <Text
+                    style={[
+                      styles.directionDistance,
+                      row.status === "done" &&
+                        styles.directionTextDone
+                    ]}>
+                    {row.distance}
+                  </Text>
+                ) : null}
+              </View>
+            ))}
+          </ScrollView>
         ) : null}
         {error ? (
           <Text style={styles.error}>{error}</Text>
@@ -212,6 +293,9 @@ const styles = StyleSheet.create({
     marginTop: 2
   },
   thenBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
     marginHorizontal: 12,
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -220,10 +304,42 @@ const styles = StyleSheet.create({
     backgroundColor: "#2C2C2E"
   },
   thenText: {
+    flex: 1,
     color: "#E5E5EA",
     fontSize: 14,
     fontWeight: "600"
   },
+  directionList: {
+    marginTop: 8,
+    maxHeight: 320,
+    borderRadius: 16,
+    backgroundColor: "#fff",
+    shadowColor: "#101828",
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 8
+  },
+  directionListContent: { paddingVertical: 6 },
+  directionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 11
+  },
+  directionRowNext: { backgroundColor: "#EAF2FF" },
+  directionText: {
+    flex: 1,
+    color: "#101828",
+    fontSize: 15,
+    fontWeight: "600"
+  },
+  directionTextDone: {
+    color: "#8E8E93",
+    textDecorationLine: "line-through"
+  },
+  directionDistance: { color: "#667085", fontSize: 13 },
   error: {
     marginTop: 8,
     padding: 10,
