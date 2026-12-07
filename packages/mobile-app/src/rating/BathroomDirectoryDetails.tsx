@@ -4,6 +4,7 @@ import {
   Text,
   View
 } from "react-native";
+import { indoorSteps } from "../main/indoor";
 import {
   formatHoursInterval,
   verifiedLine
@@ -105,6 +106,9 @@ export function BathroomDirectoryDetails({
 }: Props) {
   const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
+  const insideSteps = bathroom.directoryVerified
+    ? indoorSteps(bathroom)
+    : [];
   return (
     <>
       <Text style={styles.directoryStatus}>
@@ -194,12 +198,23 @@ export function BathroomDirectoryDetails({
           ) : null}
         </>
       ) : null}
-      {bathroom.indoorDirections &&
-      bathroom.directoryVerified ? (
-        <Text style={styles.sectionNote}>
-          Verified building directions:{" "}
-          {bathroom.indoorDirections}
-        </Text>
+      {insideSteps.length ? (
+        <View style={styles.hoursCard}>
+          <Text style={styles.sectionTitle}>
+            Inside the building
+          </Text>
+          {insideSteps.map((step) => (
+            <Text key={step} style={styles.hoursLine}>
+              {step}
+            </Text>
+          ))}
+          <Text style={styles.sectionNote}>
+            Floors are estimated from room numbers (103 is
+            usually on the 1st floor); Cal Poly doesn&apos;t
+            publish floor plans. Hillside buildings may enter on
+            an upper floor.
+          </Text>
+        </View>
       ) : null}
 
       <DirectoryFeatureList

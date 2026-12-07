@@ -354,12 +354,18 @@ function seedBathrooms(
 
   // Same idea for hours: published hours fill a verified row that has none,
   // without overwriting hours an editor already set.
+  const fillNote = database.prepare(`
+  UPDATE bathrooms SET indoor_directions = ?
+  WHERE id = ? AND indoor_directions IS NULL
+  `);
   const fillHours = database.prepare(`
   UPDATE bathrooms SET hours_json = ?, timezone = ?, indoor_directions = ?
   WHERE id = ? AND hours_json IS NULL
   `);
 
   for (const bathroom of seedData) {
+    if (bathroom.indoorDirections)
+      fillNote.run(bathroom.indoorDirections, bathroom.id);
     if (bathroom.hours)
       fillHours.run(
         JSON.stringify(bathroom.hours),

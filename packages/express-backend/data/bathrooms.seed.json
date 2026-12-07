@@ -2181,7 +2181,8 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Cal Poly's restroom map: 2nd floor, end of hall. Office building, open 8 AM–5 PM."
   },
   {
     "id": "cal-poly-plant-conservatory-107c",

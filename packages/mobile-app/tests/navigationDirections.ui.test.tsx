@@ -94,3 +94,48 @@ test("the dropdown lists every direction with walked steps marked done", async (
     screen.getByText("Turn left onto Grand Avenue.")
   ).toBeTruthy();
 });
+
+test("the dropdown ends with inside-the-building steps, and arrival shows the first", async () => {
+  const user = userEvent.setup();
+  const indoor = [
+    "1st floor: Room 103",
+    "2nd floor (go up 1 floor): Room 203A"
+  ];
+  const view = await render(
+    <NavigationView
+      route={route}
+      progress={progress}
+      destinationName="Administration Building (1)"
+      indoorSteps={indoor}
+      followMode="follow"
+      error=""
+      onCompassPress={() => {}}
+      onEnd={() => {}}
+    />
+  );
+  await user.press(
+    screen.getByLabelText("Show all directions")
+  );
+  expect(screen.getByText("Inside the building")).toBeTruthy();
+  expect(screen.getByText("1st floor: Room 103")).toBeTruthy();
+  expect(
+    screen.getByText("2nd floor (go up 1 floor): Room 203A")
+  ).toBeTruthy();
+
+  await view.rerender(
+    <NavigationView
+      route={route}
+      progress={{ ...progress, stepIndex: 3, arrived: true }}
+      destinationName="Administration Building (1)"
+      indoorSteps={indoor}
+      followMode="follow"
+      error=""
+      onCompassPress={() => {}}
+      onEnd={() => {}}
+    />
+  );
+  expect(screen.getByText("Arrived")).toBeTruthy();
+  expect(
+    screen.getAllByText("1st floor: Room 103").length
+  ).toBeGreaterThan(0);
+});

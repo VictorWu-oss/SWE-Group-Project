@@ -264,3 +264,56 @@ test("seed adds Kennedy Library and 1901 Marketplace with valid hours", () => {
     [{ open: "08:00", close: "22:00" }]
   );
 });
+
+test("seed fills a missing building note even when hours are already set", () => {
+  const database = createDatabase(":memory:");
+  const hours = {
+    sun: [{ open: "07:00", close: "22:00" }],
+    mon: [{ open: "07:00", close: "22:00" }],
+    tue: [{ open: "07:00", close: "22:00" }],
+    wed: [{ open: "07:00", close: "22:00" }],
+    thu: [{ open: "07:00", close: "22:00" }],
+    fri: [{ open: "07:00", close: "22:00" }],
+    sat: [{ open: "07:00", close: "22:00" }]
+  };
+  const base = {
+    id: "f1",
+    name: "Rooms 101, 102",
+    building: "Facilities Building (70)",
+    directoryVerified: true,
+    restroomType: "single-stall",
+    hours,
+    timezone: "America/Los_Angeles"
+  };
+  seedBathrooms(database, [base]);
+  seedBathrooms(database, [
+    { ...base, indoorDirections: "2nd floor, end of hall." }
+  ]);
+  const note = () =>
+    database
+      .prepare(
+        "SELECT indoor_directions FROM bathrooms WHERE id = 'f1'"
+      )
+      .get().indoor_directions;
+  assert.equal(note(), "2nd floor, end of hall.");
+  database
+    .prepare(
+      "UPDATE bathrooms SET indoor_directions = 'Edited.' WHERE id = 'f1'"
+    )
+    .run();
+  seedBathrooms(database, [
+    { ...base, indoorDirections: "2nd floor, end of hall." }
+  ]);
+  assert.equal(note(), "Edited.");
+});
+
+test("Facilities Building carries Cal Poly's location note", () => {
+  const seed = require("../data/bathrooms.seed.json");
+  const facilities = seed.find(
+    (bathroom) => bathroom.id === "cal-poly-facilities-101-102"
+  );
+  assert.match(
+    facilities.indoorDirections,
+    /2nd floor, end of hall/
+  );
+});

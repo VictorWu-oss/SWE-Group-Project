@@ -523,3 +523,19 @@ test("favorites: star a bathroom, it moves to the top and stays after reload", a
     page.getByText("Favorites", { exact: true })
   ).toHaveCount(0);
 });
+
+test("the place card lists rooms by floor under Inside the building", async ({
+  page
+}) => {
+  await openApp(page);
+  await openAdministrationBathroom(page);
+  await expect(
+    page.getByText("Inside the building")
+  ).toBeVisible();
+  await expect(
+    page.getByText("1st floor: Room 103")
+  ).toBeVisible();
+  await expect(
+    page.getByText("2nd floor (go up 1 floor): Room 203A")
+  ).toBeVisible();
+});
