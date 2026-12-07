@@ -25,3 +25,27 @@ jobs:
         run: npm run build
       - name: Test
         run: npm test
+
+  # End-to-end: builds the web app, starts a throwaway API, and drives the
+  # real app in Chromium (sign-up, reviews, reports, admin, dark mode, CORS).
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run end-to-end tests
+        run: npm run e2e
+      - name: Upload traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: e2e/test-results
+          retention-days: 7

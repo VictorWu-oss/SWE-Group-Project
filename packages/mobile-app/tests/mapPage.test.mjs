@@ -144,3 +144,16 @@ test("the phone map page has a web address so its tile requests carry a Referer"
     /^https:\/\/toilet-tracker-cal-poly\.expo\.app\/$/
   );
 });
+
+test("dark mode darkens map tiles and the page background", () => {
+  const dark = makeMapHtml([], null, null, null, {
+    dark: true
+  });
+  assert.match(
+    dark,
+    /\.leaflet-tile-pane\{filter:invert\(1\) hue-rotate\(180deg\)/
+  );
+  assert.match(dark, /background:#1c1c1e/);
+  const light = makeMapHtml([], null, null, null, {});
+  assert.doesNotMatch(light, /invert\(1\)/);
+});

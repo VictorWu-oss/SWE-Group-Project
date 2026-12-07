@@ -17,6 +17,11 @@ import {
   snapToDetent,
   type SheetDetent
 } from "./sheetDetents";
+import {
+  useTheme,
+  useThemedStyles
+} from "../main/ThemeProvider";
+import type { Palette } from "../main/palette";
 
 type Props = {
   detent: SheetDetent;
@@ -34,6 +39,8 @@ export function BottomSheet({
   header,
   children
 }: Props) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const { height: windowHeight } = useWindowDimensions();
   const heights = useMemo(
     () => sheetDetentHeights(windowHeight),
@@ -135,30 +142,31 @@ export function BottomSheet({
   );
 }
 
-const styles = StyleSheet.create({
-  sheet: {
-    backgroundColor: "#F2F2F7",
-    borderTopLeftRadius: 14,
-    borderTopRightRadius: 14,
-    paddingHorizontal: 16,
-    shadowColor: "#101828",
-    shadowOpacity: 0.12,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: -4 },
-    elevation: 12,
-    overflow: "hidden"
-  },
-  dragArea: { paddingTop: 7 },
-  grabber: {
-    alignSelf: "center",
-    width: 38,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: "#C7C7CC",
-    marginBottom: 10
-  },
-  body: { flex: 1, minHeight: 0 }
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    sheet: {
+      backgroundColor: colors.groupedBackground,
+      borderTopLeftRadius: 14,
+      borderTopRightRadius: 14,
+      paddingHorizontal: 16,
+      shadowColor: "#101828",
+      shadowOpacity: 0.12,
+      shadowRadius: 16,
+      shadowOffset: { width: 0, height: -4 },
+      elevation: 12,
+      overflow: "hidden"
+    },
+    dragArea: { paddingTop: 7 },
+    grabber: {
+      alignSelf: "center",
+      width: 38,
+      height: 5,
+      borderRadius: 3,
+      backgroundColor: colors.starEmpty,
+      marginBottom: 10
+    },
+    body: { flex: 1, minHeight: 0 }
+  });
 
 // Grab cursor is web-only; native `cursor` accepts only auto/pointer.
 const webGrab = { cursor: "grab" } as object;

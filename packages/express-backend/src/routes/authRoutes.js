@@ -2,6 +2,7 @@ const bcrypt = require("bcryptjs");
 const express = require("express");
 const { signAccessToken } = require("../auth/token");
 const { isUniqueConstraintError } = require("../db/database");
+const { deleteAccount } = require("../services/accountService");
 
 const INVALID_CREDENTIALS = {
   error: "Invalid username or password."
@@ -17,8 +18,47 @@ const PASSWORD_HASH_ROUNDS = 12;
 const DUMMY_HASH =
   "$2a$10$8TSa75dpr2Gq/cKYgPmkROGGZypVb3eeBzrer6npJgdGcrvHYTPBe";
 
-function createAuthRouter(database, { tokenSecret }) {
+function createAuthRouter(
+  database,
+  {
+    tokenSecret,
+    requireUser = (_request, _response, next) => next(),
+    isAdmin = () => false
+  }
+) {
   const router = express.Router();
+
+  // GET /api/auth/me — who is signed in (and whether they are an admin).
+  router.get("/me", requireUser, (request, response) =>
+    response.json({
+      user: {
+        username: request.user.username,
+        isAdmin: isAdmin(request.user.username)
+      }
+    })
+  );
+
+  // DELETE /api/auth/account  body: { username, password }
+  router.delete(
+    "/account",
+    requireUser,
+    async (request, response, next) => {
+      try {
+        await deleteAccount(
+          database,
+          request.user.username,
+          request.body
+        );
+        return response.json({ deleted: true });
+      } catch (error) {
+        if (error.statusCode)
+          return response
+            .status(error.statusCode)
+            .json({ error: error.message });
+        return next(error);
+      }
+    }
+  );
 
   // POST /api/auth/signup  body: { username, password }
   router.post("/signup", async (request, response, next) => {

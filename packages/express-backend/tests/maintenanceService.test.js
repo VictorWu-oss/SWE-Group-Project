@@ -116,7 +116,9 @@ test("persists a trimmed maintenance report with its initial open status", () =>
     description: "The soap dispenser is empty.",
     status: "open",
     createdAt: now.toISOString(),
-    updatedAt: now.toISOString()
+    updatedAt: now.toISOString(),
+    resolvedAt: null,
+    resolvedBy: null
   });
   database.close();
 });

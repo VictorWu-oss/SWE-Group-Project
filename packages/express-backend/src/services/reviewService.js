@@ -6,6 +6,7 @@ const losAngelesDate = new Intl.DateTimeFormat("en-US", {
 });
 const { mapDirectoryBathroom } = require("./directoryService");
 const { isUniqueConstraintError } = require("../db/database");
+const { assertCleanText } = require("./moderation");
 const busynessLevels = ["Low", "Medium", "High"];
 
 function getLosAngelesDay(date = new Date()) {
@@ -185,7 +186,8 @@ function submitReview(
 function listReviews(
   database,
   bathroomId,
-  viewerUsername = null
+  viewerUsername = null,
+  { isAdmin = false } = {}
 ) {
   if (
     !database
@@ -217,6 +219,10 @@ function listReviews(
       comment: row.comment ?? null,
       createdAt: row.created_at,
       updatedAt: row.updated_at ?? null,
+      canDelete:
+        isAdmin ||
+        (viewerUsername !== null &&
+          row.author_username === viewerUsername),
       isMine:
         viewerUsername !== null &&
         row.author_username === viewerUsername
@@ -243,7 +249,8 @@ function findOwnReview(
   database,
   bathroomId,
   reviewId,
-  username
+  username,
+  allowAdmin = false
 ) {
   const review = database
     .prepare(
@@ -251,6 +258,7 @@ function findOwnReview(
     )
     .get(Number(reviewId), bathroomId);
   if (!review) throw new ReviewNotFoundError();
+  if (allowAdmin) return review;
   if (
     !review.author_username ||
     review.author_username !== username
@@ -341,14 +349,21 @@ function updateReview(
 
 function deleteReview(
   database,
-  { bathroomId, reviewId, username, installationId = "" },
+  {
+    bathroomId,
+    reviewId,
+    username,
+    installationId = "",
+    isAdmin = false
+  },
   now = new Date()
 ) {
   const review = findOwnReview(
     database,
     bathroomId,
     reviewId,
-    username
+    username,
+    isAdmin
   );
   database
     .prepare("DELETE FROM reviews WHERE id = ?")
@@ -384,6 +399,31 @@ function validateRatingFields({ cleanliness, busyness }) {
   return { cleanliness, busyness };
 }
 
+function getReviewsByAuthor(database, username) {
+  return database
+    .prepare(
+      `
+    SELECT r.id, r.bathroom_id, r.anonymous, r.cleanliness, r.busyness, r.comment,
+      r.created_at, r.updated_at, b.name AS bathroom_name
+    FROM reviews r JOIN bathrooms b ON b.id = r.bathroom_id
+    WHERE r.author_username = ?
+    ORDER BY r.created_at DESC, r.id DESC
+  `
+    )
+    .all(username)
+    .map((row) => ({
+      id: Number(row.id),
+      bathroomId: row.bathroom_id,
+      bathroomName: row.bathroom_name,
+      anonymous: Boolean(row.anonymous),
+      cleanliness: Number(row.cleanliness),
+      busyness: row.busyness,
+      comment: row.comment ?? null,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at ?? null
+    }));
+}
+
 const MAX_COMMENT_LENGTH = 500;
 
 // Optional review fields: a comment (trimmed; blank means none) and whether
@@ -410,6 +450,7 @@ function validateReviewExtras(input) {
       { statusCode: 400 }
     );
   }
+  assertCleanText(trimmed);
   return { comment: trimmed || null, anonymous };
 }
 
@@ -475,6 +516,8 @@ module.exports = {
   getBathroomSummaries,
   getBathroomSummary,
   getLosAngelesDay,
+  getReviewsByAuthor,
+  refreshBathroomBusyness,
   listReviews,
   submitReview,
   updateReview

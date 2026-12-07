@@ -14,7 +14,9 @@
     "format": "prettier --write .",
     "test:unit": "npm run test:unit --workspace express-backend && npm run test:unit --workspace mobile-app && npm run test:unit --workspace react-frontend",
     "test:system": "npm run test:system --workspace express-backend && npm run test:system --workspace mobile-app",
-    "test:ui": "npm run test:ui --workspace mobile-app"
+    "test:ui": "npm run test:ui --workspace mobile-app",
+    "e2e:build": "cd packages/mobile-app && EXPO_PUBLIC_API_URL=http://127.0.0.1:3100/api npx expo export -p web",
+    "e2e": "npm run e2e:build && playwright test -c e2e/playwright.config.mjs"
   },
   "repository": {
     "type": "git",
@@ -30,6 +32,7 @@
     "packages/*"
   ],
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "prettier": "^3.10.2"
   }
 }

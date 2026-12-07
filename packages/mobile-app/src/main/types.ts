@@ -70,6 +70,12 @@ export type MaintenanceReport = {
   status: MaintenanceReportStatus;
   createdAt: string;
   updatedAt: string;
+  resolvedAt: string | null;
+  resolvedBy: string | null;
+  // Admin only: may delete the report.
+  canDelete: boolean;
+  // Only in "my reports".
+  bathroomName?: string;
 };
 
 function isRecord(

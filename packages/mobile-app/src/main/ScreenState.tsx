@@ -5,6 +5,8 @@ import {
   Text,
   View
 } from "react-native";
+import { useTheme, useThemedStyles } from "./ThemeProvider";
+import type { Palette } from "./palette";
 
 type Props = {
   title: string;
@@ -21,10 +23,12 @@ export function ScreenState({
   actionLabel,
   onAction
 }: Props) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.container}>
       {loading ? (
-        <ActivityIndicator size="large" color="#3478F6" />
+        <ActivityIndicator size="large" color={colors.blue} />
       ) : null}
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.message}>{message}</Text>
@@ -43,33 +47,38 @@ export function ScreenState({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 28,
-    gap: 12,
-    backgroundColor: "#F3F6FA"
-  },
-  title: {
-    color: "#182230",
-    fontWeight: "700",
-    fontSize: 20,
-    textAlign: "center"
-  },
-  message: {
-    color: "#667085",
-    textAlign: "center",
-    fontSize: 14,
-    lineHeight: 20
-  },
-  action: {
-    backgroundColor: "#3478F6",
-    paddingHorizontal: 20,
-    paddingVertical: 11,
-    borderRadius: 12
-  },
-  actionPressed: { opacity: 0.8 },
-  actionText: { color: "#fff", fontSize: 14, fontWeight: "700" }
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 28,
+      gap: 12,
+      backgroundColor: colors.groupedBackground
+    },
+    title: {
+      color: colors.label,
+      fontWeight: "700",
+      fontSize: 20,
+      textAlign: "center"
+    },
+    message: {
+      color: colors.secondaryLabel,
+      textAlign: "center",
+      fontSize: 14,
+      lineHeight: 20
+    },
+    action: {
+      backgroundColor: colors.blue,
+      paddingHorizontal: 20,
+      paddingVertical: 11,
+      borderRadius: 12
+    },
+    actionPressed: { opacity: 0.8 },
+    actionText: {
+      color: colors.onBlue,
+      fontSize: 14,
+      fontWeight: "700"
+    }
+  });

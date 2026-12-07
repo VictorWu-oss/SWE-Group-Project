@@ -17,6 +17,8 @@ export type Review = {
   updatedAt: string | null;
   // True when the signed-in viewer wrote it (they may edit or delete it).
   isMine: boolean;
+  // Author or admin: may delete it.
+  canDelete: boolean;
 };
 
 export const COMMENT_LIMIT = 500;
@@ -61,7 +63,11 @@ export function parseReview(value: unknown): Review {
     ) ||
     !isDate(value.createdAt) ||
     !(value.updatedAt === null || isDate(value.updatedAt)) ||
-    typeof value.isMine !== "boolean"
+    typeof value.isMine !== "boolean" ||
+    !(
+      value.canDelete === undefined ||
+      typeof value.canDelete === "boolean"
+    )
   ) {
     throw new Error(
       "Bathroom service returned an invalid review."
@@ -76,7 +82,11 @@ export function parseReview(value: unknown): Review {
     comment: value.comment,
     createdAt: value.createdAt,
     updatedAt: value.updatedAt,
-    isMine: value.isMine
+    isMine: value.isMine,
+    canDelete:
+      typeof value.canDelete === "boolean"
+        ? value.canDelete
+        : value.isMine
   };
 }
 

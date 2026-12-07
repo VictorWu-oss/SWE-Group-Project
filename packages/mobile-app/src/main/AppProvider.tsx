@@ -25,6 +25,7 @@ type AppData = {
   reloadBathrooms: () => Promise<void>;
   updateBathroom: (bathroom: Bathroom) => void;
   saveAccessToken: (token: string) => Promise<void>;
+  signOut: () => Promise<void>;
 };
 
 const AppDataContext = createContext<AppData | null>(null);
@@ -49,6 +50,14 @@ async function getInstallationId() {
   if (!storedId)
     await SecureStore.setItemAsync(INSTALLATION_KEY, id);
   return id;
+}
+
+async function clearAccessToken() {
+  if (Platform.OS === "web") {
+    window.localStorage.removeItem(ACCESS_TOKEN_KEY);
+    return;
+  }
+  await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY);
 }
 
 async function getAccessToken() {
@@ -147,6 +156,11 @@ export function AppProvider({
     setAccessToken(token);
   }
 
+  async function signOut() {
+    await clearAccessToken();
+    setAccessToken(null);
+  }
+
   async function reloadBathrooms() {
     if (installationId) await loadBathrooms(installationId);
     else await initialize();
@@ -163,7 +177,8 @@ export function AppProvider({
         errorCode,
         reloadBathrooms,
         updateBathroom,
-        saveAccessToken
+        saveAccessToken,
+        signOut
       }}>
       {children}
     </AppDataContext.Provider>

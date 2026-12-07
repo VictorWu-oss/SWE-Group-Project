@@ -72,13 +72,20 @@ web or mobile app. No accounts or cloud services are needed.
    npm run lint && npm run build && npm test
    ```
 
-   `npm run format` fixes Prettier formatting problems.
+   `npm run format` fixes Prettier formatting problems. To also run the
+   end-to-end browser tests (macOS/Linux; first run `npx playwright install
+   chromium`):
+
+   ```bash
+   npm run e2e
+   ```
 
 ### Team workflow
 
 1. Create a branch from `main`, commit, push, and open a pull request.
 2. **CI Testing** runs automatically on the pull request (install, lint,
-   build, test). Fix anything it reports; the PR shows ✅ when it passes.
+   build, test, plus the end-to-end browser tests). Fix anything it reports;
+   `main` is protected, so the PR can only be merged once the checks pass.
 3. Merge into `main`. CI runs again, and when it passes the API redeploys on
    Render, and the web app redeploys to Azure and EAS Hosting, all
    automatically.
@@ -391,6 +398,17 @@ author to other people. Only the signed-in author can edit or delete a review,
 anonymous or not. Reviews saved before usernames were added show "Anonymous"
 and cannot be edited or deleted. Installation IDs are never shown.
 
+Signed-in users can open **Account** (the person icon next to Location) to
+see who they are signed in as, switch **Appearance** (System, Light, Dark;
+remembered on the device), list their reviews and maintenance reports, sign
+out, or delete their account. Deleting requires typing the username and
+password again; it removes the account and all its reviews, and keeps the
+person's maintenance reports without their name.
+
+Maintenance reports show red while open and green once resolved. Any
+signed-in user can **Mark resolved**; the card then shows who resolved it and
+when. Reports sent while signed in appear under the reporter's account.
+
 This limits repeat submissions from one installation. It cannot guarantee
 one review per person: a person can use another installation or alter a
 client request. Do not describe the ratings as verified or as one-person,
@@ -404,13 +422,16 @@ from saved submissions.
 ## Deployment (CI/CD)
 
 Every pull request and every push to `main` runs **CI Testing**
-(`.github/workflows/ci-testing.yml`: `npm ci`, `npm run lint` with ESLint and
-Prettier, `npm run build`, `npm test`). Deployments run only after it passes
-on `main`:
+(`.github/workflows/ci-testing.yml`): the `build` job (`npm ci`, `npm run lint`
+with ESLint and Prettier, `npm run build`, `npm test`) and the `e2e` job
+(Playwright drives the real web app against a throwaway API: sign-up, reviews,
+edit/delete, profanity, reports and resolving, admin deletes, dark mode,
+account deletion, CORS). Branch protection requires `build` before merging.
+Deployments run only after CI passes on `main`:
 
 | What | Where | How it deploys |
 |---|---|---|
-| API | Render web service `ToiletTracker` (free plan) | Render auto-deploy set to **After CI Checks Pass**. Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; env vars `JWT_SECRET`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` |
+| API | Render web service `ToiletTracker` (free plan) | Render auto-deploy set to **After CI Checks Pass**. Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; env vars `JWT_SECRET`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ADMIN_USERNAMES` |
 | Web app (the Expo app's web build) | Azure Static Web Apps (`toilettracker-web`, Free plan, resource group `toilettracker-rg`) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` starts when CI Testing succeeds on `main`, runs `npx expo export -p web` in `packages/mobile-app`, and uploads `dist` (`public/staticwebapp.config.json` sends direct links such as `/bathroom/<id>` to the app) |
 | Same web app, mirror | EAS Hosting | `.github/workflows/publish-website.yml` runs the tests, exports, and deploys |
 
@@ -421,6 +442,28 @@ Both hosted web builds read the API address from the **`API_URL` repository
 variable** (GitHub → Settings → Secrets and variables → Actions → Variables),
 currently `https://toilettracker.onrender.com/api`. After changing it, re-run
 both deploy workflows from the **Actions** tab (**Run workflow**).
+
+`.github/workflows/keep-awake.yml` pings `/api/health` every 10 minutes so
+Render's free plan does not put the API to sleep (no cold start for
+visitors).
+
+### API protection
+
+- **Rate limits (per IP, 15-minute window):** sign-in, sign-up and account
+  deletion 10 requests; reviews, reports, resolving and deletions 30. Over the
+  limit the API answers `429`. Override with `RATE_LIMIT_AUTH` /
+  `RATE_LIMIT_WRITES` (the end-to-end tests raise them).
+- **CORS:** browsers may call the API only from the Azure site, the EAS site
+  and `http://localhost:*` / `http://127.0.0.1:*`. Add more with
+  `ALLOWED_ORIGINS` (comma-separated). Phones and other non-browser clients
+  are unaffected.
+- **Profanity filter:** review comments and report descriptions with slurs or
+  strong swearing (f-word family, sexual terms) are rejected with `400`;
+  complaint words (damn, crap, hell, sucks, gross, ugh, wtf, nasty, disgusting)
+  are allowed. Lists live in `packages/express-backend/src/services/moderation.js`.
+- **Admin accounts:** usernames listed in `ADMIN_USERNAMES` (production:
+  `admin`) can delete any review or report. Create that account in the app
+  with a strong password; no credentials are stored in code.
 
 The API is on Render rather than Azure because the Azure for Students
 subscription has no App Service quota (Free F1 and Basic B1 report a limit of

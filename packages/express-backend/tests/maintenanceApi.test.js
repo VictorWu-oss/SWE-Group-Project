@@ -69,7 +69,10 @@ test("maintenance report submission persists and returns the report in the list"
       description: "Out of paper towels.",
       status: "open",
       createdAt: report.createdAt,
-      updatedAt: report.updatedAt
+      updatedAt: report.updatedAt,
+      resolvedAt: null,
+      resolvedBy: null,
+      canDelete: false
     });
     assert.ok(Number.isFinite(Date.parse(report.createdAt)));
     assert.equal(report.updatedAt, report.createdAt);
@@ -78,6 +81,7 @@ test("maintenance report submission persists and returns the report in the list"
       `${apiUrl}/bathrooms/system-bathroom/maintenance-reports`
     );
     assert.equal(listResponse.status, 200);
+    // Lists add canDelete (true only for admins).
     assert.deepEqual(await listResponse.json(), {
       reports: [report]
     });

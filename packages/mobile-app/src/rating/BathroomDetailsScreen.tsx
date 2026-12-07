@@ -39,11 +39,16 @@ import {
   ReviewsSection
 } from "./ReviewsSection";
 import { commentCounter, normalizeComment } from "./reviews";
-import { cardShadow, colors, radius } from "../main/theme";
+import { cardShadow, radius } from "../main/theme";
 import {
   CampusMap,
   getBathroomMapLocation
 } from "../2d/CampusMap";
+import {
+  useTheme,
+  useThemedStyles
+} from "../main/ThemeProvider";
+import type { Palette } from "../main/palette";
 
 type Props = {
   bathroom: Bathroom;
@@ -102,6 +107,8 @@ export function BathroomDetailsScreen({
   onRequestExpand,
   onStartNavigation
 }: Props) {
+  const { colors } = useTheme();
+  const styles = useThemedStyles(createStyles);
   const inSheet = variant === "sheet";
   // Directions requests can finish after this card was closed or swapped.
   const mounted = useRef(true);
@@ -381,7 +388,7 @@ export function BathroomDetailsScreen({
             <MaterialCommunityIcons
               name="arrow-left"
               size={21}
-              color="#475467"
+              color={colors.secondaryLabel}
             />
             <Text style={styles.backText}>Map</Text>
           </Pressable>
@@ -413,13 +420,13 @@ export function BathroomDetailsScreen({
                 {routeLoading ? (
                   <ActivityIndicator
                     size="small"
-                    color="#fff"
+                    color={colors.onBlue}
                   />
                 ) : (
                   <MaterialCommunityIcons
                     name="walk"
                     size={18}
-                    color="#fff"
+                    color={colors.onBlue}
                   />
                 )}
                 <Text style={styles.primaryActionText}>
@@ -446,7 +453,7 @@ export function BathroomDetailsScreen({
                 <MaterialCommunityIcons
                   name="star-outline"
                   size={18}
-                  color="#225CC2"
+                  color={colors.blue}
                 />
                 <Text style={styles.secondaryActionText}>
                   Rate
@@ -574,7 +581,7 @@ export function BathroomDetailsScreen({
               <MaterialCommunityIcons
                 name="star"
                 size={17}
-                color="#E89A18"
+                color={colors.star}
               />
               <Text style={styles.summaryValue}>
                 {bathroom.averageCleanliness?.toFixed(1) ??
@@ -683,7 +690,7 @@ export function BathroomDetailsScreen({
             <MaterialCommunityIcons
               name="check-circle-outline"
               size={19}
-              color="#16845D"
+              color={colors.greenText}
             />
             <Text style={styles.alreadyReviewedText}>
               You&apos;ve submitted today&apos;s review for this
@@ -717,8 +724,8 @@ export function BathroomDetailsScreen({
                     color={
                       cleanliness !== null &&
                       value <= cleanliness
-                        ? "#E89A18"
-                        : "#C2CAD4"
+                        ? colors.star
+                        : colors.starEmpty
                     }
                   />
                 </Pressable>
@@ -829,7 +836,7 @@ export function BathroomDetailsScreen({
                 styles.submitDisabled
             ]}>
             {submitting ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color={colors.onBlue} />
             ) : (
               <Text style={styles.submitText}>
                 Submit review
@@ -847,370 +854,391 @@ export function BathroomDetailsScreen({
         <MaintenanceReportsSection
           bathroomId={bathroom.id}
           installationId={installationId}
+          accessToken={accessToken}
         />
       </ScrollView>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  sheetContent: { paddingBottom: 32 },
-  actionRow: { flexDirection: "row", gap: 10, marginTop: 4 },
-  primaryAction: {
-    flex: 1,
-    minHeight: 46,
-    borderRadius: 12,
-    backgroundColor: colors.blue,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 7
-  },
-  primaryActionText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "700"
-  },
-  secondaryAction: {
-    minHeight: 46,
-    paddingHorizontal: 18,
-    borderRadius: 12,
-    backgroundColor: colors.blueTint,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6
-  },
-  secondaryActionText: {
-    color: "#225CC2",
-    fontSize: 16,
-    fontWeight: "700"
-  },
-  routeSummary: {
-    marginTop: 12,
-    padding: 12,
-    borderRadius: 12,
-    backgroundColor: "#F3F6FA",
-    gap: 4
-  },
-  routeSummaryHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 4
-  },
-  goButton: {
-    minHeight: 46,
-    borderRadius: 12,
-    backgroundColor: "#16A34A",
-    alignItems: "center",
-    justifyContent: "center",
-    marginVertical: 6
-  },
-  goText: { color: "#fff", fontSize: 18, fontWeight: "800" },
-  routeSummaryTitle: {
-    color: "#101828",
-    fontSize: 15,
-    fontWeight: "700"
-  },
-  endRouteText: {
-    color: "#B42318",
-    fontSize: 14,
-    fontWeight: "600"
-  },
-  infoStrip: {
-    flexDirection: "row",
-    marginTop: 14,
-    paddingVertical: 12,
-    borderRadius: radius.card,
-    backgroundColor: colors.card,
-    ...cardShadow
-  },
-  infoCell: { flex: 1, paddingHorizontal: 6 },
-  infoCellDivider: {
-    borderLeftWidth: 1,
-    borderLeftColor: "#EAECF0"
-  },
-  infoLabel: {
-    color: "#667085",
-    fontSize: 10,
-    fontWeight: "700",
-    letterSpacing: 0.4
-  },
-  infoValue: {
-    color: "#101828",
-    fontSize: 14,
-    fontWeight: "600",
-    marginTop: 3
-  },
-  screen: {
-    flex: 1,
-    backgroundColor: colors.groupedBackground
-  },
-  screenInSheet: { backgroundColor: "transparent" },
-  navigation: {
-    height: 54,
-    justifyContent: "center",
-    paddingHorizontal: 16,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#E4E7EC"
-  },
-  backButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 7,
-    alignSelf: "flex-start",
-    padding: 6
-  },
-  backText: {
-    color: "#475467",
-    fontSize: 14,
-    fontWeight: "600"
-  },
-  pressed: { opacity: 0.7 },
-  scroll: { flex: 1 },
-  content: {
-    paddingHorizontal: 22,
-    paddingTop: 22,
-    paddingBottom: 28
-  },
-  kicker: {
-    color: "#667085",
-    fontSize: 12,
-    fontWeight: "800",
-    letterSpacing: 1
-  },
-  title: {
-    color: "#17212F",
-    fontSize: 28,
-    fontWeight: "700",
-    marginTop: 8
-  },
-  building: { color: "#667085", fontSize: 17, marginTop: 3 },
-  demoLabel: {
-    alignSelf: "flex-start",
-    color: "#8C5B0B",
-    backgroundColor: "#FFF4D8",
-    paddingHorizontal: 9,
-    paddingVertical: 6,
-    borderRadius: 8,
-    fontSize: 12,
-    fontWeight: "800",
-    letterSpacing: 0.35,
-    marginTop: 14
-  },
-  summaryRow: {
-    flexDirection: "row",
-    marginTop: 20,
-    paddingVertical: 16,
-    paddingHorizontal: 12,
-    backgroundColor: colors.card,
-    borderRadius: radius.card,
-    ...cardShadow
-  },
-  summaryCell: { flex: 1, alignItems: "center", gap: 4 },
-  summaryValueRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4
-  },
-  summaryValue: {
-    color: "#263244",
-    fontSize: 19,
-    fontWeight: "700"
-  },
-  summaryCaption: { color: "#667085", fontSize: 13 },
-  summaryDivider: {
-    width: 1,
-    backgroundColor: "#E2E7EF",
-    marginHorizontal: 8
-  },
-  busynessValue: {
-    color: "#263244",
-    fontSize: 15,
-    fontWeight: "700",
-    marginVertical: 2
-  },
-  freshness: {
-    color: "#475467",
-    fontSize: 14,
-    marginTop: 12,
-    lineHeight: 20
-  },
-  alreadyReviewed: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    backgroundColor: "#EAF8F1",
-    padding: 12,
-    borderRadius: 12,
-    marginTop: 20
-  },
-  alreadyReviewedText: {
-    flex: 1,
-    color: "#126B4B",
-    fontSize: 15,
-    lineHeight: 21
-  },
-  form: {
-    marginTop: 16,
-    padding: 14,
-    gap: 4,
-    borderRadius: radius.card,
-    backgroundColor: colors.card,
-    ...cardShadow
-  },
-  formTitle: {
-    color: colors.label,
-    fontSize: 17,
-    fontWeight: "600"
-  },
-  authInput: {
-    borderWidth: 1,
-    borderColor: "#D0D5DD",
-    borderRadius: 8,
-    color: "#17212F",
-    fontSize: 16,
-    marginTop: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10
-  },
-  authActions: { flexDirection: "row", gap: 10, marginTop: 12 },
-  authButton: {
-    backgroundColor: "#225CC2",
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 10
-  },
-  authButtonText: { color: "#fff", fontWeight: "700" },
-  secondaryAuthButton: {
-    backgroundColor: "#fff",
-    borderWidth: 1,
-    borderColor: "#225CC2"
-  },
-  secondaryAuthButtonText: {
-    color: "#225CC2",
-    fontWeight: "700"
-  },
-  stars: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 10,
-    gap: 4
-  },
-  starButton: { padding: 3 },
-  ratingHint: { color: "#667085", fontSize: 14, marginLeft: 8 },
-  busynessHeading: { marginTop: 24 },
-  busynessOptions: {
-    flexDirection: "row",
-    gap: 9,
-    marginTop: 10
-  },
-  busynessOption: {
-    minWidth: 74,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#D5DCE6",
-    borderRadius: 18,
-    paddingHorizontal: 15,
-    paddingVertical: 9
-  },
-  busynessSelected: {
-    backgroundColor: "#EAF1FF",
-    borderColor: colors.blue
-  },
-  busynessOptionText: {
-    color: "#475467",
-    fontSize: 14,
-    fontWeight: "600"
-  },
-  busynessSelectedText: { color: "#225CC2" },
-  formNote: {
-    color: "#667085",
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 16
-  },
-  errorText: {
-    color: "#B42318",
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 14
-  },
-  successText: {
-    color: "#126B4B",
-    fontSize: 14,
-    lineHeight: 20,
-    marginTop: 14
-  },
-  sectionNote: {
-    color: "#667085",
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 5
-  },
-  submitButton: {
-    minHeight: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.blue,
-    borderRadius: 14,
-    marginTop: 22
-  },
-  submitDisabled: { opacity: 0.48 },
-  submitText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "700"
-  },
-  privacyNote: {
-    color: "#667085",
-    fontSize: 12,
-    lineHeight: 18,
-    textAlign: "center",
-    marginTop: 15
-  },
-  routeLoading: { marginTop: 14 },
-  routeModal: { flex: 1, backgroundColor: "#fff" },
-  routeModalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: 18,
-    paddingTop: 58,
-    paddingBottom: 14,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#E4E7EC"
-  },
-  routeModalTitle: {
-    color: "#17212F",
-    fontSize: 20,
-    fontWeight: "700"
-  },
-  routeModalSubtitle: {
-    color: "#667085",
-    fontSize: 14,
-    marginTop: 3
-  },
-  cancelRouteButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderWidth: 1,
-    borderColor: "#D0D5DD",
-    borderRadius: 9,
-    backgroundColor: "#fff"
-  },
-  cancelRouteText: {
-    color: "#475467",
-    fontSize: 14,
-    fontWeight: "700"
-  },
-  routeFullMap: { flex: 1, minHeight: 320 },
-  routeInstructions: { padding: 18, paddingBottom: 28 },
-  routeInstruction: {
-    color: "#475467",
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 6
-  }
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    sheetContent: { paddingBottom: 32 },
+    actionRow: { flexDirection: "row", gap: 10, marginTop: 4 },
+    primaryAction: {
+      flex: 1,
+      minHeight: 46,
+      borderRadius: 12,
+      backgroundColor: colors.blue,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 7
+    },
+    primaryActionText: {
+      color: colors.onBlue,
+      fontSize: 16,
+      fontWeight: "700"
+    },
+    secondaryAction: {
+      minHeight: 46,
+      paddingHorizontal: 18,
+      borderRadius: 12,
+      backgroundColor: colors.blueTint,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 6
+    },
+    secondaryActionText: {
+      color: colors.blue,
+      fontSize: 16,
+      fontWeight: "700"
+    },
+    routeSummary: {
+      marginTop: 12,
+      padding: 12,
+      borderRadius: 12,
+      backgroundColor: colors.groupedBackground,
+      gap: 4
+    },
+    routeSummaryHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      marginBottom: 4
+    },
+    goButton: {
+      minHeight: 46,
+      borderRadius: 12,
+      backgroundColor: colors.greenText,
+      alignItems: "center",
+      justifyContent: "center",
+      marginVertical: 6
+    },
+    goText: {
+      color: colors.onBlue,
+      fontSize: 18,
+      fontWeight: "800"
+    },
+    routeSummaryTitle: {
+      color: colors.label,
+      fontSize: 15,
+      fontWeight: "700"
+    },
+    endRouteText: {
+      color: colors.redText,
+      fontSize: 14,
+      fontWeight: "600"
+    },
+    infoStrip: {
+      flexDirection: "row",
+      marginTop: 14,
+      paddingVertical: 12,
+      borderRadius: radius.card,
+      backgroundColor: colors.card,
+      ...cardShadow
+    },
+    infoCell: { flex: 1, paddingHorizontal: 6 },
+    infoCellDivider: {
+      borderLeftWidth: 1,
+      borderLeftColor: colors.separator
+    },
+    infoLabel: {
+      color: colors.secondaryLabel,
+      fontSize: 10,
+      fontWeight: "700",
+      letterSpacing: 0.4
+    },
+    infoValue: {
+      color: colors.label,
+      fontSize: 14,
+      fontWeight: "600",
+      marginTop: 3
+    },
+    screen: {
+      flex: 1,
+      backgroundColor: colors.groupedBackground
+    },
+    screenInSheet: { backgroundColor: "transparent" },
+    navigation: {
+      height: 54,
+      justifyContent: "center",
+      paddingHorizontal: 16,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.fill
+    },
+    backButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 7,
+      alignSelf: "flex-start",
+      padding: 6
+    },
+    backText: {
+      color: colors.secondaryLabel,
+      fontSize: 14,
+      fontWeight: "600"
+    },
+    pressed: { opacity: 0.7 },
+    scroll: { flex: 1 },
+    content: {
+      paddingHorizontal: 22,
+      paddingTop: 22,
+      paddingBottom: 28
+    },
+    kicker: {
+      color: colors.secondaryLabel,
+      fontSize: 12,
+      fontWeight: "800",
+      letterSpacing: 1
+    },
+    title: {
+      color: colors.label,
+      fontSize: 28,
+      fontWeight: "700",
+      marginTop: 8
+    },
+    building: {
+      color: colors.secondaryLabel,
+      fontSize: 17,
+      marginTop: 3
+    },
+    demoLabel: {
+      alignSelf: "flex-start",
+      color: colors.orangeText,
+      backgroundColor: colors.orangeTint,
+      paddingHorizontal: 9,
+      paddingVertical: 6,
+      borderRadius: 8,
+      fontSize: 12,
+      fontWeight: "800",
+      letterSpacing: 0.35,
+      marginTop: 14
+    },
+    summaryRow: {
+      flexDirection: "row",
+      marginTop: 20,
+      paddingVertical: 16,
+      paddingHorizontal: 12,
+      backgroundColor: colors.card,
+      borderRadius: radius.card,
+      ...cardShadow
+    },
+    summaryCell: { flex: 1, alignItems: "center", gap: 4 },
+    summaryValueRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4
+    },
+    summaryValue: {
+      color: colors.label,
+      fontSize: 19,
+      fontWeight: "700"
+    },
+    summaryCaption: {
+      color: colors.secondaryLabel,
+      fontSize: 13
+    },
+    summaryDivider: {
+      width: 1,
+      backgroundColor: colors.separator,
+      marginHorizontal: 8
+    },
+    busynessValue: {
+      color: colors.label,
+      fontSize: 15,
+      fontWeight: "700",
+      marginVertical: 2
+    },
+    freshness: {
+      color: colors.secondaryLabel,
+      fontSize: 14,
+      marginTop: 12,
+      lineHeight: 20
+    },
+    alreadyReviewed: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      backgroundColor: colors.greenTint,
+      padding: 12,
+      borderRadius: 12,
+      marginTop: 20
+    },
+    alreadyReviewedText: {
+      flex: 1,
+      color: colors.greenText,
+      fontSize: 15,
+      lineHeight: 21
+    },
+    form: {
+      marginTop: 16,
+      padding: 14,
+      gap: 4,
+      borderRadius: radius.card,
+      backgroundColor: colors.card,
+      ...cardShadow
+    },
+    formTitle: {
+      color: colors.label,
+      fontSize: 17,
+      fontWeight: "600"
+    },
+    authInput: {
+      borderWidth: 1,
+      borderColor: colors.separator,
+      borderRadius: 8,
+      color: colors.label,
+      fontSize: 16,
+      marginTop: 12,
+      paddingHorizontal: 12,
+      paddingVertical: 10
+    },
+    authActions: {
+      flexDirection: "row",
+      gap: 10,
+      marginTop: 12
+    },
+    authButton: {
+      backgroundColor: colors.blue,
+      borderRadius: 8,
+      paddingHorizontal: 14,
+      paddingVertical: 10
+    },
+    authButtonText: { color: colors.onBlue, fontWeight: "700" },
+    secondaryAuthButton: {
+      backgroundColor: colors.card,
+      borderWidth: 1,
+      borderColor: colors.blue
+    },
+    secondaryAuthButtonText: {
+      color: colors.blue,
+      fontWeight: "700"
+    },
+    stars: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginTop: 10,
+      gap: 4
+    },
+    starButton: { padding: 3 },
+    ratingHint: {
+      color: colors.secondaryLabel,
+      fontSize: 14,
+      marginLeft: 8
+    },
+    busynessHeading: { marginTop: 24 },
+    busynessOptions: {
+      flexDirection: "row",
+      gap: 9,
+      marginTop: 10
+    },
+    busynessOption: {
+      minWidth: 74,
+      alignItems: "center",
+      borderWidth: 1,
+      borderColor: colors.separator,
+      borderRadius: 18,
+      paddingHorizontal: 15,
+      paddingVertical: 9
+    },
+    busynessSelected: {
+      backgroundColor: colors.blueTint,
+      borderColor: colors.blue
+    },
+    busynessOptionText: {
+      color: colors.secondaryLabel,
+      fontSize: 14,
+      fontWeight: "600"
+    },
+    busynessSelectedText: { color: colors.blue },
+    formNote: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: 16
+    },
+    errorText: {
+      color: colors.redText,
+      fontSize: 14,
+      lineHeight: 20,
+      marginTop: 14
+    },
+    successText: {
+      color: colors.greenText,
+      fontSize: 14,
+      lineHeight: 20,
+      marginTop: 14
+    },
+    sectionNote: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: 5
+    },
+    submitButton: {
+      minHeight: 48,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: colors.blue,
+      borderRadius: 14,
+      marginTop: 22
+    },
+    submitDisabled: { opacity: 0.48 },
+    submitText: {
+      color: colors.onBlue,
+      fontSize: 16,
+      fontWeight: "700"
+    },
+    privacyNote: {
+      color: colors.secondaryLabel,
+      fontSize: 12,
+      lineHeight: 18,
+      textAlign: "center",
+      marginTop: 15
+    },
+    routeLoading: { marginTop: 14 },
+    routeModal: { flex: 1, backgroundColor: colors.card },
+    routeModalHeader: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      paddingHorizontal: 18,
+      paddingTop: 58,
+      paddingBottom: 14,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.fill
+    },
+    routeModalTitle: {
+      color: colors.label,
+      fontSize: 20,
+      fontWeight: "700"
+    },
+    routeModalSubtitle: {
+      color: colors.secondaryLabel,
+      fontSize: 14,
+      marginTop: 3
+    },
+    cancelRouteButton: {
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      borderWidth: 1,
+      borderColor: colors.separator,
+      borderRadius: 9,
+      backgroundColor: colors.card
+    },
+    cancelRouteText: {
+      color: colors.secondaryLabel,
+      fontSize: 14,
+      fontWeight: "700"
+    },
+    routeFullMap: { flex: 1, minHeight: 320 },
+    routeInstructions: { padding: 18, paddingBottom: 28 },
+    routeInstruction: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      lineHeight: 19,
+      marginTop: 6
+    }
+  });
