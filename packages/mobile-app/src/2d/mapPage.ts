@@ -314,7 +314,7 @@ export function makeMapHtml(
 <style>
 html,body,#map{height:100%;width:100%;margin:0;background:#e8edf2} .leaflet-container{font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 .toilet-pin{width:34px;height:34px;border:2px solid #fff;border-radius:50%;background:#00b884;box-shadow:0 2px 8px #192a3a35;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700}
-.toilet-pin.issue{background:#e5383b} .toilet-pin.active{background:#3478f6;transform:scale(1.12)}
+.toilet-pin.issue{background:#e5383b} .toilet-pin.active{background:#3478f6;transform:scale(1.12)} .toilet-pin.issue.active{background:#e5383b;box-shadow:0 0 0 3px #3478f6,0 2px 8px #192a3a35}
 .tip-issue{color:#b42318;font-weight:700;margin-top:4px} .tip-line{color:#b42318;max-width:220px;white-space:normal} .me-pin{width:19px;height:19px;border:4px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80}
 .leaflet-control-attribution{font-size:8px!important} .leaflet-bottom{bottom:4px}
 ${darkCss}
