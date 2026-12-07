@@ -844,6 +844,12 @@ export function BathroomDetailsScreen({
           bathroomId={bathroom.id}
           installationId={installationId}
           accessToken={accessToken}
+          onReportsChanged={() => {
+            // Best effort: the badge catches up on the next reload if this fails.
+            fetchBathroom(bathroom.id, installationId)
+              .then(onBathroomUpdated)
+              .catch(() => {});
+          }}
         />
       </ScrollView>
     </View>

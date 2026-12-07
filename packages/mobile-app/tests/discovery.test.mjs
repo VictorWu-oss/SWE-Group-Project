@@ -420,7 +420,8 @@ test("bathroom parsing accepts omitted optional fields but rejects invalid coord
     directoryVerified: false,
     verificationSource: null,
     verifiedAt: null,
-    verifiedBy: null
+    verifiedBy: null,
+    openIssues: []
   });
   assert.throws(
     () => parseBathroom({ ...fixture.bathroom, latitude: 100 }),

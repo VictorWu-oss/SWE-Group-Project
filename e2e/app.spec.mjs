@@ -399,3 +399,54 @@ test("Rate scrolls the bathroom card to Rate cleanliness", async ({
     .poll(async () => (await heading.boundingBox())?.y ?? 9999)
     .toBeLessThan(430);
 });
+
+test("count of bathrooms shown, and open issues are red with a hover popup", async ({
+  page,
+  request
+}) => {
+  const created = await request.post(
+    `${API}/bathrooms/cal-poly-bishop-8/maintenance-reports`,
+    {
+      data: {
+        installationId: `e2e-install-${unique()}`,
+        category: "supplies",
+        description: "Soap dispenser is empty."
+      }
+    }
+  );
+  expect(created.status()).toBe(201);
+  const total = (
+    await (await request.get(`${API}/bathrooms`)).json()
+  ).bathrooms.length;
+
+  await openApp(page);
+  await expect(
+    page.getByText(`${total}/${total} bathrooms available`)
+  ).toBeVisible();
+
+  await page
+    .getByPlaceholder("Search bathrooms or buildings")
+    .fill("Bishop");
+  await expect(
+    page.getByText(`1/${total} bathrooms available`)
+  ).toBeVisible();
+
+  const badge = page.getByLabel(
+    "Maintenance issue: Supplies: Soap dispenser is empty."
+  );
+  const popup = page.getByTestId("issue-popup");
+  await expect(popup).toHaveCount(0);
+  await badge.hover();
+  await expect(popup).toContainText(
+    "Supplies: Soap dispenser is empty."
+  );
+  await page.mouse.move(5, 5);
+  await expect(popup).toHaveCount(0);
+
+  const srcdoc = await page
+    .locator('iframe[title="Campus map"]')
+    .getAttribute("srcdoc");
+  expect(srcdoc).toContain(
+    '"issues":["Supplies: Soap dispenser is empty."]'
+  );
+});

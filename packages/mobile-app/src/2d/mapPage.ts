@@ -1,6 +1,7 @@
 // Builds the self-contained Leaflet page shown inside the native WebView and,
 // on web, inside an iframe. Free of React Native imports so Node tests can load it.
 import type { Bathroom, Coordinates } from "../main/types";
+import { issueLines } from "../main/issues.ts";
 
 type BuildingLocation = { latitude: number; longitude: number };
 
@@ -278,9 +279,16 @@ export function makeMapHtml(
         -120.6638 + column * 0.00042,
       approximatePin:
         bathroom.latitude === null ||
-        bathroom.longitude === null
+        bathroom.longitude === null,
+      issues: issueLines(bathroom.openIssues ?? [])
     };
   });
+  // Pins with an open issue are drawn last so the red ones sit on top.
+  mapBathrooms.sort(
+    (first, second) =>
+      Number(first.issues.length > 0) -
+      Number(second.issues.length > 0)
+  );
   const bathroomJson = safeJson(mapBathrooms);
   const locationJson = safeJson(location);
   const selectedJson = safeJson(selectedId);
@@ -306,7 +314,8 @@ export function makeMapHtml(
 <style>
 html,body,#map{height:100%;width:100%;margin:0;background:#e8edf2} .leaflet-container{font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 .toilet-pin{width:34px;height:34px;border:2px solid #fff;border-radius:50%;background:#00b884;box-shadow:0 2px 8px #192a3a35;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700}
-.toilet-pin.active{background:#3478f6;transform:scale(1.12)} .me-pin{width:19px;height:19px;border:4px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80}
+.toilet-pin.issue{background:#e5383b} .toilet-pin.active{background:#3478f6;transform:scale(1.12)}
+.tip-issue{color:#b42318;font-weight:700;margin-top:4px} .tip-line{color:#b42318;max-width:220px;white-space:normal} .me-pin{width:19px;height:19px;border:4px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80}
 .leaflet-control-attribution{font-size:8px!important} .leaflet-bottom{bottom:4px}
 ${darkCss}
 .nav-me{position:relative;width:26px;height:26px} .nav-me .dot{position:absolute;left:4px;top:4px;width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80;box-sizing:border-box}
@@ -332,10 +341,13 @@ const routePane=map.createPane('routePane',navigation&&map.getPane('rotatePane')
 routePane.style.zIndex=450;
 bathrooms.forEach((bathroom)=>{
   const active=bathroom.id===selectedId;
-  const icon=L.divIcon({className:'',html:'<div class="toilet-pin '+(active?'active':'')+'">&#128701;</div>',iconSize:[38,38],iconAnchor:[19,19]});
+  const icon=L.divIcon({className:'',html:'<div class="toilet-pin'+(bathroom.issues.length?' issue':'')+(active?' active':'')+'">&#128701;</div>',iconSize:[38,38],iconAnchor:[19,19]});
   const marker=L.marker([bathroom.mapLatitude,bathroom.mapLongitude],{icon}).addTo(map);
   // Hover label: the building name, set as text so names are never read as HTML.
-  const tip=document.createElement('span');tip.textContent=bathroom.building;marker.bindTooltip(tip,{direction:'top'});
+  const tip=document.createElement('div');const title=document.createElement('div');title.textContent=bathroom.building;tip.appendChild(title);
+  if(bathroom.issues.length){const head=document.createElement('div');head.className='tip-issue';head.textContent=bathroom.issues.length>1?'Maintenance issues':'Maintenance issue';tip.appendChild(head);
+    bathroom.issues.forEach((text)=>{const line=document.createElement('div');line.className='tip-line';line.textContent=text;tip.appendChild(line);});}
+  marker.bindTooltip(tip,{direction:'top'});
   marker.on('click',()=>post({type:'select',id:bathroom.id}));
 });
 if(fitToPins&&bathrooms.length>0){

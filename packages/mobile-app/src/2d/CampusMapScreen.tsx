@@ -43,6 +43,8 @@ import {
 import { useDeviceHeading } from "../navigation/useDeviceHeading";
 import { useNavigationTracking } from "../navigation/useNavigationTracking";
 import { BottomSheet } from "./BottomSheet";
+import { IssueBadge } from "./IssueBadge";
+import { availabilityLabel } from "../main/issues";
 import {
   exploreMapFraming,
   type RecenterPress
@@ -933,6 +935,16 @@ export function CampusMapScreen({ bathrooms }: Props) {
                 ) : null}
               </View>
 
+              <Text
+                accessibilityRole="text"
+                accessibilityLiveRegion="polite"
+                style={styles.availability}>
+                {availabilityLabel(
+                  orderedBathrooms.length,
+                  bathrooms.length
+                )}
+              </Text>
+
               {orderedBathrooms.length === 0 ? (
                 <View style={styles.emptyState}>
                   <MaterialCommunityIcons
@@ -955,6 +967,18 @@ export function CampusMapScreen({ bathrooms }: Props) {
                   keyExtractor={({ bathroom }) => bathroom.id}
                   contentContainerStyle={styles.listContent}
                   keyboardShouldPersistTaps="handled"
+                  // Earlier rows sit above later ones so an issue popup
+                  // can open downward over the rows beneath it.
+                  CellRendererComponent={({
+                    index,
+                    style,
+                    ...cellProps
+                  }) => (
+                    <View
+                      {...cellProps}
+                      style={[style, { zIndex: 10000 - index }]}
+                    />
+                  )}
                   renderSectionHeader={({ section }) => (
                     <Text style={styles.buildingHeader}>
                       {section.title}
@@ -971,7 +995,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
                       <Pressable
                         accessibilityRole="button"
                         accessibilityState={{ selected }}
-                        accessibilityLabel={`Open ${item.bathroom.name}, ${item.bathroom.building}${safetyInfoAvailable ? ", verified campus safety information available" : ""}`}
+                        accessibilityLabel={`Open ${item.bathroom.name}, ${item.bathroom.building}${safetyInfoAvailable ? ", verified campus safety information available" : ""}${item.bathroom.openIssues.length ? ", has an open maintenance issue" : ""}`}
                         onPress={() =>
                           selectBathroom(item.bathroom.id)
                         }
@@ -1034,6 +1058,9 @@ export function CampusMapScreen({ bathrooms }: Props) {
                               Campus safety info
                             </Text>
                           ) : null}
+                          <IssueBadge
+                            issues={item.bathroom.openIssues}
+                          />
                         </View>
                         <View style={styles.rowMeta}>
                           <View style={styles.ratingLine}>
@@ -1171,6 +1198,14 @@ const createStyles = (colors: Palette) =>
       shadowOpacity: 0.12,
       shadowRadius: 12,
       shadowOffset: { width: 0, height: 4 }
+    },
+    availability: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      fontWeight: "600",
+      paddingHorizontal: 2,
+      paddingTop: 10,
+      paddingBottom: 2
     },
     mapTag: {
       position: "absolute",

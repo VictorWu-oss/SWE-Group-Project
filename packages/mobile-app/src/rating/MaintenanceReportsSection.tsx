@@ -32,6 +32,9 @@ type Props = {
   installationId: string;
   // Signed-in users can mark reports resolved; admins can delete them.
   accessToken?: string | null;
+  // Called after a report is filed, resolved or deleted, so the bathroom's
+  // red "Issue" badge and map pin can refresh.
+  onReportsChanged?: () => void;
 };
 
 const categories: MaintenanceCategory[] = [
@@ -60,7 +63,8 @@ function formatUpdatedAt(timestamp: string) {
 export function MaintenanceReportsSection({
   bathroomId,
   installationId,
-  accessToken = null
+  accessToken = null,
+  onReportsChanged
 }: Props) {
   const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
@@ -90,6 +94,7 @@ export function MaintenanceReportsSection({
         report.id,
         accessToken
       );
+      onReportsChanged?.();
       setReports((current) =>
         current.map((item) =>
           item.id === updated.id
@@ -121,6 +126,7 @@ export function MaintenanceReportsSection({
       setReports((current) =>
         current.filter((item) => item.id !== report.id)
       );
+      onReportsChanged?.();
     } catch (error) {
       setActionError(
         error instanceof Error
@@ -173,6 +179,7 @@ export function MaintenanceReportsSection({
         accessToken
       );
       setReports((current) => [report, ...current]);
+      onReportsChanged?.();
       setDescription("");
       setCategory(null);
       setMessage(
