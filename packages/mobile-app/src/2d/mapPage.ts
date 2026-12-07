@@ -5,9 +5,50 @@ import { issueLines } from "../main/issues.ts";
 
 type BuildingLocation = { latitude: number; longitude: number };
 
-// Building-centroid coordinates sourced from Cal Poly Facilities' public Building
-// Footprints layer. They deliberately identify a building, not an indoor restroom.
+// Building-center coordinates identify buildings, not indoor restrooms.
+// Most are from Cal Poly Facilities' public Building Footprints layer; the
+// OpenStreetMap-sourced additions below are attributed in docs/campus-data.md.
 const BUILDING_LOCATIONS: Record<string, BuildingLocation> = {
+  "Alan A. Erhart Agriculture Building (10)": {
+    latitude: 35.30205,
+    longitude: -120.66141
+  },
+  "Agricultural Sciences Building (11)": {
+    latitude: 35.30289,
+    longitude: -120.66285
+  },
+  "Crop Science Building (17)": {
+    latitude: 35.30265,
+    longitude: -120.66847
+  },
+  "Dining Complex Building (19)": {
+    latitude: 35.29956,
+    longitude: -120.65967
+  },
+  "English Building (22)": {
+    latitude: 35.3023,
+    longitude: -120.66097
+  },
+  "Faculty Offices East Building (25)": {
+    latitude: 35.30111,
+    longitude: -120.65934
+  },
+  "Mathematics and Science Building (38)": {
+    latitude: 35.30154,
+    longitude: -120.66221
+  },
+  "Engineering South Building (40)": {
+    latitude: 35.29934,
+    longitude: -120.66087
+  },
+  "Robert A. Mott Athletics Center (42)": {
+    latitude: 35.29886,
+    longitude: -120.65855
+  },
+  "Science North Building (53)": {
+    latitude: 35.30204,
+    longitude: -120.65986
+  },
   "Administration Building (1)": {
     latitude: 35.301015,
     longitude: -120.658555
@@ -266,22 +307,18 @@ export function makeMapHtml(
     ? "html,body,#map{background:#1c1c1e} .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9)}"
     : "";
   // Directory entries represent rooms, while map pins represent their building centroid.
-  const mapBathrooms = bathrooms.map((bathroom, index) => {
+  const mapBathrooms = bathrooms.flatMap((bathroom) => {
     const buildingLocation = getBathroomMapLocation(bathroom);
-    const column = index % 8;
-    const row = Math.floor(index / 8);
-    return {
+    if (!buildingLocation) return [];
+    return [{
       ...bathroom,
-      mapLatitude:
-        buildingLocation?.latitude ?? 35.3014 - row * 0.00042,
-      mapLongitude:
-        buildingLocation?.longitude ??
-        -120.6638 + column * 0.00042,
+      mapLatitude: buildingLocation.latitude,
+      mapLongitude: buildingLocation.longitude,
       approximatePin:
         bathroom.latitude === null ||
         bathroom.longitude === null,
       issues: issueLines(bathroom.openIssues ?? [])
-    };
+    }];
   });
   // Pins with an open issue are drawn last so the red ones sit on top.
   mapBathrooms.sort(

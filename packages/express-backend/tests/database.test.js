@@ -162,10 +162,10 @@ test("seed never overwrites a restroom type that is already set", () => {
   );
 });
 
-test("every seeded Cal Poly restroom has a type except Inyo", () => {
+test("verified seed entries have a valid restroom type when known", () => {
   const seed = require("../data/bathrooms.seed.json");
   const untyped = seed
-    .filter((bathroom) => !bathroom.restroomType)
+    .filter((bathroom) => bathroom.directoryVerified && !bathroom.restroomType)
     .map((bathroom) => bathroom.id);
   assert.deepEqual(untyped, ["cal-poly-inyo"]);
   for (const bathroom of seed) {

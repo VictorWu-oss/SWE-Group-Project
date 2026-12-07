@@ -624,5 +624,1125 @@
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
     "restroomType": "multi-stall"
+  },
+  {
+    "id": "cal-poly-pilling-109",
+    "name": "Men's restroom · Floor 1, Room 109",
+    "building": "Frank E. Pilling Building (14)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=34"
+  },
+  {
+    "id": "cal-poly-pilling-110",
+    "name": "Women's restroom · Floor 1, Room 110",
+    "building": "Frank E. Pilling Building (14)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=34"
+  },
+  {
+    "id": "cal-poly-pilling-241",
+    "name": "Women's restroom · Floor 2, Room 241",
+    "building": "Frank E. Pilling Building (14)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=35"
+  },
+  {
+    "id": "cal-poly-pilling-243",
+    "name": "Men's restroom · Floor 2, Room 243",
+    "building": "Frank E. Pilling Building (14)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=35"
+  },
+  {
+    "id": "cal-poly-engineering-west-3",
+    "name": "Women's restroom · Floor 1, Room 3",
+    "building": "Engineering West Building (21)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=54"
+  },
+  {
+    "id": "cal-poly-engineering-west-4",
+    "name": "Men's restroom · Floor 1, Room 4",
+    "building": "Engineering West Building (21)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=54"
+  },
+  {
+    "id": "cal-poly-engineering-west-112",
+    "name": "Women's restroom · Floor 2, Room 112",
+    "building": "Engineering West Building (21)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=56"
+  },
+  {
+    "id": "cal-poly-engineering-west-115",
+    "name": "Men's restroom · Floor 2, Room 115",
+    "building": "Engineering West Building (21)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=56"
+  },
+  {
+    "id": "cal-poly-engineering-west-201",
+    "name": "Men's restroom · Floor 3, Room 201",
+    "building": "Engineering West Building (21)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57"
+  },
+  {
+    "id": "cal-poly-engineering-west-202",
+    "name": "Women's restroom · Floor 3, Room 202",
+    "building": "Engineering West Building (21)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57"
+  },
+  {
+    "id": "cal-poly-engineering-west-216",
+    "name": "Women's restroom · Floor 3, Room 216",
+    "building": "Engineering West Building (21)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57"
+  },
+  {
+    "id": "cal-poly-engineering-west-218",
+    "name": "Men's restroom · Floor 3, Room 218",
+    "building": "Engineering West Building (21)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57"
+  },
+  {
+    "id": "cal-poly-business-210",
+    "name": "Women's restroom · Floor 2, Room 210",
+    "building": "Business Building (3)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=10"
+  },
+  {
+    "id": "cal-poly-business-211",
+    "name": "Men's restroom · Floor 2, Room 211",
+    "building": "Business Building (3)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=10"
+  },
+  {
+    "id": "cal-poly-business-309",
+    "name": "Women's restroom · Floor 3, Room 309",
+    "building": "Business Building (3)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=11"
+  },
+  {
+    "id": "cal-poly-business-310",
+    "name": "Men's restroom · Floor 3, Room 310",
+    "building": "Business Building (3)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=11"
+  },
+  {
+    "id": "cal-poly-business-427",
+    "name": "Women's restroom · Floor 4, Room 427",
+    "building": "Business Building (3)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=12"
+  },
+  {
+    "id": "cal-poly-business-428",
+    "name": "Men's restroom · Floor 4, Room 428",
+    "building": "Business Building (3)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=12"
+  },
+  {
+    "id": "cal-poly-engineering-iv-mens-room-unspecified",
+    "name": "Men's restrooms · Rooms not specified",
+    "building": "Engineering IV Building (192)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://mustangnews.net/places-to-pee/"
+  },
+  {
+    "id": "cal-poly-engineering-iv-womens-room-unspecified",
+    "name": "Women's restrooms · Rooms not specified",
+    "building": "Engineering IV Building (192)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://mustangnews.net/places-to-pee/"
+  },
+  {
+    "id": "cal-poly-administration-302",
+    "name": "Men's restroom · Room 302",
+    "building": "Administration Building (1)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=3"
+  },
+  {
+    "id": "cal-poly-administration-304",
+    "name": "Women's restroom · Room 304",
+    "building": "Administration Building (1)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=3"
+  },
+  {
+    "id": "cal-poly-cohan-103",
+    "name": "Women's restroom · Room 103",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-117a",
+    "name": "Women's restroom · Room 117A",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-117b",
+    "name": "Women's restroom · Room 117B",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-120a",
+    "name": "Men's restroom · Room 120A",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-120b",
+    "name": "Men's restroom · Room 120B",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-125",
+    "name": "Women's restroom · Room 125",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-126",
+    "name": "Men's restroom · Room 126",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-132",
+    "name": "Women's restroom · Room 132",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-133",
+    "name": "Men's restroom · Room 133",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-cohan-134",
+    "name": "Men's restroom · Room 134",
+    "building": "Christopher Cohan Performing Arts Center (6)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+  },
+  {
+    "id": "cal-poly-recreation-103",
+    "name": "Women's restroom · Room 103",
+    "building": "Recreation Center Building (43)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+  },
+  {
+    "id": "cal-poly-recreation-104",
+    "name": "Men's restroom · Room 104",
+    "building": "Recreation Center Building (43)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+  },
+  {
+    "id": "cal-poly-recreation-108e",
+    "name": "Women's restroom · Room 108E",
+    "building": "Recreation Center Building (43)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+  },
+  {
+    "id": "cal-poly-recreation-117d",
+    "name": "Men's restroom · Room 117D",
+    "building": "Recreation Center Building (43)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+  },
+  {
+    "id": "cal-poly-recreation-118d",
+    "name": "Women's restroom · Room 118D",
+    "building": "Recreation Center Building (43)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+  },
+  {
+    "id": "cal-poly-recreation-163",
+    "name": "Women's restroom · Room 163",
+    "building": "Recreation Center Building (43)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+  },
+  {
+    "id": "cal-poly-recreation-164",
+    "name": "Men's restroom · Room 164",
+    "building": "Recreation Center Building (43)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+  },
+  {
+    "id": "cal-poly-recreation-174",
+    "name": "Men's restroom · Room 174",
+    "building": "Recreation Center Building (43)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+  },
+  {
+    "id": "cal-poly-spanos-theatre-231",
+    "name": "Men's restroom · Room 231",
+    "building": "Alex and Faye Spanos Theatre (44)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=104"
+  },
+  {
+    "id": "cal-poly-spanos-theatre-233",
+    "name": "Women's restroom · Room 233",
+    "building": "Alex and Faye Spanos Theatre (44)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=104"
+  },
+  {
+    "id": "cal-poly-spanos-stadium-101",
+    "name": "Women's restroom · Room 101",
+    "building": "Alex G. Spanos Stadium (61)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+  },
+  {
+    "id": "cal-poly-spanos-stadium-103",
+    "name": "Men's restroom · Room 103",
+    "building": "Alex G. Spanos Stadium (61)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+  },
+  {
+    "id": "cal-poly-spanos-stadium-105",
+    "name": "Women's restroom · Room 105",
+    "building": "Alex G. Spanos Stadium (61)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+  },
+  {
+    "id": "cal-poly-spanos-stadium-107",
+    "name": "Men's restroom · Room 107",
+    "building": "Alex G. Spanos Stadium (61)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+  },
+  {
+    "id": "cal-poly-spanos-stadium-320",
+    "name": "Men's restroom · Room 320",
+    "building": "Alex G. Spanos Stadium (61)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+  },
+  {
+    "id": "cal-poly-spanos-stadium-321",
+    "name": "Women's restroom · Room 321",
+    "building": "Alex G. Spanos Stadium (61)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+  },
+  {
+    "id": "cal-poly-gallo-100a",
+    "name": "Men's restroom · Floor 1, Room 100A",
+    "building": "E. & J. Gallo Building (156)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20156-0_e.%20%26%20j.%20gallo%20winery%20%26%20family%20building.pdf"
+  },
+  {
+    "id": "cal-poly-gallo-100b",
+    "name": "Women's restroom · Floor 1, Room 100B",
+    "building": "E. & J. Gallo Building (156)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20156-0_e.%20%26%20j.%20gallo%20winery%20%26%20family%20building.pdf"
+  },
+  {
+    "id": "cal-poly-cotchett-2",
+    "name": "Men's restroom · Basement, Room 2",
+    "building": "Cotchett Education Building (2)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=6"
+  },
+  {
+    "id": "cal-poly-cotchett-6",
+    "name": "Women's restroom · Basement, Room 6",
+    "building": "Cotchett Education Building (2)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=6"
+  },
+  {
+    "id": "cal-poly-cotchett-102",
+    "name": "Women's restroom · Ground floor, Room 102",
+    "building": "Cotchett Education Building (2)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=7"
+  },
+  {
+    "id": "cal-poly-cotchett-202",
+    "name": "Men's restroom · Second floor, Room 202",
+    "building": "Cotchett Education Building (2)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=8"
+  },
+  {
+    "id": "cal-poly-cotchett-208",
+    "name": "Women's restroom · Second floor, Room 208",
+    "building": "Cotchett Education Building (2)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=8"
+  },
+  {
+    "id": "cal-poly-architecture-223",
+    "name": "Women's restroom · Floor 2, Room 223",
+    "building": "Architecture & Environmental Design Building (5)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=16"
+  },
+  {
+    "id": "cal-poly-architecture-306",
+    "name": "Men's restroom · Floor 3, Room 306",
+    "building": "Architecture & Environmental Design Building (5)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=17"
+  },
+  {
+    "id": "cal-poly-architecture-315",
+    "name": "Women's restroom · Floor 3, Room 315",
+    "building": "Architecture & Environmental Design Building (5)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=17"
+  },
+  {
+    "id": "cal-poly-fisher-413",
+    "name": "Women's restroom · Floor 4, Room 413",
+    "building": "Clyde P. Fisher Science Hall (33)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=80"
+  },
+  {
+    "id": "cal-poly-fisher-414",
+    "name": "Men's restroom · Floor 4, Room 414",
+    "building": "Clyde P. Fisher Science Hall (33)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=80"
+  },
+  {
+    "id": "cal-poly-erhart-145",
+    "name": "Men's restroom · Room 145",
+    "building": "Alan A. Erhart Agriculture Building (10)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=29"
+  },
+  {
+    "id": "cal-poly-erhart-146",
+    "name": "Women's restroom · Room 146",
+    "building": "Alan A. Erhart Agriculture Building (10)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=29"
+  },
+  {
+    "id": "cal-poly-erhart-248",
+    "name": "Men's restroom · Room 248",
+    "building": "Alan A. Erhart Agriculture Building (10)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=30"
+  },
+  {
+    "id": "cal-poly-erhart-249",
+    "name": "Women's restroom · Room 249",
+    "building": "Alan A. Erhart Agriculture Building (10)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=30"
+  },
+  {
+    "id": "cal-poly-agricultural-sciences-108",
+    "name": "Men's restroom · Room 108",
+    "building": "Agricultural Sciences Building (11)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=31"
+  },
+  {
+    "id": "cal-poly-agricultural-sciences-109",
+    "name": "Women's restroom · Room 109",
+    "building": "Agricultural Sciences Building (11)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=31"
+  },
+  {
+    "id": "cal-poly-agricultural-sciences-238",
+    "name": "Women's restroom · Room 238",
+    "building": "Agricultural Sciences Building (11)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=32"
+  },
+  {
+    "id": "cal-poly-agricultural-sciences-264",
+    "name": "Men's restroom · Room 264",
+    "building": "Agricultural Sciences Building (11)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=32"
+  },
+  {
+    "id": "cal-poly-agricultural-sciences-309",
+    "name": "Women's restroom · Room 309",
+    "building": "Agricultural Sciences Building (11)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=33"
+  },
+  {
+    "id": "cal-poly-agricultural-sciences-310",
+    "name": "Men's restroom · Room 310",
+    "building": "Agricultural Sciences Building (11)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=33"
+  },
+  {
+    "id": "cal-poly-engineering-east-137",
+    "name": "Women's restroom · Room 137",
+    "building": "Engineering East Building (20)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=52"
+  },
+  {
+    "id": "cal-poly-engineering-east-141",
+    "name": "Men's restroom · Room 141",
+    "building": "Engineering East Building (20)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=52"
+  },
+  {
+    "id": "cal-poly-engineering-excellence-212",
+    "name": "Women's restroom · Room 212",
+    "building": "Center for Engineering Excellence (20A)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=52"
+  },
+  {
+    "id": "cal-poly-english-203",
+    "name": "Women's restroom · Room 203",
+    "building": "English Building (22)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=59"
+  },
+  {
+    "id": "cal-poly-english-205",
+    "name": "Men's restroom · Room 205",
+    "building": "English Building (22)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=59"
+  },
+  {
+    "id": "cal-poly-english-304",
+    "name": "Women's restroom · Room 304",
+    "building": "English Building (22)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=60"
+  },
+  {
+    "id": "cal-poly-english-306",
+    "name": "Men's restroom · Room 306",
+    "building": "English Building (22)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=60"
+  },
+  {
+    "id": "cal-poly-faculty-east-114",
+    "name": "Men's restroom · Room 114",
+    "building": "Faculty Offices East Building (25)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=62"
+  },
+  {
+    "id": "cal-poly-faculty-east-118",
+    "name": "Women's restroom · Room 118",
+    "building": "Faculty Offices East Building (25)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=62"
+  },
+  {
+    "id": "cal-poly-faculty-east-217",
+    "name": "Men's restroom · Room 217",
+    "building": "Faculty Offices East Building (25)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=63"
+  },
+  {
+    "id": "cal-poly-faculty-east-220",
+    "name": "Women's restroom · Room 220",
+    "building": "Faculty Offices East Building (25)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=63"
+  },
+  {
+    "id": "cal-poly-faculty-east-317",
+    "name": "Men's restroom · Room 317",
+    "building": "Faculty Offices East Building (25)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=64"
+  },
+  {
+    "id": "cal-poly-faculty-east-322",
+    "name": "Women's restroom · Room 322",
+    "building": "Faculty Offices East Building (25)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=64"
+  },
+  {
+    "id": "cal-poly-math-science-128b",
+    "name": "Women's restroom · Room 128B",
+    "building": "Mathematics and Science Building (38)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89"
+  },
+  {
+    "id": "cal-poly-math-science-130a",
+    "name": "Men's restroom · Room 130A",
+    "building": "Mathematics and Science Building (38)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89"
+  },
+  {
+    "id": "cal-poly-math-science-149",
+    "name": "Women's restroom · Room 149",
+    "building": "Mathematics and Science Building (38)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89"
+  },
+  {
+    "id": "cal-poly-math-science-150",
+    "name": "Men's restroom · Room 150",
+    "building": "Mathematics and Science Building (38)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89"
+  },
+  {
+    "id": "cal-poly-math-science-223a",
+    "name": "Women's restroom · Room 223A",
+    "building": "Mathematics and Science Building (38)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=90"
+  },
+  {
+    "id": "cal-poly-math-science-224a",
+    "name": "Men's restroom · Room 224A",
+    "building": "Mathematics and Science Building (38)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=90"
+  },
+  {
+    "id": "cal-poly-engineering-south-108",
+    "name": "Women's restroom · Room 108",
+    "building": "Engineering South Building (40)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=91"
+  },
+  {
+    "id": "cal-poly-engineering-south-109",
+    "name": "Men's restroom · Room 109",
+    "building": "Engineering South Building (40)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=91"
+  },
+  {
+    "id": "cal-poly-university-union-m103",
+    "name": "Men's restroom · Room M103",
+    "building": "University Union Building (65)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=136"
+  },
+  {
+    "id": "cal-poly-university-union-m106",
+    "name": "Women's restroom · Room M106",
+    "building": "University Union Building (65)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=136"
+  },
+  {
+    "id": "cal-poly-rdc-102",
+    "name": "Women's restroom · Room 102",
+    "building": "Research Development Center Building (4)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=13"
+  },
+  {
+    "id": "cal-poly-dining-104a",
+    "name": "Women's restroom · Room 104A",
+    "building": "Dining Complex Building (19)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51"
+  },
+  {
+    "id": "cal-poly-dining-104b",
+    "name": "Men's restroom · Room 104B",
+    "building": "Dining Complex Building (19)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51"
+  },
+  {
+    "id": "cal-poly-dining-106b",
+    "name": "Men's restroom · Room 106B",
+    "building": "Dining Complex Building (19)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51"
+  },
+  {
+    "id": "cal-poly-dining-106c",
+    "name": "Women's restroom · Room 106C",
+    "building": "Dining Complex Building (19)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51"
+  },
+  {
+    "id": "cal-poly-food-processing-100",
+    "name": "Women's restroom · Room 100",
+    "building": "Food Processing Building (24)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=61"
+  },
+  {
+    "id": "cal-poly-food-processing-101",
+    "name": "Men's restroom · Room 101",
+    "building": "Food Processing Building (24)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=61"
+  },
+  {
+    "id": "cal-poly-graphic-arts-203",
+    "name": "Women's restroom · Room 203",
+    "building": "Graphic Arts Building (26)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=66"
+  },
+  {
+    "id": "cal-poly-graphic-arts-229",
+    "name": "Men's restroom · Room 229",
+    "building": "Graphic Arts Building (26)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=66"
+  },
+  {
+    "id": "cal-poly-dexter-121",
+    "name": "Women's restroom · Room 121",
+    "building": "Walter F. Dexter Building (34)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=81"
+  },
+  {
+    "id": "cal-poly-dexter-122",
+    "name": "Men's restroom · Room 122",
+    "building": "Walter F. Dexter Building (34)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=81"
+  },
+  {
+    "id": "cal-poly-kinesiology-450",
+    "name": "Men's restroom · Room 450",
+    "building": "Kinesiology Building (43A)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=101"
+  },
+  {
+    "id": "cal-poly-kinesiology-459",
+    "name": "Women's restroom · Room 459",
+    "building": "Kinesiology Building (43A)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=101"
+  },
+  {
+    "id": "cal-poly-music-110",
+    "name": "Men's restroom · Room 110",
+    "building": "H.P. Davidson Music Center (45)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=106"
+  },
+  {
+    "id": "cal-poly-music-214",
+    "name": "Women's restroom · Room 214",
+    "building": "H.P. Davidson Music Center (45)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107"
+  },
+  {
+    "id": "cal-poly-music-220",
+    "name": "Men's restroom · Room 220",
+    "building": "H.P. Davidson Music Center (45)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107"
+  },
+  {
+    "id": "cal-poly-music-221",
+    "name": "Women's restroom · Room 221",
+    "building": "H.P. Davidson Music Center (45)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107"
+  },
+  {
+    "id": "cal-poly-natatorium-7d",
+    "name": "Women's restroom · Room 7D",
+    "building": "Old Natatorium Building (46)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109"
+  },
+  {
+    "id": "cal-poly-natatorium-9a",
+    "name": "Men's restroom · Room 9A",
+    "building": "Old Natatorium Building (46)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109"
+  },
+  {
+    "id": "cal-poly-natatorium-9c",
+    "name": "Men's restroom · Room 9C",
+    "building": "Old Natatorium Building (46)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109"
+  },
+  {
+    "id": "cal-poly-science-d33",
+    "name": "Women's restroom · Room D33",
+    "building": "Science Building (52)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=121"
+  },
+  {
+    "id": "cal-poly-science-north-103",
+    "name": "Men's restroom · Room 103",
+    "building": "Science North Building (53)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=122"
+  },
+  {
+    "id": "cal-poly-science-north-112",
+    "name": "Women's restroom · Room 112",
+    "building": "Science North Building (53)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=122"
+  },
+  {
+    "id": "cal-poly-swine-5",
+    "name": "Men's restroom · Room 5",
+    "building": "Swine Unit Building (56)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=126"
+  },
+  {
+    "id": "cal-poly-swine-2a",
+    "name": "Men's restroom · Room 2A",
+    "building": "Swine Unit Building (56)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=126"
+  },
+  {
+    "id": "cal-poly-corporation-101a",
+    "name": "Men's restroom · Room 101A",
+    "building": "Corporation Warehouse Building (82)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=149"
+  },
+  {
+    "id": "cal-poly-corporation-101b",
+    "name": "Women's restroom · Room 101B",
+    "building": "Corporation Warehouse Building (82)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=149"
+  },
+  {
+    "id": "cal-poly-student-services-115",
+    "name": "Women's restroom · Room 115",
+    "building": "Student Services Building (124)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=199"
+  },
+  {
+    "id": "cal-poly-student-services-118",
+    "name": "Men's restroom · Room 118",
+    "building": "Student Services Building (124)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=199"
+  },
+  {
+    "id": "cal-poly-mustang-commons-112",
+    "name": "Women's restroom · Room 112",
+    "building": "Mustang Commons Building (15)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37"
+  },
+  {
+    "id": "cal-poly-mustang-commons-113",
+    "name": "Men's restroom · Room 113",
+    "building": "Mustang Commons Building (15)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37"
+  },
+  {
+    "id": "cal-poly-mustang-commons-133",
+    "name": "Men's restroom · Room 133",
+    "building": "Mustang Commons Building (15)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37"
+  },
+  {
+    "id": "cal-poly-mustang-commons-134",
+    "name": "Women's restroom · Room 134",
+    "building": "Mustang Commons Building (15)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37"
+  },
+  {
+    "id": "cal-poly-crop-science-5",
+    "name": "Men's restroom · Room 5",
+    "building": "Crop Science Building (17)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=40"
+  },
+  {
+    "id": "cal-poly-crop-science-7",
+    "name": "Women's restroom · Room 7",
+    "building": "Crop Science Building (17)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=40"
+  },
+  {
+    "id": "cal-poly-university-police-100c",
+    "name": "Men's restroom · Room 100C",
+    "building": "University Police Building (36)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=88"
+  },
+  {
+    "id": "cal-poly-university-police-100d",
+    "name": "Women's restroom · Room 100D",
+    "building": "University Police Building (36)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=88"
+  },
+  {
+    "id": "cal-poly-mott-105",
+    "name": "Women's restroom · Room 105",
+    "building": "Robert A. Mott Athletics Center (42)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=94"
+  },
+  {
+    "id": "cal-poly-mott-106",
+    "name": "Men's restroom · Room 106",
+    "building": "Robert A. Mott Athletics Center (42)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=94"
+  },
+  {
+    "id": "cal-poly-faculty-north-11h",
+    "name": "Women's restroom · Room 11H",
+    "building": "Faculty Offices North Building (47)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=110"
+  },
+  {
+    "id": "cal-poly-environmental-horticultural-102",
+    "name": "Women's restroom · Room 102",
+    "building": "Environmental Horticultural Science Building (48)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=113"
+  },
+  {
+    "id": "cal-poly-facilities-111e",
+    "name": "Men's restroom · Room 111E",
+    "building": "Facilities Building (70)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=139"
+  },
+  {
+    "id": "cal-poly-fleet-services-105",
+    "name": "Men's restroom · Room 105",
+    "building": "Fleet Services Building (71)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=143"
+  },
+  {
+    "id": "cal-poly-crop-science-lab-100a",
+    "name": "Men's restroom · Room 100A",
+    "building": "Crop Science Lab Building (17J)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2"
+  },
+  {
+    "id": "cal-poly-crop-science-lab-100b",
+    "name": "Women's restroom · Room 100B",
+    "building": "Crop Science Lab Building (17J)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2"
+  },
+  {
+    "id": "cal-poly-sports-complex-restroom-101",
+    "name": "Men's restroom · Room 101",
+    "building": "Sports Complex Restroom (162D)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4"
+  },
+  {
+    "id": "cal-poly-sports-complex-restroom-103",
+    "name": "Women's restroom · Room 103",
+    "building": "Sports Complex Restroom (162D)",
+    "demo": false,
+    "directoryVerified": false,
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4"
   }
 ]
