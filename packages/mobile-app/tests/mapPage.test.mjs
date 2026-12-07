@@ -157,3 +157,25 @@ test("dark mode darkens map tiles and the page background", () => {
   const light = makeMapHtml([], null, null, null, {});
   assert.doesNotMatch(light, /invert\(1\)/);
 });
+
+test("hovering a pin shows its building name, as text, not 'Approximate building pin'", () => {
+  const html = makeMapHtml(
+    [
+      {
+        id: "x",
+        name: "Room 1",
+        building: "Business Building (3)",
+        latitude: null,
+        longitude: null
+      }
+    ],
+    null,
+    null,
+    null
+  );
+  assert.ok(!html.includes("Approximate building pin"));
+  assert.match(
+    html,
+    /tip\.textContent=bathroom\.building;marker\.bindTooltip\(tip/
+  );
+});

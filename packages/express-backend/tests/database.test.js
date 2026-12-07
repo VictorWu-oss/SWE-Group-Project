@@ -106,3 +106,74 @@ for (const driver of ["node", "libsql"]) {
     assert.equal(isUniqueConstraintError(caught), false);
   });
 }
+
+test("seed fills a missing restroom type on verified bathrooms", () => {
+  const database = createDatabase(":memory:");
+  const verified = {
+    id: "v1",
+    name: "Rooms 1, 2, 3",
+    building: "Hall (1)",
+    directoryVerified: true
+  };
+  seedBathrooms(database, [verified]);
+  seedBathrooms(database, [
+    {
+      ...verified,
+      name: "Rooms 1, 2",
+      restroomType: "multi-stall"
+    }
+  ]);
+  const row = database
+    .prepare(
+      "SELECT name, restroom_type FROM bathrooms WHERE id = ?"
+    )
+    .get("v1");
+  assert.deepEqual(
+    { ...row },
+    { name: "Rooms 1, 2", restroom_type: "multi-stall" }
+  );
+});
+
+test("seed never overwrites a restroom type that is already set", () => {
+  const database = createDatabase(":memory:");
+  const verified = {
+    id: "v1",
+    name: "Room 1",
+    building: "Hall (1)",
+    directoryVerified: true,
+    restroomType: "single-stall"
+  };
+  seedBathrooms(database, [verified]);
+  seedBathrooms(database, [
+    {
+      ...verified,
+      name: "Renamed",
+      restroomType: "multi-stall"
+    }
+  ]);
+  const row = database
+    .prepare(
+      "SELECT name, restroom_type FROM bathrooms WHERE id = ?"
+    )
+    .get("v1");
+  assert.deepEqual(
+    { ...row },
+    { name: "Room 1", restroom_type: "single-stall" }
+  );
+});
+
+test("every seeded Cal Poly restroom has a type except Inyo", () => {
+  const seed = require("../data/bathrooms.seed.json");
+  const untyped = seed
+    .filter((bathroom) => !bathroom.restroomType)
+    .map((bathroom) => bathroom.id);
+  assert.deepEqual(untyped, ["cal-poly-inyo"]);
+  for (const bathroom of seed) {
+    if (bathroom.restroomType)
+      assert.ok(
+        ["single-stall", "multi-stall"].includes(
+          bathroom.restroomType
+        )
+      );
+  }
+});

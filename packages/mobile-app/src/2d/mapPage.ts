@@ -315,7 +315,8 @@ bathrooms.forEach((bathroom)=>{
   const active=bathroom.id===selectedId;
   const icon=L.divIcon({className:'',html:'<div class="toilet-pin '+(active?'active':'')+'">&#128701;</div>',iconSize:[38,38],iconAnchor:[19,19]});
   const marker=L.marker([bathroom.mapLatitude,bathroom.mapLongitude],{icon}).addTo(map);
-  if(bathroom.approximatePin){marker.bindTooltip('Approximate building pin',{direction:'top'});}
+  // Hover label: the building name, set as text so names are never read as HTML.
+  const tip=document.createElement('span');tip.textContent=bathroom.building;marker.bindTooltip(tip,{direction:'top'});
   marker.on('click',()=>post({type:'select',id:bathroom.id}));
 });
 if(userLocation&&!navigation){L.marker([userLocation.latitude,userLocation.longitude],{icon:L.divIcon({className:'',html:'<div class="me-pin"></div>',iconSize:[19,19],iconAnchor:[9,9]})}).addTo(map)}
