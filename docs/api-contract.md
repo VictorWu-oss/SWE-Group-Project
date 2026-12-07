@@ -276,7 +276,10 @@ All of these need `Authorization: Bearer <JWT>` unless noted.
 | `GET /auth/me` | Who is signed in | `200 { "user": { "username", "isAdmin" } }`, `401` |
 | `GET /me/reviews` | Your reviews (incl. anonymous), newest first, with `bathroomName` | `200 { "reviews": [...] }`, `401` |
 | `GET /me/reports` | Reports you sent while signed in, with `bathroomName` | `200 { "reports": [...] }`, `401` |
-| `DELETE /auth/account` body `{ "username", "password" }` | Delete your account and reviews (reports stay, unnamed) | `200 { "deleted": true }`, `400` wrong username, `401` wrong password/signed out |
+| `GET /me/favorites` | Your starred bathroom ids, oldest star first | `200 { "favorites": ["id", ...] }`, `401` |
+| `PUT /me/favorites/:bathroomId` | Star a bathroom (starring twice is harmless) | `200 { "favorites": [...] }`, `401`, `404` unknown bathroom |
+| `DELETE /me/favorites/:bathroomId` | Un-star a bathroom | `200 { "favorites": [...] }`, `401` |
+| `DELETE /auth/account` body `{ "username", "password" }` | Delete your account, reviews and favorites (reports stay, unnamed) | `200 { "deleted": true }`, `400` wrong username, `401` wrong password/signed out |
 | `POST /bathrooms/:id/maintenance-reports/:reportId/resolve` | Any signed-in user marks a report resolved | `200 { "report" }` with `status: "resolved"`, `resolvedAt`, `resolvedBy`; `401`; `404` |
 | `DELETE /bathrooms/:id/maintenance-reports/:reportId` | Admin deletes a report | `200 { "deleted": true }`, `401`, `403` not admin, `404` |
 | `DELETE /bathrooms/:id/reviews/:reviewId` | Author **or admin** deletes a review | as above; admins cannot edit others' reviews (`PATCH` → `403`) |

@@ -144,6 +144,14 @@ const BUILDING_LOCATIONS: Record<string, BuildingLocation> = {
     latitude: 35.299518,
     longitude: -120.664135
   },
+  "Robert E. Kennedy Library (35)": {
+    latitude: 35.301804,
+    longitude: -120.663796
+  },
+  "1901 Marketplace (19)": {
+    latitude: 35.299558,
+    longitude: -120.65969
+  },
   "University Union Building (65)": {
     latitude: 35.300053,
     longitude: -120.659212
