@@ -27,9 +27,17 @@ test("newly catalogued buildings resolve to approximate campus locations", () =>
       latitude: null,
       longitude: null
     });
-    assert.ok(location, `Missing building-center location for ${building}`);
-    assert.ok(location.latitude > 35.29 && location.latitude < 35.32);
-    assert.ok(location.longitude > -120.68 && location.longitude < -120.65);
+    assert.ok(
+      location,
+      `Missing building-center location for ${building}`
+    );
+    assert.ok(
+      location.latitude > 35.29 && location.latitude < 35.32
+    );
+    assert.ok(
+      location.longitude > -120.68 &&
+        location.longitude < -120.65
+    );
   }
 });
 

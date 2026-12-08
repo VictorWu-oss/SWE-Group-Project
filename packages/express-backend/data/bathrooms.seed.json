@@ -3199,7 +3199,53 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
-    "restroomType": "multi-stall"
+    "restroomType": "multi-stall",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 111: 1st floor\nRoom 112: 1st floor"
   },
   {
     "id": "cal-poly-pilling-109",
@@ -4320,5 +4366,120 @@
     "demo": false,
     "directoryVerified": false,
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4"
+  },
+  {
+    "id": "cal-poly-kennedy-library",
+    "name": "All-gender restrooms · Rooms 125, 127, 222, 223, 322, 323, 422, 423, 525, 526",
+    "building": "Robert E. Kennedy Library (35)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/Gender_Inclusive_Restroom/FeatureServer/40",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "Cal Poly Facilities (interactive map)",
+    "hours": {
+      "sun": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "mon": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "tue": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "wed": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "thu": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "fri": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ],
+      "sat": [
+        {
+          "open": "00:00",
+          "close": "23:59"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 125: 1st floor; next to Rooms 101M and 129\nRoom 127: 1st floor; next to Rooms 126 and 129\nRoom 222: 2nd floor (go up 1 floor); next to Rooms 221 and 224\nRoom 223: 2nd floor (go up 1 floor); next to Rooms 224 and 221\nRoom 322: 3rd floor (go up 2 floors) (estimated from the room number)\nRoom 323: 3rd floor (go up 2 floors) (estimated from the room number)\nRoom 422: 4th floor (go up 3 floors); next to Room 421\nRoom 423: 4th floor (go up 3 floors); next to Room 421\nRoom 525: 5th floor (go up 4 floors) (estimated from the room number)\nRoom 526: 5th floor (go up 4 floors) (estimated from the room number)\nLevels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours.",
+    "previousIndoorDirections": [
+      "Levels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours."
+    ]
+  },
+  {
+    "id": "cal-poly-1901-marketplace",
+    "name": "All-gender restroom · Room not specified",
+    "building": "1901 Marketplace (19)",
+    "demo": false,
+    "restroomType": "single-stall",
+    "directoryVerified": true,
+    "verificationSource": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/Gender_Inclusive_Restroom/FeatureServer/40",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "Cal Poly Facilities (interactive map)",
+    "hours": {
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles"
   }
 ]

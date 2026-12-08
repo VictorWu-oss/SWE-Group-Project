@@ -318,15 +318,17 @@ export function makeMapHtml(
   const mapBathrooms = bathrooms.flatMap((bathroom) => {
     const buildingLocation = getBathroomMapLocation(bathroom);
     if (!buildingLocation) return [];
-    return [{
-      ...bathroom,
-      mapLatitude: buildingLocation.latitude,
-      mapLongitude: buildingLocation.longitude,
-      approximatePin:
-        bathroom.latitude === null ||
-        bathroom.longitude === null,
-      issues: issueLines(bathroom.openIssues ?? [])
-    }];
+    return [
+      {
+        ...bathroom,
+        mapLatitude: buildingLocation.latitude,
+        mapLongitude: buildingLocation.longitude,
+        approximatePin:
+          bathroom.latitude === null ||
+          bathroom.longitude === null,
+        issues: issueLines(bathroom.openIssues ?? [])
+      }
+    ];
   });
   // Pins with an open issue are drawn last so the red ones sit on top.
   mapBathrooms.sort(
