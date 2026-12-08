@@ -106,9 +106,10 @@ export function BathroomDirectoryDetails({
 }: Props) {
   const { colors } = useTheme();
   const styles = useThemedStyles(createStyles);
-  const insideSteps = bathroom.directoryVerified
-    ? indoorSteps(bathroom)
-    : [];
+  const insideSteps =
+    bathroom.directoryVerified || bathroom.indoorDirections
+      ? indoorSteps(bathroom)
+      : [];
   return (
     <>
       <Text style={styles.directoryStatus}>
@@ -165,6 +166,11 @@ export function BathroomDirectoryDetails({
             Local time: {bathroom.timezone}
           </Text>
         ) : null}
+        {bathroom.buildingHoursInfo ? (
+          <Text style={styles.sectionNote}>
+            {bathroom.buildingHoursInfo}
+          </Text>
+        ) : null}
       </View>
 
       {showDirections ? (
@@ -209,10 +215,9 @@ export function BathroomDirectoryDetails({
             </Text>
           ))}
           <Text style={styles.sectionNote}>
-            From Cal Poly Facilities&apos; building floor plans
-            (2023 space survey; drafts for reference). Floors
-            marked "estimated" come from the room number.
-            Hillside buildings may enter on an upper floor.
+            {bathroom.directoryVerified
+              ? 'From Cal Poly Facilities\' building floor plans (2023 space survey; drafts for reference). Floors marked "estimated" come from the room number. Hillside buildings may enter on an upper floor.'
+              : "Location details come from a historical campus plan. Current signage and access are unverified."}
           </Text>
         </View>
       ) : null}

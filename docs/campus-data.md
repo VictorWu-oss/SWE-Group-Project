@@ -1,5 +1,39 @@
 # Campus bathroom data source
 
+## Building hours research
+
+Cal Poly's [event planning guide](https://policy.calpoly.edu/cap/100/docs/event-planning-resource.pdf#page=20)
+describes general university hours of 7 a.m. to 10 p.m. daily, but calls
+out exceptions and says to verify individual hours. These are not confirmed
+opening times for a particular building or bathroom. Holidays, card access,
+maintenance, and other restrictions can change access.
+
+[ASI's facility hours](https://www.asi.calpoly.edu/facilities/facility-hours/)
+publish regular 2026–27 schedules and special hours for the Recreation Center
+and the first and second floors of the University Union. The app presents
+these as building information, separately from restroom open/closed status.
+The regular schedules have date limits and do not include special hours.
+Consult ASI for current schedules and entry requirements. The guide specifically
+excludes the Performing Arts Center, University Union, Kennedy Library, and
+outdoor locations from general hours; venue-specific access remains unknown
+for other facilities without a confirmed schedule.
+
+For building 36, the [Cal Poly Police contact page](https://afd.calpoly.edu/police/slo/contact)
+lists Public Safety Reception Center hours as Monday–Friday, 8 a.m.–5 p.m.
+Those are reception hours, not confirmed restroom hours. Entries without a
+building-specific schedule display general university hours with an explicit
+warning that the building's hours are unconfirmed and exceptions may apply.
+
+As of December 7, 2026, Cal Poly's [facilities notices](https://afd.calpoly.edu/facilities/about/news/)
+report a first-floor men's and women's restroom renovation in Graphic Arts
+through July 12, 2027. The notice does not identify specific room numbers.
+
+Some unverified restroom entries include location information transcribed from
+Cal Poly's historical building floor plans. Their `floorPlanSource` fields link
+the applicable building plan; `verificationSource` records the separate
+historical room-use source. These notes describe locations shown in an older
+plan and do not verify current restroom signage, access, amenities, or hours.
+
 The mobile map also uses approximate building-center coordinates for buildings
 10, 11, 17, 19, 22, 25, 38, 40, and 53 from OpenStreetMap contributors, via Mapcarta:
 [10](https://mapcarta.com/W45600390),
