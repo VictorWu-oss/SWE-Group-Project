@@ -110,34 +110,23 @@ npm install
 ## Bathroom Data
 
 Bathrooms are listed in `packages/express-backend/data/bathrooms.seed.json`.
-The checked-in list has 59 all-gender restroom entries from Cal Poly
-Facilities' [all-gender restroom map and list](https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf)
-(dated 2024-02-01), plus Kennedy Library (35) and 1901 Marketplace (19) from
-Cal Poly's public [interactive map](https://maps.calpoly.edu/) restroom layer.
-All are marked `directoryVerified: true` with their source. Map pins sit at
-building centers (from Cal Poly's building-footprints layer), not exact
-restroom entrances.
-
-- **Single / multi stall:** every entry is tagged from the source, so the
-  stall filters work. Buildings with both kinds are split into two entries.
-  Inyo (no room listed) and Kennedy Library (both kinds, rooms not broken
-  down by type) stay untyped.
-- **Hours:** published hours where Cal Poly has them: Recreation Center and
-  University Union (ASI hours pages) and Kennedy Library (levels 1–2 open 24
-  hours with a PolyCard). Every other building uses the team default of
-  7 AM – 10 PM daily, since Cal Poly does not publish general building hours.
-  Seeding fills hours and stall types only where none are set, so edits made
-  through the directory API are kept.
-- **Inside the building:** each restroom room's floor, neighboring rooms and
-  nearby stairs/elevator/lobby, read from Cal Poly Facilities'
-  [building floor plans](https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/)
-  (2023 space survey; drafts for reference). Rooms not found on a plan are
-  marked "estimated from the room number". Aero Hangar (4A) and the Center
-  for Engineering Excellence (20A) have no published plan; Architecture (5)
-  still needs its plan re-read. Shown on the place card and at the end of the
-  navigation directions.
-- No ratings or busyness values are seeded. New bathrooms without reports
-  show "No reviews yet."
+The checked-in list has 53 all-gender restroom entries from Cal Poly Facilities'
+[all-gender restroom map and list](https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf)
+(dated 2024-02-01), marked `directoryVerified: true` with that source. Map pins
+sit at building centers, not exact restroom entrances. No ratings, hours, or
+busyness values are seeded. New bathrooms without reports show
+"No reviews yet." Two additional entries describe the men's and women's
+restrooms in the E. & J. Gallo Building from its [floor plan](https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20156-0_e.%20%26%20j.%20gallo%20winery%20%26%20family%20building.pdf).
+Additional men's and women's restroom entries come from Cal Poly Facilities'
+2022 room-use plan book. Its original URL currently returns 404; Cal Poly's
+[building floor-plan directory](https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/)
+has individual building plans, but may not identify the current restroom designation.
+These floor-plan entries have no map coordinates, and their current access
+and signage have not been verified. The floor-plan inventory is incomplete;
+the original all-gender seed also includes two housing buildings.
+The Engineering IV men's and women's entries are building-level placeholders:
+their room numbers are unknown and their existence is reported by
+[Mustang News](https://mustangnews.net/places-to-pee/).
 
 Seed or update the local database from the repository root:
 

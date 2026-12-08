@@ -6,6 +6,60 @@ import {
   parseMapMessage
 } from "../src/2d/mapPage.ts";
 
+test("newly catalogued buildings resolve to approximate campus locations", () => {
+  for (const building of [
+    "Alan A. Erhart Agriculture Building (10)",
+    "Agricultural Sciences Building (11)",
+    "Crop Science Building (17)",
+    "Dining Complex Building (19)",
+    "English Building (22)",
+    "Faculty Offices East Building (25)",
+    "Mathematics and Science Building (38)",
+    "Engineering South Building (40)",
+    "Robert A. Mott Athletics Center (42)",
+    "Science North Building (53)",
+    "Engineering East Building (20)",
+    "Center for Engineering Excellence (20A)",
+    "University Union Building (65)"
+  ]) {
+    const location = getBathroomMapLocation({
+      building,
+      latitude: null,
+      longitude: null
+    });
+    assert.ok(
+      location,
+      `Missing building-center location for ${building}`
+    );
+    assert.ok(
+      location.latitude > 35.29 && location.latitude < 35.32
+    );
+    assert.ok(
+      location.longitude > -120.68 &&
+        location.longitude < -120.65
+    );
+  }
+});
+
+test("bathrooms without a known building location do not get invented map pins", () => {
+  const html = makeMapHtml(
+    [
+      {
+        id: "unmapped-room",
+        name: "Unknown-location restroom",
+        building: "Unknown campus building",
+        latitude: null,
+        longitude: null
+      }
+    ],
+    null,
+    null,
+    null
+  );
+  assert.doesNotMatch(html, /unmapped-room/);
+  assert.doesNotMatch(html, /Unknown-location restroom/);
+});
+
 test("parseMapMessage reads select messages from JSON strings and objects", () => {
   assert.deepEqual(
     parseMapMessage('{"type":"select","id":"b1"}'),

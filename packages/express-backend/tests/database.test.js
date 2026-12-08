@@ -162,10 +162,13 @@ test("seed never overwrites a restroom type that is already set", () => {
   );
 });
 
-test("every seeded Cal Poly restroom has a type except Inyo", () => {
+test("verified seed entries have a valid restroom type when known", () => {
   const seed = require("../data/bathrooms.seed.json");
   const untyped = seed
-    .filter((bathroom) => !bathroom.restroomType)
+    .filter(
+      (bathroom) =>
+        bathroom.directoryVerified && !bathroom.restroomType
+    )
     .map((bathroom) => bathroom.id);
   assert.deepEqual(untyped.sort(), [
     "cal-poly-inyo",
@@ -249,6 +252,8 @@ test("seed adds Kennedy Library and 1901 Marketplace with valid hours", () => {
   ];
   const sevenToTen = [{ open: "07:00", close: "22:00" }];
   for (const bathroom of seed) {
+    // Unverified additions have no confirmed hours; leave them unknown.
+    if (!bathroom.directoryVerified) continue;
     assert.ok(bathroom.hours, `${bathroom.id} has hours`);
     assert.equal(bathroom.timezone, "America/Los_Angeles");
     assert.doesNotThrow(() =>
@@ -352,7 +357,7 @@ test("seed replaces a note only when it is still the old seeded text", () => {
   assert.equal(note(), "Edited.");
 });
 
-test("every seeded bathroom with rooms has floor-plan directions", () => {
+test("verified seeded bathrooms with rooms have floor-plan directions", () => {
   const seed = require("../data/bathrooms.seed.json");
   const admin = seed.find(
     (bathroom) =>
@@ -365,6 +370,7 @@ test("every seeded bathroom with rooms has floor-plan directions", () => {
   const missing = seed
     .filter(
       (bathroom) =>
+        bathroom.directoryVerified &&
         !/not specified/.test(bathroom.name) &&
         !bathroom.indoorDirections
     )

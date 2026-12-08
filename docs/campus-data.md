@@ -1,5 +1,22 @@
 # Campus bathroom data source
 
+The mobile map also uses approximate building-center coordinates for buildings
+10, 11, 17, 19, 22, 25, 38, 40, and 53 from OpenStreetMap contributors, via Mapcarta:
+[10](https://mapcarta.com/W45600390),
+[11](https://mapcarta.com/W45638391),
+[17](https://mapcarta.com/W45600368),
+[19](https://mapcarta.com/W45600394),
+[22](https://mapcarta.com/W45600407),
+[25](https://mapcarta.com/W45637333),
+[38](https://mapcarta.com/W45600389), and
+[40](https://mapcarta.com/W38939878), and
+[53](https://mapcarta.com/W45638393).
+OpenStreetMap data is available under the
+[Open Database License](https://www.openstreetmap.org/copyright). These
+coordinates are approximate building locations, not restroom entrances.
+The approximate location for building 42 comes from
+[Wikipedia's Mott Athletics Center coordinates](https://en.wikipedia.org/wiki/Robert_A._Mott_Athletics_Center).
+
 ## What is available
 
 The official [Cal Poly Interactive Map](https://maps.calpoly.edu/) is a public
