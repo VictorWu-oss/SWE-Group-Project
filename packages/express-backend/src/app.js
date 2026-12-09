@@ -53,14 +53,21 @@ function createApiApp(
     legacyHeaders: false,
     message: { error: message }
   });
-  const authLimiter = rateLimit({
-    ...tooMany(
-      "Too many sign-in attempts. Try again in 15 minutes."
-    ),
-    limit:
-      rateLimits.auth ??
-      (Number(process.env.RATE_LIMIT_AUTH) || 10)
-  });
+  // Sign-in, sign-up and account deletion are not limited by default, so
+  // nobody is locked out after mistyping a password. Set RATE_LIMIT_AUTH
+  // (requests per IP per 15 minutes) to turn a limit back on.
+  const authLimit =
+    rateLimits.auth ??
+    (Number(process.env.RATE_LIMIT_AUTH) || 0);
+  const authLimiter =
+    authLimit > 0
+      ? rateLimit({
+          ...tooMany(
+            "Too many sign-in attempts. Try again in 15 minutes."
+          ),
+          limit: authLimit
+        })
+      : (_request, _response, next) => next();
   const writeLimiter = rateLimit({
     ...tooMany(
       "Too many changes in a short time. Try again in a few minutes."

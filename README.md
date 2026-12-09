@@ -501,10 +501,11 @@ The set is defined in `packages/express-backend/src/db/demoReviews.js`.
 
 ### API protection
 
-- **Rate limits (per IP, 15-minute window):** sign-in, sign-up and account
-  deletion 10 requests; reviews, reports, resolving and deletions 30. Over the
-  limit the API answers `429`. Override with `RATE_LIMIT_AUTH` /
-  `RATE_LIMIT_WRITES` (the end-to-end tests raise them).
+- **Rate limits (per IP, 15-minute window):** reviews, reports, resolving and
+  deletions 30; over the limit the API answers `429`. Sign-in, sign-up and
+  account deletion have **no limit by default**, so mistyped passwords never
+  lock anyone out; set `RATE_LIMIT_AUTH` to a number to turn one on. Override
+  writes with `RATE_LIMIT_WRITES` (the end-to-end tests raise both).
 - **CORS:** browsers may call the API only from the Azure site, the EAS site
   and `http://localhost:*` / `http://127.0.0.1:*`. Add more with
   `ALLOWED_ORIGINS` (comma-separated). Phones and other non-browser clients

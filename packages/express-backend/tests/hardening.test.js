@@ -110,7 +110,7 @@ test("reviews and reports reject blocked language", async () => {
   });
 });
 
-test("sign-in attempts are rate limited per IP", async () => {
+test("sign-in attempts are rate limited when RATE_LIMIT_AUTH is set", async () => {
   await withApi(
     async (apiUrl) => {
       const statuses = [];
@@ -130,6 +130,22 @@ test("sign-in attempts are rate limited per IP", async () => {
     },
     { rateLimits: { auth: 3, writes: 100 } }
   );
+});
+
+test("failed sign-ins never lock anyone out by default", async () => {
+  await withApi(async (apiUrl) => {
+    for (let i = 0; i < 25; i += 1) {
+      const response = await fetch(`${apiUrl}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: "x",
+          password: "wrong-pass"
+        })
+      });
+      assert.equal(response.status, 401);
+    }
+  });
 });
 
 test("writes are rate limited per IP", async () => {
