@@ -369,7 +369,7 @@ test("Kennedy Library and 1901 Marketplace have official building pins", () => {
   );
 });
 
-test("in navigation the route layer sits in front of the tiles in Safari's 3D ordering", () => {
+test("in navigation the map stays out of a 3D context so the route paints over the tiles in WebKit", () => {
   const html = makeMapHtml(
     [],
     { latitude: 35.3, longitude: -120.66 },
@@ -380,11 +380,13 @@ test("in navigation the route layer sits in front of the tiles in Safari's 3D or
     ],
     { navigation: true }
   );
-  // leaflet-rotate keeps tiles in a preserve-3d context, where WebKit orders
-  // layers by depth and ignores z-index; a flat route pane paints under tiles.
+  // leaflet-rotate sets transform-style: preserve-3d inline on the map, rotate
+  // and tile panes. In that context WebKit (every iPhone browser) orders layers
+  // by depth and ignores z-index, so the tiles cover the route. A stylesheet
+  // rule with !important beats those inline styles and keeps layering flat.
   assert.match(
     html,
-    /routePane\.style\.transform='translateZ\(1px\)'/
+    /\.leaflet-pane,\.leaflet-layer,\.leaflet-tile-container\{transform-style:flat!important\}/
   );
   assert.match(html, /routePane\.style\.zIndex=450/);
 });
