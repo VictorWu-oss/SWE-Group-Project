@@ -369,6 +369,7 @@ test("bathroom parsing accepts omitted optional fields but rejects invalid coord
     amenities: null,
     accessibility: null,
     hours: null,
+    buildingHoursInfo: null,
     timezone: null,
     openStatus: "unknown",
     indoorDirections: null,
