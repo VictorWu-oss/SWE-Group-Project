@@ -422,6 +422,7 @@ L.control.zoom({position:'bottomright'}).addTo(map);
 // stays unrotated when the map turns heading-up.
 const routePane=map.createPane('routePane',navigation&&map.getPane('rotatePane')?map.getPane('rotatePane'):undefined);
 routePane.style.zIndex=450;
+${navigation ? "// Tiles sit in a preserve-3d context while navigating, where Safari orders layers by depth\n// and ignores z-index; lift the route 1px so it paints in front of the tiles.\nroutePane.style.transform='translateZ(1px)';" : ""}
 bathrooms.forEach((bathroom)=>{
   const active=bathroom.id===selectedId;
   const icon=L.divIcon({className:'',html:'<div class="toilet-pin'+(bathroom.issues.length?' issue':'')+(active?' active':'')+'">&#128701;</div>',iconSize:[38,38],iconAnchor:[19,19]});
