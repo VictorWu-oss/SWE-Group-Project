@@ -27,9 +27,10 @@ function validationError(message) {
 function featureCountsByBathroom(database, bathroomId = null) {
   const rows = database
     .prepare(
+      // Aliases avoid SQL keywords: Turso returned NULL for "AS no".
       `SELECT bathroom_id, feature,
-         SUM(available) AS yes,
-         SUM(1 - available) AS no
+         SUM(available) AS yes_count,
+         COUNT(*) AS total_count
        FROM feature_reports
        ${bathroomId === null ? "" : "WHERE bathroom_id = ?"}
        GROUP BY bathroom_id, feature`
@@ -38,10 +39,9 @@ function featureCountsByBathroom(database, bathroomId = null) {
   const counts = new Map();
   for (const row of rows) {
     const entry = counts.get(row.bathroom_id) ?? {};
-    entry[row.feature] = {
-      yes: Number(row.yes),
-      no: Number(row.no)
-    };
+    const yes = Number(row.yes_count) || 0;
+    const total = Number(row.total_count) || 0;
+    entry[row.feature] = { yes, no: Math.max(0, total - yes) };
     counts.set(row.bathroom_id, entry);
   }
   return counts;

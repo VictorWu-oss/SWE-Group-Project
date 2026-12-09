@@ -260,6 +260,8 @@ function parseFeatureReports(
     );
   const result: Bathroom["featureReports"] = {};
   for (const [key, tally] of Object.entries(value)) {
+    // Skip a malformed tally instead of failing the whole bathroom list;
+    // it is only a "· N user reports" label.
     if (
       !featureKeys.includes(key as FeatureKey) ||
       !isRecord(tally) ||
@@ -268,9 +270,7 @@ function parseFeatureReports(
       (tally.yes as number) < 0 ||
       (tally.no as number) < 0
     )
-      throw new Error(
-        "Bathroom response has invalid feature reports."
-      );
+      continue;
     result[key as FeatureKey] = {
       yes: tally.yes as number,
       no: tally.no as number
