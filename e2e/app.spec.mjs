@@ -602,3 +602,41 @@ test("baby changing and menstrual product filters find Cal Poly's listed locatio
     page.getByText(/Room 106/).first()
   ).toBeVisible();
 });
+
+test("the filter row has no Hooks or Shelves chips", async ({
+  page
+}) => {
+  await openApp(page);
+  await expect(
+    page.getByText("Menstrual products", { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByText("Hooks", { exact: true })
+  ).toHaveCount(0);
+  await expect(
+    page.getByText("Shelves", { exact: true })
+  ).toHaveCount(0);
+});
+
+test("accessibility filters offer only Wheelchair accessible, from Cal Poly's data", async ({
+  page
+}) => {
+  await openApp(page);
+  for (const removed of [
+    "Grab bars",
+    "Accessible sink",
+    "Step-free route"
+  ])
+    await expect(
+      page.getByText(removed, { exact: true })
+    ).toHaveCount(0);
+  await page
+    .getByText("Wheelchair accessible", { exact: true })
+    .click();
+  await page
+    .getByPlaceholder("Search bathrooms or buildings")
+    .fill("Crandall");
+  await expect(
+    page.getByText(/Room 106/).first()
+  ).toBeVisible();
+});

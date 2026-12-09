@@ -78,29 +78,22 @@ type LocationStatus = LocationState;
 
 const busynessFilters: Exclude<BusynessFilter, "any" | null>[] =
   ["Low", "Medium", "High"];
+// Only wheelchair access has an official per-restroom source (Cal Poly's
+// all-gender restroom map); grab bars, sinks and step-free routes don't.
 const accessibilityFilters: AccessibilityFilter[] = [
-  "wheelchairAccessible",
-  "grabBars",
-  "accessibleSink",
-  "stepFreeRoute"
+  "wheelchairAccessible"
 ];
+// Hooks and shelves aren't offered as filters: nearly every restroom has them.
 const amenityFilters: AmenityFilter[] = [
   "babyChanging",
-  "menstrualProducts",
-  "hooks",
-  "shelves"
+  "menstrualProducts"
 ];
 const filterLabels: Record<string, string> = {
   "single-stall": "Single stall",
   "multi-stall": "Multi-stall",
   wheelchairAccessible: "Wheelchair accessible",
-  grabBars: "Grab bars",
-  accessibleSink: "Accessible sink",
-  stepFreeRoute: "Step-free route",
   babyChanging: "Baby changing",
-  menstrualProducts: "Menstrual products",
-  hooks: "Hooks",
-  shelves: "Shelves"
+  menstrualProducts: "Menstrual products"
 };
 
 function restroomRoomLabel(name: string) {
