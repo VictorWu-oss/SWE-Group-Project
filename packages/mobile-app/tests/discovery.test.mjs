@@ -394,6 +394,29 @@ test("bathroom parsing accepts omitted optional fields but rejects invalid coord
   );
 });
 
+test("a malformed feature tally is skipped instead of failing the bathroom", () => {
+  const fixture = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../docs/fixtures/bathroom-missing-optionals.json",
+        import.meta.url
+      ),
+      "utf8"
+    )
+  );
+  const bathroom = parseBathroom({
+    ...fixture.bathroom,
+    featureReports: {
+      hooks: { yes: 1, no: null },
+      grabBars: { yes: 2, no: 1 },
+      notAFeature: { yes: 1, no: 0 }
+    }
+  });
+  assert.deepEqual(bathroom.featureReports, {
+    grabBars: { yes: 2, no: 1 }
+  });
+});
+
 test("walk label shows distance and walking time once location is known", async () => {
   const { formatWalkLabel } =
     await import("../src/main/discovery.ts");
