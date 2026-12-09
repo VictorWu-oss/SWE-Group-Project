@@ -59,6 +59,7 @@ export type Bathroom = {
     Array<{ open: string; close: string }> | null
   > | null;
   timezone: string | null;
+  buildingHoursInfo?: string | null;
   openStatus: "unknown" | "open" | "closed";
   indoorDirections: string | null;
   // Yes/no tallies from signed-in users, only for features with answers.
@@ -474,6 +475,10 @@ export function parseBathroom(value: unknown): Bathroom {
     amenities: amenities as Bathroom["amenities"],
     accessibility: accessibility as Bathroom["accessibility"],
     hours,
+    buildingHoursInfo: optionalNullableString(
+      value.buildingHoursInfo,
+      "buildingHoursInfo"
+    ),
     timezone,
     openStatus: openStatus as Bathroom["openStatus"],
     indoorDirections,

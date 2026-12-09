@@ -4,6 +4,7 @@ const {
   isValidTimezone,
   validateHours
 } = require("./hours");
+const { buildingHoursInfo } = require("./buildingHours");
 
 const AMENITY_FIELDS = [
   "babyChanging",
@@ -64,6 +65,7 @@ function mapDirectoryBathroom(row, now = new Date()) {
     amenities: parseJson(row.amenities_json),
     accessibility: parseJson(row.accessibility_json),
     hours: parseJson(row.hours_json),
+    buildingHoursInfo: buildingHoursInfo(row.building),
     timezone: row.timezone,
     openStatus: row.directory_verified
       ? getOpenStatus(

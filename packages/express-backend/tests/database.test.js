@@ -2,6 +2,9 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const path = require("node:path");
 const {
+  buildingHoursInfo
+} = require("../src/services/buildingHours");
+const {
   createDatabase,
   isUniqueConstraintError,
   seedBathrooms,
@@ -12,6 +15,41 @@ const defaultPath = path.join(
   __dirname,
   "../data/toilet-tracker.sqlite"
 );
+
+test("bathroom seed entries share the same field format", () => {
+  const entries = require("../data/bathrooms.seed.json");
+  const fields = Object.keys(entries[0]);
+  for (const entry of entries) {
+    assert.deepEqual(Object.keys(entry), fields, entry.id);
+  }
+});
+
+test("building hours distinguish general guidance, published schedules, and unknown venues", () => {
+  assert.match(
+    buildingHoursInfo("Engineering IV Building (192)"),
+    /does not confirm/
+  );
+  assert.match(
+    buildingHoursInfo("Recreation Center Building (43)"),
+    /Saturday–Sunday 8 a.m.–10 p.m./
+  );
+  assert.match(
+    buildingHoursInfo("University Union Building (65)"),
+    /special hours/i
+  );
+  assert.match(
+    buildingHoursInfo("Alex G. Spanos Stadium (61)"),
+    /unconfirmed/
+  );
+  assert.match(
+    buildingHoursInfo("University Police Building (36)"),
+    /8 a.m.–5 p.m./
+  );
+  assert.equal(buildingHoursInfo("Unlisted building"), null);
+  for (const entry of require("../data/bathrooms.seed.json")) {
+    assert.ok(buildingHoursInfo(entry.building), entry.id);
+  }
+});
 
 test("selectDatabaseTarget uses the default local file with no env vars", () => {
   assert.deepEqual(selectDatabaseTarget({}), {
@@ -380,4 +418,33 @@ test("verified seeded bathrooms with rooms have floor-plan directions", () => {
     "cal-poly-aero-hangar-102",
     "cal-poly-cee-209"
   ]);
+});
+
+test("researched floor notes are stored without inventing hours", () => {
+  const seed = require("../data/bathrooms.seed.json");
+  const ids = [
+    "cal-poly-engineering-west-201",
+    "cal-poly-english-203"
+  ];
+  const entries = ids.map((id) =>
+    seed.find((item) => item.id === id)
+  );
+  assert.ok(entries.every(Boolean));
+  assert.match(entries[0].indoorDirections, /^Floor 3 /);
+  assert.match(entries[1].indoorDirections, /^Floor 1 /);
+  assert.ok(entries.every((item) => item.floorPlanSource));
+  const database = createDatabase(":memory:");
+  seedBathrooms(database, entries);
+  const rows = database
+    .prepare(
+      "SELECT id, indoor_directions, hours_json, directory_verified FROM bathrooms ORDER BY id"
+    )
+    .all();
+  assert.equal(rows.length, 2);
+  for (const row of rows) {
+    assert.ok(row.indoor_directions);
+    assert.equal(row.hours_json, null);
+    assert.equal(row.directory_verified, 0);
+  }
+  database.close();
 });
