@@ -390,7 +390,9 @@ The API supports case-insensitive search by bathroom name or building using
 the optional `search` query parameter. The mobile app locally filters the
 loaded directory so list and map results update together.
 Operating hours use bathroom-local IANA timezones and support overnight
-intervals; unknown schedules do not imply open. Community busyness becomes
+intervals; unknown schedules do not imply open. Bathrooms without researched
+hours use the team default of 8 AM – 8 PM daily, and any bathroom with hours
+(verified or default) shows "Expected to be open/closed". Community busyness becomes
 stale after 24 hours and stale values are excluded from busyness filters.
 Maintenance submissions are public reports, not verified or resolved service
 requests.

@@ -289,10 +289,16 @@ test("seed adds Kennedy Library and 1901 Marketplace with valid hours", () => {
     "University Union Building (65)"
   ];
   const sevenToTen = [{ open: "07:00", close: "22:00" }];
+  const eightToEight = [{ open: "08:00", close: "20:00" }];
   for (const bathroom of seed) {
-    // Unverified additions have no confirmed hours; leave them unknown.
-    if (!bathroom.directoryVerified) continue;
     assert.ok(bathroom.hours, `${bathroom.id} has hours`);
+    // Additions without researched hours use the team default, 8 AM – 8 PM daily.
+    if (!bathroom.directoryVerified) {
+      assert.equal(bathroom.timezone, "America/Los_Angeles");
+      for (const day of Object.values(bathroom.hours))
+        assert.deepEqual(day, eightToEight, bathroom.id);
+      continue;
+    }
     assert.equal(bathroom.timezone, "America/Los_Angeles");
     assert.doesNotThrow(() =>
       validateHours(bathroom.hours, bathroom.timezone)
@@ -420,7 +426,7 @@ test("verified seeded bathrooms with rooms have floor-plan directions", () => {
   ]);
 });
 
-test("researched floor notes are stored without inventing hours", () => {
+test("researched floor notes are stored with the 8 AM – 8 PM default hours", () => {
   const seed = require("../data/bathrooms.seed.json");
   const ids = [
     "cal-poly-engineering-west-201",
@@ -443,7 +449,12 @@ test("researched floor notes are stored without inventing hours", () => {
   assert.equal(rows.length, 2);
   for (const row of rows) {
     assert.ok(row.indoor_directions);
-    assert.equal(row.hours_json, null);
+    assert.equal(
+      JSON.parse(row.hours_json).mon[0].open +
+        "–" +
+        JSON.parse(row.hours_json).mon[0].close,
+      "08:00–20:00"
+    );
     assert.equal(row.directory_verified, 0);
   }
   database.close();

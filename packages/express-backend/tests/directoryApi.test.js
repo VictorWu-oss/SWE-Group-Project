@@ -459,3 +459,45 @@ test("migration allows unknown coordinates while preserving bathroom-linked revi
     database.close();
   }
 });
+
+test("an unverified bathroom with hours still reports open or closed", async () => {
+  const database = createDatabase(":memory:");
+  const day = [{ open: "08:00", close: "20:00" }];
+  seedBathrooms(database, [
+    {
+      id: "u1",
+      name: "Room 203",
+      building: "English Building (22)",
+      directoryVerified: false,
+      hours: {
+        sun: day,
+        mon: day,
+        tue: day,
+        wed: day,
+        thu: day,
+        fri: day,
+        sat: day
+      },
+      timezone: "America/Los_Angeles"
+    }
+  ]);
+  const {
+    getBathroomSummary
+  } = require("../src/services/reviewService");
+  // Wednesday 2026-12-09, noon and 9 PM in San Luis Obispo.
+  const noon = getBathroomSummary(
+    database,
+    "u1",
+    "",
+    new Date("2026-12-09T20:00:00Z")
+  );
+  const night = getBathroomSummary(
+    database,
+    "u1",
+    "",
+    new Date("2026-12-10T05:00:00Z")
+  );
+  assert.equal(noon.openStatus, "open");
+  assert.equal(night.openStatus, "closed");
+  database.close();
+});

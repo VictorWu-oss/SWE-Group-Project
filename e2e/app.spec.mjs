@@ -543,3 +543,23 @@ test("the place card gives each room's floor and neighbors from Cal Poly floor p
     )
   ).toBeVisible();
 });
+
+test("bathrooms without researched hours show the 8 AM – 8 PM default", async ({
+  page
+}) => {
+  await openApp(page);
+  await page
+    .getByPlaceholder("Search bathrooms or buildings")
+    .fill("English");
+  await page
+    .getByLabel(/^Open .*English Building \(22\)/)
+    .first()
+    .click();
+  await expect(
+    page.getByText("Monday: 8 AM – 8 PM")
+  ).toBeVisible();
+  await expect(
+    page.getByText(/^Expected to be (open|closed)$/)
+  ).toBeVisible();
+  await expect(page.getByText("Hours unknown")).toHaveCount(0);
+});
