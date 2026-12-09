@@ -617,3 +617,26 @@ test("the filter row has no Hooks or Shelves chips", async ({
     page.getByText("Shelves", { exact: true })
   ).toHaveCount(0);
 });
+
+test("accessibility filters offer only Wheelchair accessible, from Cal Poly's data", async ({
+  page
+}) => {
+  await openApp(page);
+  for (const removed of [
+    "Grab bars",
+    "Accessible sink",
+    "Step-free route"
+  ])
+    await expect(
+      page.getByText(removed, { exact: true })
+    ).toHaveCount(0);
+  await page
+    .getByText("Wheelchair accessible", { exact: true })
+    .click();
+  await page
+    .getByPlaceholder("Search bathrooms or buildings")
+    .fill("Crandall");
+  await expect(
+    page.getByText(/Room 106/).first()
+  ).toBeVisible();
+});

@@ -379,14 +379,39 @@ function seedBathrooms(
   WHERE id = ? AND hours_json IS NULL
   `);
 
-  // Amenities from official lists fill unknown (null) fields only, so a
-  // value someone reported or an editor set is never overwritten.
-  const readAmenities = database.prepare(
-    "SELECT amenities_json FROM bathrooms WHERE id = ?"
-  );
-  const writeAmenities = database.prepare(
-    "UPDATE bathrooms SET amenities_json = ? WHERE id = ?"
-  );
+  // Amenities and accessibility from official lists fill unknown (null)
+  // fields only, so a value someone reported or an editor set is never
+  // overwritten.
+  const officialFields = [
+    {
+      key: "amenities",
+      column: "amenities_json",
+      fields: [
+        "babyChanging",
+        "menstrualProducts",
+        "hooks",
+        "shelves"
+      ]
+    },
+    {
+      key: "accessibility",
+      column: "accessibility_json",
+      fields: [
+        "wheelchairAccessible",
+        "grabBars",
+        "accessibleSink",
+        "stepFreeRoute"
+      ]
+    }
+  ].map((group) => ({
+    ...group,
+    read: database.prepare(
+      `SELECT ${group.column} AS value FROM bathrooms WHERE id = ?`
+    ),
+    write: database.prepare(
+      `UPDATE bathrooms SET ${group.column} = ? WHERE id = ?`
+    )
+  }));
 
   for (const bathroom of seedData) {
     if (bathroom.indoorDirections) {
@@ -428,24 +453,19 @@ function seedBathrooms(
       bathroom.timezone || null,
       bathroom.indoorDirections || null
     );
-    if (bathroom.amenities) {
-      const row = readAmenities.get(bathroom.id);
+    for (const group of officialFields) {
+      const official = bathroom[group.key];
+      if (!official) continue;
+      const row = group.read.get(bathroom.id);
       const current =
-        row && row.amenities_json
-          ? JSON.parse(row.amenities_json)
-          : {};
+        row && row.value ? JSON.parse(row.value) : {};
       const merged = {};
-      for (const field of [
-        "babyChanging",
-        "menstrualProducts",
-        "hooks",
-        "shelves"
-      ])
+      for (const field of group.fields)
         merged[field] =
           current[field] === true || current[field] === false
             ? current[field]
-            : (bathroom.amenities[field] ?? null);
-      writeAmenities.run(JSON.stringify(merged), bathroom.id);
+            : (official[field] ?? null);
+      group.write.run(JSON.stringify(merged), bathroom.id);
     }
   }
 }

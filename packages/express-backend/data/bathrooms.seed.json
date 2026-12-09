@@ -57,7 +57,8 @@
     "indoorDirections": "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs\nRoom 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cotchett-119-128",
@@ -117,7 +118,8 @@
     "indoorDirections": "Room 119: 1st floor (estimated from the room number)\nRoom 128: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-business-115-116",
@@ -177,7 +179,8 @@
     "indoorDirections": "Room 115: 1st floor; next to Rooms 117 and 114; near the elevator\nRoom 116: 1st floor; next to Rooms 117 and 117A; near the elevator and stairs",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-rdc-101",
@@ -237,7 +240,8 @@
     "indoorDirections": "Room 101: 1st floor; next to Room 100",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-aero-hangar-102",
@@ -297,7 +301,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-architecture-208-227-405",
@@ -357,7 +362,10 @@
     "indoorDirections": "Room 208: 2nd floor (go up 1 floor) (estimated from the room number)\nRoom 227: 2nd floor (go up 1 floor) (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-architecture-405",
@@ -417,7 +425,10 @@
     "indoorDirections": "Room 405: 4th floor (go up 3 floors) (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-atl-12-13",
@@ -477,7 +488,8 @@
     "indoorDirections": "Room 12: 1st floor; next to Rooms 11 and 14\nRoom 13: 1st floor; next to Rooms 14 and 11",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-bioresource-06b",
@@ -537,7 +549,8 @@
     "indoorDirections": "Room 06B",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-farm-shop-7-8",
@@ -597,7 +610,10 @@
     "indoorDirections": "Room 7: next to Rooms 8 and 2B",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-farm-shop-8",
@@ -657,7 +673,10 @@
     "indoorDirections": "Room 8: next to Rooms 7 and 2B",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-engineering-130-131",
@@ -717,7 +736,8 @@
     "indoorDirections": "Room 130: 1st floor; next to Rooms 128A and 128B; near the stairs\nRoom 131: 1st floor; next to Rooms 128B and 124A",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-pilling-220-225",
@@ -777,7 +797,8 @@
     "indoorDirections": "Room 220: 2nd floor (go up 1 floor); next to Rooms 219 and 221\nRoom 225: 2nd floor (go up 1 floor); next to Rooms 226 and 223",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-beef-unit-101-102",
@@ -837,7 +858,8 @@
     "indoorDirections": "Room 101: 1st floor; next to Room 107A\nRoom 102: 1st floor; next to Rooms 102A and 103A",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-dairy-science-103-104",
@@ -897,7 +919,8 @@
     "indoorDirections": "Room 103: 1st floor\nRoom 104: 1st floor; next to Room 105; near the lobby",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-east-125",
@@ -957,7 +980,8 @@
     "indoorDirections": "Room 125: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cee-209",
@@ -1017,7 +1041,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-136f",
@@ -1077,7 +1102,8 @@
     "indoorDirections": "Room 136F: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-food-processing-115",
@@ -1137,7 +1163,8 @@
     "indoorDirections": "Room 115: 1st floor; next to Rooms 115C and 115F",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-graphic-arts-117-119-210a",
@@ -1197,7 +1224,8 @@
     "indoorDirections": "Room 117: 1st floor; next to Room 116\nRoom 119: 1st floor; next to Room 118; near the elevator",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-graphic-arts-210a",
@@ -1257,7 +1285,8 @@
     "indoorDirections": "Room 210A: 2nd floor (go up 1 floor) (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-health-center-174-175-185-186",
@@ -1317,7 +1346,10 @@
     "indoorDirections": "Room 174: main level; next to Rooms 177 and 176; near the lobby\nRoom 175: main level; next to Rooms 176 and 177; near the lobby\nRoom 185: main level; next to Rooms 182 and 181; near the stairs\nRoom 186: main level; next to Rooms 187 and 181; near the stairs",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": false
+    }
   },
   {
     "id": "cal-poly-fisher-234",
@@ -1377,7 +1409,8 @@
     "indoorDirections": "Room 234: 2nd floor (go up 1 floor); next to Rooms 233 and 234A",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-dexter-136-139",
@@ -1437,7 +1470,8 @@
     "indoorDirections": "Room 136: 1st floor; next to Rooms 137 and 137A; near the elevator and stairs\nRoom 139: 1st floor; next to Rooms 140 and 138; near the elevator and stairs",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-brown-215-216",
@@ -1497,7 +1531,8 @@
     "indoorDirections": "Room 215: 2nd floor (go up 1 floor); next to Rooms 214 and 250A; near the elevator\nRoom 216: 2nd floor (go up 1 floor); next to Rooms 250A and 214; near the elevator",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-112-173",
@@ -1557,7 +1592,10 @@
     "indoorDirections": "Room 112: 1st floor; next to Rooms 104 and 105; near the elevator\nRoom 173: 1st floor; next to Rooms 174 and 172",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-kinesiology-250a-250d",
@@ -1617,7 +1655,10 @@
     "indoorDirections": "Room 250A: 2nd floor (go up 1 floor); next to Rooms 250B and 251\nRoom 250D: 2nd floor (go up 1 floor)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-music-109",
@@ -1677,7 +1718,8 @@
     "indoorDirections": "Room 109: 1st floor; next to Rooms 108A and 110",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-natatorium-13b-100b",
@@ -1737,7 +1779,10 @@
     "indoorDirections": "Room 13B: next to Rooms 13C and 13A\nRoom 100B: 1st floor (estimated from the room number); next to Room 100A",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": false
+    }
   },
   {
     "id": "cal-poly-faculty-north-11j-21h-23r-25j-26j-34j",
@@ -1797,7 +1842,10 @@
     "indoorDirections": "Room 11J: 1st floor; next to Rooms 11G and 11H\nRoom 21H: 2nd floor (go up 1 floor); next to Rooms 21J and 21K\nRoom 23R: 2nd floor (go up 1 floor); next to Rooms 23J and 23T\nRoom 25J: 2nd floor (go up 1 floor); next to Room 22A; near the elevator\nRoom 26J: 2nd floor (go up 1 floor); next to Rooms 26K and 26L\nRoom 34J: 3rd floor (go up 2 floors); next to Rooms 34K and 34L",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-ehs-103",
@@ -1857,7 +1905,8 @@
     "indoorDirections": "Room 103: 1st floor (estimated from the room number); next to Rooms 102 and 101C",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-bishop-8",
@@ -1917,7 +1966,8 @@
     "indoorDirections": "Room 8",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-rose-float-102",
@@ -1977,7 +2027,8 @@
     "indoorDirections": "Room 102: 1st floor (estimated from the room number); next to Room 103",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-science-d32",
@@ -2037,7 +2088,8 @@
     "indoorDirections": "Room D32: next to Rooms D32B and D32A; near the elevator",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-swine-3",
@@ -2097,7 +2149,8 @@
     "indoorDirections": "Room 3: next to Room 1",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-veterinary-106-109",
@@ -2157,7 +2210,8 @@
     "indoorDirections": "Room 106: 1st floor (estimated from the room number)\nRoom 109: 1st floor (estimated from the room number); next to Rooms 110C and 110B",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-crandall-106",
@@ -2219,6 +2273,9 @@
     "previousIndoorDirections": [],
     "amenities": {
       "menstrualProducts": true
+    },
+    "accessibility": {
+      "wheelchairAccessible": true
     }
   },
   {
@@ -2279,7 +2336,8 @@
     "indoorDirections": "Room 108: 1st floor; next to Rooms 111 and 110; near the elevator and stairs\nRoom 109: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-facilities-101-102",
@@ -2343,6 +2401,9 @@
     ],
     "amenities": {
       "menstrualProducts": true
+    },
+    "accessibility": {
+      "wheelchairAccessible": true
     }
   },
   {
@@ -2403,7 +2464,8 @@
     "indoorDirections": "Room 107C: 1st floor; next to Rooms 107D and 107B",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-eucalyptus-102",
@@ -2463,7 +2525,8 @@
     "indoorDirections": "Room 102: 1st floor",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-library-service-108a-108b",
@@ -2523,7 +2586,8 @@
     "indoorDirections": "Room 108A: 1st floor (estimated from the room number); next to Room 109A\nRoom 108B: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-corporation-105",
@@ -2583,7 +2647,8 @@
     "indoorDirections": "Room 105: 1st floor",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-chase-107-210",
@@ -2643,7 +2708,8 @@
     "indoorDirections": "Room 107: 1st floor; next to Room 106\nRoom 210: 2nd floor (go up 1 floor); next to Rooms 210B and 211B; near the stairs",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-jespersen-104-207",
@@ -2703,7 +2769,8 @@
     "indoorDirections": "Room 104: 1st floor; next to Rooms 105 and 106; near the lobby\nRoom 207: 2nd floor (go up 1 floor); next to Rooms 210A and 209",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-student-services-221",
@@ -2763,7 +2830,8 @@
     "indoorDirections": "Room 221: 2nd floor (go up 1 floor); next to Rooms 220 and 223A",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-animal-nutrition-101-102",
@@ -2823,7 +2891,8 @@
     "indoorDirections": "Room 101: 1st floor; next to Rooms 103 and 104\nRoom 102: 1st floor; next to Rooms 103 and 112",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-gallo-119",
@@ -2883,7 +2952,8 @@
     "indoorDirections": "Room 119: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-lohr-winery-107-108",
@@ -2943,7 +3013,8 @@
     "indoorDirections": "Room 107: 1st floor; next to Rooms 106 and 105\nRoom 108: 1st floor",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-aliso-31-32",
@@ -3005,6 +3076,9 @@
     "previousIndoorDirections": [],
     "amenities": {
       "menstrualProducts": true
+    },
+    "accessibility": {
+      "wheelchairAccessible": true
     }
   },
   {
@@ -3067,7 +3141,8 @@
     "previousIndoorDirections": [],
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-baker-103-104-201",
@@ -3127,7 +3202,10 @@
     "indoorDirections": "Room 103: 1st floor (estimated from the room number)\nRoom 104: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-baker-201",
@@ -3187,7 +3265,8 @@
     "indoorDirections": "Room 201: 2nd floor (go up 1 floor); next to Rooms 260 and 201A",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-frost-108-109",
@@ -3247,7 +3326,8 @@
     "indoorDirections": "Room 108: 1st floor; next to Room 107\nRoom 109: 1st floor; next to Room 110",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-construction-a109-a212-a312",
@@ -3307,7 +3387,10 @@
     "indoorDirections": "Room A109: 1st floor; next to Rooms A110 and A108\nRoom A212: 2nd floor (go up 1 floor); next to Rooms A213 and A211\nRoom A312: 3rd floor (go up 2 floors); next to Rooms A313 and A311",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-engineering-iv-216-217-316-317",
@@ -3367,7 +3450,10 @@
     "indoorDirections": "Room 216: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 217: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 316: 3rd floor (go up 2 floors); next to Rooms 316A and 319; near the elevator\nRoom 317: 3rd floor (go up 2 floors); next to Rooms 319 and 316A; near the elevator",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": {
+      "wheelchairAccessible": true
+    }
   },
   {
     "id": "cal-poly-engineering-iv-111-112",
@@ -3427,7 +3513,8 @@
     "indoorDirections": "Room 111: 1st floor\nRoom 112: 1st floor",
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-pilling-109",
@@ -3487,7 +3574,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-pilling-110",
@@ -3547,7 +3635,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-pilling-241",
@@ -3607,7 +3696,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-pilling-243",
@@ -3667,7 +3757,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-3",
@@ -3727,7 +3818,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-4",
@@ -3787,7 +3879,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-112",
@@ -3847,7 +3940,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-115",
@@ -3907,7 +4001,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-201",
@@ -3967,7 +4062,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-202",
@@ -4027,7 +4123,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-216",
@@ -4087,7 +4184,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-west-218",
@@ -4147,7 +4245,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-business-210",
@@ -4207,7 +4306,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-business-211",
@@ -4267,7 +4367,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-business-309",
@@ -4327,7 +4428,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-business-310",
@@ -4387,7 +4489,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-business-427",
@@ -4447,7 +4550,8 @@
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-business-428",
@@ -4507,7 +4611,8 @@
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-iv-mens-room-unspecified",
@@ -4567,7 +4672,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-iv-womens-room-unspecified",
@@ -4627,7 +4733,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-administration-302",
@@ -4687,7 +4794,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20001-0_Administration.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-administration-304",
@@ -4747,7 +4855,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20001-0_Administration.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-103",
@@ -4807,7 +4916,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-117a",
@@ -4867,7 +4977,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-117b",
@@ -4927,7 +5038,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-120a",
@@ -4987,7 +5099,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-120b",
@@ -5047,7 +5160,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-125",
@@ -5107,7 +5221,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-126",
@@ -5167,7 +5282,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-132",
@@ -5227,7 +5343,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-133",
@@ -5287,7 +5404,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cohan-134",
@@ -5347,7 +5465,8 @@
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-103",
@@ -5407,7 +5526,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-104",
@@ -5467,7 +5587,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-108e",
@@ -5527,7 +5648,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-117d",
@@ -5587,7 +5709,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-118d",
@@ -5647,7 +5770,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-163",
@@ -5707,7 +5831,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-164",
@@ -5767,7 +5892,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-recreation-174",
@@ -5827,7 +5953,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-spanos-theatre-231",
@@ -5887,7 +6014,8 @@
     "indoorDirections": "Main level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20044-0_alex%20and%20fay%20spanos%20theatre.pdf#page=2",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-spanos-theatre-233",
@@ -5947,7 +6075,8 @@
     "indoorDirections": "Main level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20044-0_alex%20and%20fay%20spanos%20theatre.pdf#page=2",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-spanos-stadium-101",
@@ -6007,7 +6136,8 @@
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-spanos-stadium-103",
@@ -6067,7 +6197,8 @@
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-spanos-stadium-105",
@@ -6127,7 +6258,8 @@
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-spanos-stadium-107",
@@ -6187,7 +6319,8 @@
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-spanos-stadium-320",
@@ -6247,7 +6380,8 @@
     "indoorDirections": "Suite level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-spanos-stadium-321",
@@ -6307,7 +6441,8 @@
     "indoorDirections": "Suite level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-gallo-100a",
@@ -6367,7 +6502,8 @@
     "indoorDirections": "Floor 1 according to the floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20156-0_E.%20%26%20J.%20Gallo%20Winery%20%26%20Family%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-gallo-100b",
@@ -6427,7 +6563,8 @@
     "indoorDirections": "Floor 1 according to the floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20156-0_E.%20%26%20J.%20Gallo%20Winery%20%26%20Family%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cotchett-2",
@@ -6487,7 +6624,8 @@
     "indoorDirections": "Basement according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cotchett-6",
@@ -6547,7 +6685,8 @@
     "indoorDirections": "Basement according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cotchett-102",
@@ -6607,7 +6746,8 @@
     "indoorDirections": "Ground floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cotchett-202",
@@ -6667,7 +6807,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-cotchett-208",
@@ -6727,7 +6868,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-architecture-223",
@@ -6787,7 +6929,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-architecture-306",
@@ -6847,7 +6990,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-architecture-315",
@@ -6907,7 +7051,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-fisher-413",
@@ -6967,7 +7112,8 @@
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20033-0_Clyde%20P.%20Fisher%20Science.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-fisher-414",
@@ -7027,7 +7173,8 @@
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20033-0_Clyde%20P.%20Fisher%20Science.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-erhart-145",
@@ -7087,7 +7234,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-erhart-146",
@@ -7147,7 +7295,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-erhart-248",
@@ -7207,7 +7356,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-erhart-249",
@@ -7267,7 +7417,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-agricultural-sciences-108",
@@ -7327,7 +7478,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-agricultural-sciences-109",
@@ -7387,7 +7539,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-agricultural-sciences-238",
@@ -7447,7 +7600,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-agricultural-sciences-264",
@@ -7507,7 +7661,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-agricultural-sciences-309",
@@ -7567,7 +7722,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-agricultural-sciences-310",
@@ -7627,7 +7783,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-east-137",
@@ -7687,7 +7844,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20020-0_Engineering%20East.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-east-141",
@@ -7747,7 +7905,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20020-0_Engineering%20East.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-excellence-212",
@@ -7807,7 +7966,8 @@
     "indoorDirections": "Floor 1 according to the campus HVAC floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/hvac/m0200.pdf#page=4",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-english-203",
@@ -7867,7 +8027,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-english-205",
@@ -7927,7 +8088,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-english-304",
@@ -7987,7 +8149,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-english-306",
@@ -8047,7 +8210,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-faculty-east-114",
@@ -8107,7 +8271,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-faculty-east-118",
@@ -8167,7 +8332,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-faculty-east-217",
@@ -8227,7 +8393,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-faculty-east-220",
@@ -8287,7 +8454,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-faculty-east-317",
@@ -8347,7 +8515,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-faculty-east-322",
@@ -8407,7 +8576,8 @@
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-math-science-128b",
@@ -8467,7 +8637,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-math-science-130a",
@@ -8527,7 +8698,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-math-science-149",
@@ -8587,7 +8759,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-math-science-150",
@@ -8647,7 +8820,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-math-science-223a",
@@ -8707,7 +8881,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-math-science-224a",
@@ -8767,7 +8942,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-south-108",
@@ -8827,7 +9003,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20040-0_Engineering%20South.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-engineering-south-109",
@@ -8887,7 +9064,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20040-0_Engineering%20South.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-university-union-m103",
@@ -8947,7 +9125,8 @@
     "indoorDirections": "Bookstore mezzanine according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20065-0_Julian%20A.%20McPhee%20University%20Union.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-university-union-m106",
@@ -9007,7 +9186,8 @@
     "indoorDirections": "Bookstore mezzanine according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20065-0_Julian%20A.%20McPhee%20University%20Union.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-rdc-102",
@@ -9067,7 +9247,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20004-0_Research%20Development%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-dining-104a",
@@ -9127,7 +9308,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-dining-104b",
@@ -9187,7 +9369,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-dining-106b",
@@ -9247,7 +9430,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-dining-106c",
@@ -9307,7 +9491,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-food-processing-100",
@@ -9367,7 +9552,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20024-0_Food%20Processing.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-food-processing-101",
@@ -9427,7 +9613,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20024-0_Food%20Processing.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-graphic-arts-203",
@@ -9487,7 +9674,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20026-0_Graphic%20Arts.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-graphic-arts-229",
@@ -9547,7 +9735,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20026-0_Graphic%20Arts.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-dexter-121",
@@ -9607,7 +9796,8 @@
     "indoorDirections": "Floor 1 or mezzanine in the 2023 floor plan; the specific level is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20034-0_walter%20f.%20dexter%20building_cat.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-dexter-122",
@@ -9667,7 +9857,8 @@
     "indoorDirections": "Floor 1 or mezzanine in the 2023 floor plan; the specific level is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20034-0_walter%20f.%20dexter%20building_cat.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-kinesiology-450",
@@ -9727,7 +9918,8 @@
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-A_Kinesiology.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-kinesiology-459",
@@ -9787,7 +9979,8 @@
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-A_Kinesiology.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-music-110",
@@ -9847,7 +10040,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-music-214",
@@ -9907,7 +10101,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-music-220",
@@ -9967,7 +10162,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-music-221",
@@ -10027,7 +10223,8 @@
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-natatorium-7d",
@@ -10087,7 +10284,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-natatorium-9a",
@@ -10147,7 +10345,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-natatorium-9c",
@@ -10207,7 +10406,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-science-d33",
@@ -10267,7 +10467,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-science-north-103",
@@ -10327,7 +10528,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20053-0_Science%20North.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-science-north-112",
@@ -10387,7 +10589,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20053-0_Science%20North.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-swine-5",
@@ -10447,7 +10650,8 @@
     "indoorDirections": "Near Room 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20056-0_swine%20unit_div.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-swine-2a",
@@ -10507,7 +10711,8 @@
     "indoorDirections": "Near the student bedroom according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20056-0_swine%20unit_div.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-corporation-101a",
@@ -10567,7 +10772,8 @@
     "indoorDirections": "Floor 1 or 2 in the 2022 floor plan; the specific floor is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20082-0_Corporation%20Warehouse.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-corporation-101b",
@@ -10627,7 +10833,8 @@
     "indoorDirections": "Floor 1 or 2 in the 2022 floor plan; the specific floor is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20082-0_Corporation%20Warehouse.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-student-services-115",
@@ -10687,7 +10894,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20124-0_Student%20Services.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-student-services-118",
@@ -10747,7 +10955,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20124-0_Student%20Services.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-mustang-commons-112",
@@ -10807,7 +11016,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-mustang-commons-113",
@@ -10867,7 +11077,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-mustang-commons-133",
@@ -10927,7 +11138,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-mustang-commons-134",
@@ -10987,7 +11199,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-crop-science-5",
@@ -11047,7 +11260,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20017-0_Crops%20Unit.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-crop-science-7",
@@ -11107,7 +11321,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20017-0_Crops%20Unit.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-university-police-100c",
@@ -11167,7 +11382,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20036-0_University%20Police%20-%20Public%20Areas.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-university-police-100d",
@@ -11227,7 +11443,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20036-0_University%20Police%20-%20Public%20Areas.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-mott-105",
@@ -11287,7 +11504,8 @@
     "indoorDirections": "Main floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20042-0_Robert%20A.%20Mott%20Athletics%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-mott-106",
@@ -11347,7 +11565,8 @@
     "indoorDirections": "Main floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20042-0_Robert%20A.%20Mott%20Athletics%20Center.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-faculty-north-11h",
@@ -11407,7 +11626,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20047-0_faculty%20offices%20north.pdf#page=1",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-environmental-horticultural-102",
@@ -11467,7 +11687,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-facilities-111e",
@@ -11527,7 +11748,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20070-0_Facilities.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-fleet-services-105",
@@ -11587,7 +11809,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20071-0_Fleet%20Services.pdf",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-crop-science-lab-100a",
@@ -11647,7 +11870,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-crop-science-lab-100b",
@@ -11707,7 +11931,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-sports-complex-restroom-101",
@@ -11767,7 +11992,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-sports-complex-restroom-103",
@@ -11827,7 +12053,8 @@
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-kennedy-library",
@@ -11889,7 +12116,8 @@
     "previousIndoorDirections": [
       "Levels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours."
     ],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-1901-marketplace",
@@ -11949,7 +12177,8 @@
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": [],
-    "amenities": null
+    "amenities": null,
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-university-union-211b",
@@ -12011,7 +12240,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-fisher-233a",
@@ -12063,7 +12293,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-business-334",
@@ -12115,7 +12346,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-pilling-241b",
@@ -12167,7 +12399,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-aliso-013",
@@ -12219,7 +12452,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-kennedy-126",
@@ -12271,7 +12505,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-frost-425",
@@ -12323,7 +12558,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-crandall-101c",
@@ -12375,7 +12611,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-administration-200a",
@@ -12427,7 +12664,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-lactation-mustang-business-park-285",
@@ -12479,7 +12717,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "babyChanging": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-university-union-115",
@@ -12541,7 +12780,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-food-pantry-health-center-10",
@@ -12603,7 +12843,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-university-housing",
@@ -12665,6 +12906,9 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
+    },
+    "accessibility": {
+      "wheelchairAccessible": true
     }
   },
   {
@@ -12727,7 +12971,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-santa-lucia",
@@ -12789,7 +13034,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-muir",
@@ -12851,7 +13097,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-sequoia",
@@ -12913,7 +13160,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-fremont",
@@ -12975,7 +13223,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-tenaya",
@@ -13037,7 +13286,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-sierra-madre",
@@ -13099,7 +13349,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-yosemite",
@@ -13161,7 +13412,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-cerro-san-luis",
@@ -13223,7 +13475,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-aliso",
@@ -13285,7 +13538,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-estrella",
@@ -13347,7 +13601,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-yakitutu",
@@ -13409,7 +13664,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-yakitutu-outside",
@@ -13471,7 +13727,8 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   },
   {
     "id": "cal-poly-products-housing-depot",
@@ -13533,6 +13790,7 @@
     "previousIndoorDirections": null,
     "amenities": {
       "menstrualProducts": true
-    }
+    },
+    "accessibility": null
   }
 ]

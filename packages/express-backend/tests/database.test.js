@@ -583,3 +583,72 @@ test("seed has Cal Poly's lactation lounges and free menstrual product locations
     assert.match(hall.indoorDirections, /residents/i);
   }
 });
+
+test("seed fills unknown accessibility but never overwrites reported values", () => {
+  const database = createDatabase(":memory:");
+  const base = {
+    id: "w1",
+    name: "Room 1",
+    building: "Hall (1)",
+    directoryVerified: true,
+    restroomType: "multi-stall"
+  };
+  seedBathrooms(database, [base]);
+  const read = () =>
+    JSON.parse(
+      database
+        .prepare(
+          "SELECT accessibility_json FROM bathrooms WHERE id = 'w1'"
+        )
+        .get().accessibility_json
+    );
+  seedBathrooms(database, [
+    { ...base, accessibility: { wheelchairAccessible: true } }
+  ]);
+  assert.deepEqual(read(), {
+    wheelchairAccessible: true,
+    grabBars: null,
+    accessibleSink: null,
+    stepFreeRoute: null
+  });
+  database
+    .prepare(
+      `UPDATE bathrooms SET accessibility_json = '{"wheelchairAccessible":false,"grabBars":null,"accessibleSink":null,"stepFreeRoute":null}' WHERE id = 'w1'`
+    )
+    .run();
+  seedBathrooms(database, [
+    { ...base, accessibility: { wheelchairAccessible: true } }
+  ]);
+  assert.equal(read().wheelchairAccessible, false);
+});
+
+test("wheelchair access comes from Cal Poly's restroom map where it says so", () => {
+  const seed = require("../data/bathrooms.seed.json");
+  const wheelchair = (id) =>
+    seed.find((bathroom) => bathroom.id === id).accessibility
+      ?.wheelchairAccessible;
+  assert.equal(wheelchair("cal-poly-crandall-106"), true);
+  assert.equal(
+    wheelchair("cal-poly-engineering-iv-216-217-316-317"),
+    true
+  );
+  assert.equal(
+    wheelchair("cal-poly-health-center-174-175-185-186"),
+    false
+  );
+  assert.equal(
+    wheelchair("cal-poly-natatorium-13b-100b"),
+    false
+  );
+  assert.equal(
+    wheelchair("cal-poly-administration-103-203a"),
+    undefined
+  );
+  const known = seed.filter(
+    (bathroom) =>
+      bathroom.accessibility &&
+      typeof bathroom.accessibility.wheelchairAccessible ===
+        "boolean"
+  );
+  assert.equal(known.length, 16);
+});
