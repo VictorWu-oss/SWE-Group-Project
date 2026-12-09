@@ -506,3 +506,25 @@ test("distanceToBathroom uses the building-center pin and needs a location", asy
     null
   );
 });
+
+test("an unverified bathroom with default hours may report open or closed", () => {
+  const day = [{ open: "08:00", close: "20:00" }];
+  const bathroom = parseBathroom({
+    id: "u1",
+    name: "Room 203",
+    building: "English Building (22)",
+    directoryVerified: false,
+    hours: {
+      sun: day,
+      mon: day,
+      tue: day,
+      wed: day,
+      thu: day,
+      fri: day,
+      sat: day
+    },
+    timezone: "America/Los_Angeles",
+    openStatus: "open"
+  });
+  assert.equal(bathroom.openStatus, "open");
+});

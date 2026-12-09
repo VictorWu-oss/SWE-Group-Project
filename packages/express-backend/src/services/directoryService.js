@@ -67,13 +67,13 @@ function mapDirectoryBathroom(row, now = new Date()) {
     hours: parseJson(row.hours_json),
     buildingHoursInfo: buildingHoursInfo(row.building),
     timezone: row.timezone,
-    openStatus: row.directory_verified
-      ? getOpenStatus(
-          parseJson(row.hours_json),
-          row.timezone,
-          now
-        )
-      : "unknown",
+    // Any bathroom with hours (verified or the team's 8 AM – 8 PM default)
+    // reports open/closed; without hours it stays unknown.
+    openStatus: getOpenStatus(
+      parseJson(row.hours_json),
+      row.timezone,
+      now
+    ),
     indoorDirections: row.indoor_directions,
     directoryVerified: Boolean(row.directory_verified),
     verificationSource: row.verification_source,

@@ -428,9 +428,11 @@ export function parseBathroom(value: unknown): Bathroom {
       "Bathroom response has an inconsistent busyness status."
     );
   }
-  if (openStatus !== "unknown" && directoryVerified !== true) {
+  // Open/closed needs hours to come from; verification is not required
+  // (unverified bathrooms use the team's 8 AM – 8 PM default hours).
+  if (openStatus !== "unknown" && hours === null) {
     throw new Error(
-      "Bathroom response has an open status for an unverified directory."
+      "Bathroom response has an open status without hours."
     );
   }
   if (

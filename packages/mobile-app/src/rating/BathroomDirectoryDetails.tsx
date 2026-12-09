@@ -137,7 +137,7 @@ export function BathroomDirectoryDetails({
               ? "Expected to be closed"
               : "Hours unknown"}
         </Text>
-        {bathroom.hours && bathroom.directoryVerified
+        {bathroom.hours
           ? Object.entries(bathroom.hours).map(
               ([day, intervals]) => (
                 <Text key={day} style={styles.hoursLine}>
@@ -160,7 +160,7 @@ export function BathroomDirectoryDetails({
               )
             )
           : null}
-        {bathroom.timezone && bathroom.directoryVerified ? (
+        {bathroom.timezone && bathroom.hours ? (
           <Text style={styles.sectionNote}>
             Local time: {bathroom.timezone}
           </Text>

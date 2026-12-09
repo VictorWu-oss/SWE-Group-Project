@@ -3374,8 +3374,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
     "previousIndoorDirections": []
@@ -3390,8 +3433,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
     "previousIndoorDirections": []
@@ -3406,8 +3492,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
     "previousIndoorDirections": []
@@ -3422,8 +3551,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
     "previousIndoorDirections": []
@@ -3438,8 +3610,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": []
@@ -3454,8 +3669,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": []
@@ -3470,8 +3728,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": []
@@ -3486,8 +3787,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": []
@@ -3502,8 +3846,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": []
@@ -3518,8 +3905,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": []
@@ -3534,8 +3964,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": []
@@ -3550,8 +4023,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
     "previousIndoorDirections": []
@@ -3566,8 +4082,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": []
@@ -3582,8 +4141,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": []
@@ -3598,8 +4200,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": []
@@ -3614,8 +4259,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": []
@@ -3630,8 +4318,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": []
@@ -3646,8 +4377,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
     "previousIndoorDirections": []
@@ -3662,8 +4436,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": []
@@ -3678,8 +4495,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": []
@@ -3694,8 +4554,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20001-0_Administration.pdf",
     "previousIndoorDirections": []
@@ -3710,8 +4613,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20001-0_Administration.pdf",
     "previousIndoorDirections": []
@@ -3726,8 +4672,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3742,8 +4731,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3758,8 +4790,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3774,8 +4849,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3790,8 +4908,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3806,8 +4967,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3822,8 +5026,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3838,8 +5085,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3854,8 +5144,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3870,8 +5203,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
     "previousIndoorDirections": []
@@ -3886,8 +5262,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": []
@@ -3902,8 +5321,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": []
@@ -3918,8 +5380,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": []
@@ -3934,8 +5439,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": []
@@ -3950,8 +5498,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": []
@@ -3966,8 +5557,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": []
@@ -3982,8 +5616,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": []
@@ -3998,8 +5675,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
     "previousIndoorDirections": []
@@ -4014,8 +5734,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Main level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20044-0_alex%20and%20fay%20spanos%20theatre.pdf#page=2",
     "previousIndoorDirections": []
@@ -4030,8 +5793,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Main level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20044-0_alex%20and%20fay%20spanos%20theatre.pdf#page=2",
     "previousIndoorDirections": []
@@ -4046,8 +5852,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": []
@@ -4062,8 +5911,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": []
@@ -4078,8 +5970,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": []
@@ -4094,8 +6029,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": []
@@ -4110,8 +6088,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Suite level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": []
@@ -4126,8 +6147,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Suite level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
     "previousIndoorDirections": []
@@ -4142,8 +6206,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20156-0_E.%20%26%20J.%20Gallo%20Winery%20%26%20Family%20Building.pdf",
     "previousIndoorDirections": []
@@ -4158,8 +6265,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20156-0_E.%20%26%20J.%20Gallo%20Winery%20%26%20Family%20Building.pdf",
     "previousIndoorDirections": []
@@ -4174,8 +6324,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Basement according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": []
@@ -4190,8 +6383,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Basement according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": []
@@ -4206,8 +6442,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Ground floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": []
@@ -4222,8 +6501,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": []
@@ -4238,8 +6560,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
     "previousIndoorDirections": []
@@ -4254,8 +6619,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
     "previousIndoorDirections": []
@@ -4270,8 +6678,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
     "previousIndoorDirections": []
@@ -4286,8 +6737,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
     "previousIndoorDirections": []
@@ -4302,8 +6796,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20033-0_Clyde%20P.%20Fisher%20Science.pdf",
     "previousIndoorDirections": []
@@ -4318,8 +6855,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20033-0_Clyde%20P.%20Fisher%20Science.pdf",
     "previousIndoorDirections": []
@@ -4334,8 +6914,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
     "previousIndoorDirections": []
@@ -4350,8 +6973,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
     "previousIndoorDirections": []
@@ -4366,8 +7032,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
     "previousIndoorDirections": []
@@ -4382,8 +7091,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
     "previousIndoorDirections": []
@@ -4398,8 +7150,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": []
@@ -4414,8 +7209,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": []
@@ -4430,8 +7268,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": []
@@ -4446,8 +7327,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": []
@@ -4462,8 +7386,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": []
@@ -4478,8 +7445,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
     "previousIndoorDirections": []
@@ -4494,8 +7504,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20020-0_Engineering%20East.pdf",
     "previousIndoorDirections": []
@@ -4510,8 +7563,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20020-0_Engineering%20East.pdf",
     "previousIndoorDirections": []
@@ -4526,8 +7622,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the campus HVAC floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/hvac/m0200.pdf#page=4",
     "previousIndoorDirections": []
@@ -4542,8 +7681,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
     "previousIndoorDirections": []
@@ -4558,8 +7740,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
     "previousIndoorDirections": []
@@ -4574,8 +7799,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
     "previousIndoorDirections": []
@@ -4590,8 +7858,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
     "previousIndoorDirections": []
@@ -4606,8 +7917,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": []
@@ -4622,8 +7976,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": []
@@ -4638,8 +8035,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": []
@@ -4654,8 +8094,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": []
@@ -4670,8 +8153,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": []
@@ -4686,8 +8212,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
     "previousIndoorDirections": []
@@ -4702,8 +8271,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": []
@@ -4718,8 +8330,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": []
@@ -4734,8 +8389,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": []
@@ -4750,8 +8448,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": []
@@ -4766,8 +8507,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": []
@@ -4782,8 +8566,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
     "previousIndoorDirections": []
@@ -4798,8 +8625,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20040-0_Engineering%20South.pdf",
     "previousIndoorDirections": []
@@ -4814,8 +8684,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20040-0_Engineering%20South.pdf",
     "previousIndoorDirections": []
@@ -4830,8 +8743,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Bookstore mezzanine according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20065-0_Julian%20A.%20McPhee%20University%20Union.pdf",
     "previousIndoorDirections": []
@@ -4846,8 +8802,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Bookstore mezzanine according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20065-0_Julian%20A.%20McPhee%20University%20Union.pdf",
     "previousIndoorDirections": []
@@ -4862,8 +8861,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20004-0_Research%20Development%20Center.pdf",
     "previousIndoorDirections": []
@@ -4878,8 +8920,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
     "previousIndoorDirections": []
@@ -4894,8 +8979,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
     "previousIndoorDirections": []
@@ -4910,8 +9038,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
     "previousIndoorDirections": []
@@ -4926,8 +9097,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
     "previousIndoorDirections": []
@@ -4942,8 +9156,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20024-0_Food%20Processing.pdf",
     "previousIndoorDirections": []
@@ -4958,8 +9215,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20024-0_Food%20Processing.pdf",
     "previousIndoorDirections": []
@@ -4974,8 +9274,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20026-0_Graphic%20Arts.pdf",
     "previousIndoorDirections": []
@@ -4990,8 +9333,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20026-0_Graphic%20Arts.pdf",
     "previousIndoorDirections": []
@@ -5006,8 +9392,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 or mezzanine in the 2023 floor plan; the specific level is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20034-0_walter%20f.%20dexter%20building_cat.pdf#page=1",
     "previousIndoorDirections": []
@@ -5022,8 +9451,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 or mezzanine in the 2023 floor plan; the specific level is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20034-0_walter%20f.%20dexter%20building_cat.pdf#page=1",
     "previousIndoorDirections": []
@@ -5038,8 +9510,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-A_Kinesiology.pdf",
     "previousIndoorDirections": []
@@ -5054,8 +9569,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-A_Kinesiology.pdf",
     "previousIndoorDirections": []
@@ -5070,8 +9628,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
     "previousIndoorDirections": []
@@ -5086,8 +9687,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
     "previousIndoorDirections": []
@@ -5102,8 +9746,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
     "previousIndoorDirections": []
@@ -5118,8 +9805,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
     "previousIndoorDirections": []
@@ -5134,8 +9864,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": []
@@ -5150,8 +9923,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": []
@@ -5166,8 +9982,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": []
@@ -5182,8 +10041,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": []
@@ -5198,8 +10100,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20053-0_Science%20North.pdf",
     "previousIndoorDirections": []
@@ -5214,8 +10159,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20053-0_Science%20North.pdf",
     "previousIndoorDirections": []
@@ -5230,8 +10218,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Near Room 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20056-0_swine%20unit_div.pdf#page=1",
     "previousIndoorDirections": []
@@ -5246,8 +10277,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Near the student bedroom according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20056-0_swine%20unit_div.pdf#page=1",
     "previousIndoorDirections": []
@@ -5262,8 +10336,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 or 2 in the 2022 floor plan; the specific floor is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20082-0_Corporation%20Warehouse.pdf",
     "previousIndoorDirections": []
@@ -5278,8 +10395,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 or 2 in the 2022 floor plan; the specific floor is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20082-0_Corporation%20Warehouse.pdf",
     "previousIndoorDirections": []
@@ -5294,8 +10454,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20124-0_Student%20Services.pdf",
     "previousIndoorDirections": []
@@ -5310,8 +10513,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20124-0_Student%20Services.pdf",
     "previousIndoorDirections": []
@@ -5326,8 +10572,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
     "previousIndoorDirections": []
@@ -5342,8 +10631,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
     "previousIndoorDirections": []
@@ -5358,8 +10690,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
     "previousIndoorDirections": []
@@ -5374,8 +10749,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
     "previousIndoorDirections": []
@@ -5390,8 +10808,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20017-0_Crops%20Unit.pdf",
     "previousIndoorDirections": []
@@ -5406,8 +10867,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20017-0_Crops%20Unit.pdf",
     "previousIndoorDirections": []
@@ -5422,8 +10926,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20036-0_University%20Police%20-%20Public%20Areas.pdf",
     "previousIndoorDirections": []
@@ -5438,8 +10985,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20036-0_University%20Police%20-%20Public%20Areas.pdf",
     "previousIndoorDirections": []
@@ -5454,8 +11044,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Main floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20042-0_Robert%20A.%20Mott%20Athletics%20Center.pdf",
     "previousIndoorDirections": []
@@ -5470,8 +11103,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Main floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20042-0_Robert%20A.%20Mott%20Athletics%20Center.pdf",
     "previousIndoorDirections": []
@@ -5486,8 +11162,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20047-0_faculty%20offices%20north.pdf#page=1",
     "previousIndoorDirections": []
@@ -5502,8 +11221,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
     "previousIndoorDirections": []
@@ -5518,8 +11280,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20070-0_Facilities.pdf",
     "previousIndoorDirections": []
@@ -5534,8 +11339,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20071-0_Fleet%20Services.pdf",
     "previousIndoorDirections": []
@@ -5550,8 +11398,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
     "previousIndoorDirections": []
@@ -5566,8 +11457,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
     "previousIndoorDirections": []
@@ -5582,8 +11516,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
     "previousIndoorDirections": []
@@ -5598,8 +11575,51 @@
     "verifiedAt": null,
     "verifiedBy": null,
     "restroomType": null,
-    "hours": null,
-    "timezone": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
     "previousIndoorDirections": []
