@@ -395,6 +395,10 @@ export function makeMapHtml(
   } = {}
 ) {
   const navigation = options.navigation === true;
+  // leaflet-rotate (navigation only) puts the panes in a preserve-3d context,
+  // where WebKit - every iPhone browser - orders layers by depth and ignores
+  // z-index, hiding the route under the tiles. We never tilt the map, so the
+  // page forces flat layering and z-index works everywhere.
   const centerOnUser =
     options.centerOnUser === true && location !== null;
   const fitToPins =
@@ -457,6 +461,7 @@ html,body,#map{height:100%;width:100%;margin:0;background:#e8edf2} .leaflet-cont
 .tip-issue{color:#b42318;font-weight:700;margin-top:4px} .tip-line{color:#b42318;max-width:220px;white-space:normal} .me-pin{width:19px;height:19px;border:4px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80}
 .leaflet-control-attribution{font-size:8px!important} .leaflet-bottom{bottom:4px}
 ${darkCss}
+${navigation ? ".leaflet-pane,.leaflet-layer,.leaflet-tile-container{transform-style:flat!important}" : ""}
 .nav-me{position:relative;width:26px;height:26px} .nav-me .dot{position:absolute;left:4px;top:4px;width:18px;height:18px;border:3px solid #fff;border-radius:50%;background:#3478f6;box-shadow:0 1px 8px #1f4e9d80;box-sizing:border-box}
 .nav-me .cone{position:absolute;left:-17px;top:-30px;width:60px;height:60px;transform-origin:30px 43px;background:radial-gradient(circle at 50% 72%,#3478f6aa 0,#3478f600 70%);clip-path:polygon(50% 72%,18% 0,82% 0);display:none}
 </style></head><body><div id="map"></div>
@@ -478,7 +483,6 @@ L.control.zoom({position:'bottomright'}).addTo(map);
 // stays unrotated when the map turns heading-up.
 const routePane=map.createPane('routePane',navigation&&map.getPane('rotatePane')?map.getPane('rotatePane'):undefined);
 routePane.style.zIndex=450;
-${navigation ? "// Tiles sit in a preserve-3d context while navigating, where Safari orders layers by depth\n// and ignores z-index; lift the route 1px so it paints in front of the tiles.\nroutePane.style.transform='translateZ(1px)';" : ""}
 bathrooms.forEach((bathroom)=>{
   const active=bathroom.id===selectedId;
   const icon=L.divIcon({className:'',html:'<div class="toilet-pin'+(bathroom.issues.length?' issue':'')+(active?' active':'')+'">&#128701;</div>',iconSize:[38,38],iconAnchor:[19,19]});
