@@ -80,3 +80,17 @@ test("floor-plan directions are shown line by line, as written", () => {
     ]
   );
 });
+
+test("a documented floor takes priority over the room-number estimate", () => {
+  assert.deepEqual(
+    indoorSteps({
+      name: "Women's restroom · Room 203",
+      indoorDirections:
+        "Floor 1 according to the 2022 floor plan; confirm current access."
+    }),
+    [
+      "Floor 1 according to the 2022 floor plan; confirm current access.",
+      "Room 203"
+    ]
+  );
+});

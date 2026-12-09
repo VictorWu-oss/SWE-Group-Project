@@ -65,6 +65,9 @@ async function deleteAccount(
     .prepare("DELETE FROM favorites WHERE username = ?")
     .run(signedInUsername);
   database
+    .prepare("DELETE FROM feature_reports WHERE username = ?")
+    .run(signedInUsername);
+  database
     .prepare("DELETE FROM users WHERE username = ?")
     .run(signedInUsername);
   for (const bathroomId of bathroomIds) {

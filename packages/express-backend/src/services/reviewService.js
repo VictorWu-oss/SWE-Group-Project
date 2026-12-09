@@ -5,6 +5,10 @@ const losAngelesDate = new Intl.DateTimeFormat("en-US", {
   day: "2-digit"
 });
 const { mapDirectoryBathroom } = require("./directoryService");
+const {
+  featureCountsByBathroom,
+  withFeatureReports
+} = require("./featureReportService");
 const { isUniqueConstraintError } = require("../db/database");
 const { assertCleanText } = require("./moderation");
 const busynessLevels = ["Low", "Medium", "High"];
@@ -77,10 +81,14 @@ function getBathroomSummaries(
   search = ""
 ) {
   const issues = openIssuesByBathroom(database);
+  const features = featureCountsByBathroom(database);
   return getBathroomRows(database, installationId, date, {
     search
   }).map((row) =>
-    withOpenIssues(mapDirectoryBathroom(row, date), issues)
+    withFeatureReports(
+      withOpenIssues(mapDirectoryBathroom(row, date), issues),
+      features
+    )
   );
 }
 
@@ -97,9 +105,12 @@ function getBathroomSummary(
     { bathroomId }
   );
   return row
-    ? withOpenIssues(
-        mapDirectoryBathroom(row, date),
-        openIssuesByBathroom(database, bathroomId)
+    ? withFeatureReports(
+        withOpenIssues(
+          mapDirectoryBathroom(row, date),
+          openIssuesByBathroom(database, bathroomId)
+        ),
+        featureCountsByBathroom(database, bathroomId)
       )
     : null;
 }

@@ -54,7 +54,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs\nRoom 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs"
+    "indoorDirections": "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs\nRoom 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cotchett-119-128",
@@ -111,7 +113,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 119: 1st floor (estimated from the room number)\nRoom 128: 1st floor (estimated from the room number)"
+    "indoorDirections": "Room 119: 1st floor (estimated from the room number)\nRoom 128: 1st floor (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-business-115-116",
@@ -168,7 +172,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 115: 1st floor; next to Rooms 117 and 114; near the elevator\nRoom 116: 1st floor; next to Rooms 117 and 117A; near the elevator and stairs"
+    "indoorDirections": "Room 115: 1st floor; next to Rooms 117 and 114; near the elevator\nRoom 116: 1st floor; next to Rooms 117 and 117A; near the elevator and stairs",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-rdc-101",
@@ -225,7 +231,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 101: 1st floor; next to Room 100"
+    "indoorDirections": "Room 101: 1st floor; next to Room 100",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-aero-hangar-102",
@@ -281,7 +289,10 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-architecture-208-227-405",
@@ -338,7 +349,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 208: 2nd floor (go up 1 floor) (estimated from the room number)\nRoom 227: 2nd floor (go up 1 floor) (estimated from the room number)"
+    "indoorDirections": "Room 208: 2nd floor (go up 1 floor) (estimated from the room number)\nRoom 227: 2nd floor (go up 1 floor) (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-architecture-405",
@@ -395,7 +408,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 405: 4th floor (go up 3 floors) (estimated from the room number)"
+    "indoorDirections": "Room 405: 4th floor (go up 3 floors) (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-atl-12-13",
@@ -452,7 +467,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 12: 1st floor; next to Rooms 11 and 14\nRoom 13: 1st floor; next to Rooms 14 and 11"
+    "indoorDirections": "Room 12: 1st floor; next to Rooms 11 and 14\nRoom 13: 1st floor; next to Rooms 14 and 11",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-bioresource-06b",
@@ -509,7 +526,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 06B"
+    "indoorDirections": "Room 06B",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-farm-shop-7-8",
@@ -566,7 +585,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 7: next to Rooms 8 and 2B"
+    "indoorDirections": "Room 7: next to Rooms 8 and 2B",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-farm-shop-8",
@@ -623,7 +644,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 8: next to Rooms 7 and 2B"
+    "indoorDirections": "Room 8: next to Rooms 7 and 2B",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-130-131",
@@ -680,7 +703,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 130: 1st floor; next to Rooms 128A and 128B; near the stairs\nRoom 131: 1st floor; next to Rooms 128B and 124A"
+    "indoorDirections": "Room 130: 1st floor; next to Rooms 128A and 128B; near the stairs\nRoom 131: 1st floor; next to Rooms 128B and 124A",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-pilling-220-225",
@@ -737,7 +762,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 220: 2nd floor (go up 1 floor); next to Rooms 219 and 221\nRoom 225: 2nd floor (go up 1 floor); next to Rooms 226 and 223"
+    "indoorDirections": "Room 220: 2nd floor (go up 1 floor); next to Rooms 219 and 221\nRoom 225: 2nd floor (go up 1 floor); next to Rooms 226 and 223",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-beef-unit-101-102",
@@ -794,7 +821,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 101: 1st floor; next to Room 107A\nRoom 102: 1st floor; next to Rooms 102A and 103A"
+    "indoorDirections": "Room 101: 1st floor; next to Room 107A\nRoom 102: 1st floor; next to Rooms 102A and 103A",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-dairy-science-103-104",
@@ -851,7 +880,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 103: 1st floor\nRoom 104: 1st floor; next to Room 105; near the lobby"
+    "indoorDirections": "Room 103: 1st floor\nRoom 104: 1st floor; next to Room 105; near the lobby",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-east-125",
@@ -908,7 +939,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 125: 1st floor (estimated from the room number)"
+    "indoorDirections": "Room 125: 1st floor (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cee-209",
@@ -964,7 +997,10 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-136f",
@@ -1021,7 +1057,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 136F: 1st floor (estimated from the room number)"
+    "indoorDirections": "Room 136F: 1st floor (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-food-processing-115",
@@ -1078,7 +1116,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 115: 1st floor; next to Rooms 115C and 115F"
+    "indoorDirections": "Room 115: 1st floor; next to Rooms 115C and 115F",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-graphic-arts-117-119-210a",
@@ -1135,7 +1175,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 117: 1st floor; next to Room 116\nRoom 119: 1st floor; next to Room 118; near the elevator"
+    "indoorDirections": "Room 117: 1st floor; next to Room 116\nRoom 119: 1st floor; next to Room 118; near the elevator",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-graphic-arts-210a",
@@ -1192,7 +1234,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 210A: 2nd floor (go up 1 floor) (estimated from the room number)"
+    "indoorDirections": "Room 210A: 2nd floor (go up 1 floor) (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-health-center-174-175-185-186",
@@ -1249,7 +1293,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 174: main level; next to Rooms 177 and 176; near the lobby\nRoom 175: main level; next to Rooms 176 and 177; near the lobby\nRoom 185: main level; next to Rooms 182 and 181; near the stairs\nRoom 186: main level; next to Rooms 187 and 181; near the stairs"
+    "indoorDirections": "Room 174: main level; next to Rooms 177 and 176; near the lobby\nRoom 175: main level; next to Rooms 176 and 177; near the lobby\nRoom 185: main level; next to Rooms 182 and 181; near the stairs\nRoom 186: main level; next to Rooms 187 and 181; near the stairs",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-fisher-234",
@@ -1306,7 +1352,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 234: 2nd floor (go up 1 floor); next to Rooms 233 and 234A"
+    "indoorDirections": "Room 234: 2nd floor (go up 1 floor); next to Rooms 233 and 234A",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-dexter-136-139",
@@ -1363,7 +1411,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 136: 1st floor; next to Rooms 137 and 137A; near the elevator and stairs\nRoom 139: 1st floor; next to Rooms 140 and 138; near the elevator and stairs"
+    "indoorDirections": "Room 136: 1st floor; next to Rooms 137 and 137A; near the elevator and stairs\nRoom 139: 1st floor; next to Rooms 140 and 138; near the elevator and stairs",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-brown-215-216",
@@ -1420,7 +1470,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 215: 2nd floor (go up 1 floor); next to Rooms 214 and 250A; near the elevator\nRoom 216: 2nd floor (go up 1 floor); next to Rooms 250A and 214; near the elevator"
+    "indoorDirections": "Room 215: 2nd floor (go up 1 floor); next to Rooms 214 and 250A; near the elevator\nRoom 216: 2nd floor (go up 1 floor); next to Rooms 250A and 214; near the elevator",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-112-173",
@@ -1477,7 +1529,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 112: 1st floor; next to Rooms 104 and 105; near the elevator\nRoom 173: 1st floor; next to Rooms 174 and 172"
+    "indoorDirections": "Room 112: 1st floor; next to Rooms 104 and 105; near the elevator\nRoom 173: 1st floor; next to Rooms 174 and 172",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-kinesiology-250a-250d",
@@ -1534,7 +1588,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 250A: 2nd floor (go up 1 floor); next to Rooms 250B and 251\nRoom 250D: 2nd floor (go up 1 floor)"
+    "indoorDirections": "Room 250A: 2nd floor (go up 1 floor); next to Rooms 250B and 251\nRoom 250D: 2nd floor (go up 1 floor)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-music-109",
@@ -1591,7 +1647,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 109: 1st floor; next to Rooms 108A and 110"
+    "indoorDirections": "Room 109: 1st floor; next to Rooms 108A and 110",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-natatorium-13b-100b",
@@ -1648,7 +1706,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 13B: next to Rooms 13C and 13A\nRoom 100B: 1st floor (estimated from the room number); next to Room 100A"
+    "indoorDirections": "Room 13B: next to Rooms 13C and 13A\nRoom 100B: 1st floor (estimated from the room number); next to Room 100A",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-faculty-north-11j-21h-23r-25j-26j-34j",
@@ -1705,7 +1765,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 11J: 1st floor; next to Rooms 11G and 11H\nRoom 21H: 2nd floor (go up 1 floor); next to Rooms 21J and 21K\nRoom 23R: 2nd floor (go up 1 floor); next to Rooms 23J and 23T\nRoom 25J: 2nd floor (go up 1 floor); next to Room 22A; near the elevator\nRoom 26J: 2nd floor (go up 1 floor); next to Rooms 26K and 26L\nRoom 34J: 3rd floor (go up 2 floors); next to Rooms 34K and 34L"
+    "indoorDirections": "Room 11J: 1st floor; next to Rooms 11G and 11H\nRoom 21H: 2nd floor (go up 1 floor); next to Rooms 21J and 21K\nRoom 23R: 2nd floor (go up 1 floor); next to Rooms 23J and 23T\nRoom 25J: 2nd floor (go up 1 floor); next to Room 22A; near the elevator\nRoom 26J: 2nd floor (go up 1 floor); next to Rooms 26K and 26L\nRoom 34J: 3rd floor (go up 2 floors); next to Rooms 34K and 34L",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-ehs-103",
@@ -1762,7 +1824,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 103: 1st floor (estimated from the room number); next to Rooms 102 and 101C"
+    "indoorDirections": "Room 103: 1st floor (estimated from the room number); next to Rooms 102 and 101C",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-bishop-8",
@@ -1819,7 +1883,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 8"
+    "indoorDirections": "Room 8",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-rose-float-102",
@@ -1876,7 +1942,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 102: 1st floor (estimated from the room number); next to Room 103"
+    "indoorDirections": "Room 102: 1st floor (estimated from the room number); next to Room 103",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-science-d32",
@@ -1933,7 +2001,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room D32: next to Rooms D32B and D32A; near the elevator"
+    "indoorDirections": "Room D32: next to Rooms D32B and D32A; near the elevator",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-swine-3",
@@ -1990,7 +2060,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 3: next to Room 1"
+    "indoorDirections": "Room 3: next to Room 1",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-veterinary-106-109",
@@ -2047,7 +2119,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 106: 1st floor (estimated from the room number)\nRoom 109: 1st floor (estimated from the room number); next to Rooms 110C and 110B"
+    "indoorDirections": "Room 106: 1st floor (estimated from the room number)\nRoom 109: 1st floor (estimated from the room number); next to Rooms 110C and 110B",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-crandall-106",
@@ -2104,7 +2178,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 106: 1st floor (estimated from the room number); next to Rooms 107 and 101B"
+    "indoorDirections": "Room 106: 1st floor (estimated from the room number); next to Rooms 107 and 101B",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-university-union-108-109",
@@ -2161,7 +2237,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 108: 1st floor; next to Rooms 111 and 110; near the elevator and stairs\nRoom 109: 1st floor (estimated from the room number)"
+    "indoorDirections": "Room 108: 1st floor; next to Rooms 111 and 110; near the elevator and stairs\nRoom 109: 1st floor (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-facilities-101-102",
@@ -2219,6 +2297,7 @@
     },
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Cal Poly's restroom map: 2nd floor, end of hall. Office building, open 8 AM–5 PM.\nRoom 101\nRoom 102: next to Room 103; near the stairs",
+    "floorPlanSource": null,
     "previousIndoorDirections": [
       "Cal Poly's restroom map: 2nd floor, end of hall. Office building, open 8 AM–5 PM."
     ]
@@ -2278,7 +2357,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 107C: 1st floor; next to Rooms 107D and 107B"
+    "indoorDirections": "Room 107C: 1st floor; next to Rooms 107D and 107B",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-eucalyptus-102",
@@ -2335,7 +2416,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 102: 1st floor"
+    "indoorDirections": "Room 102: 1st floor",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-library-service-108a-108b",
@@ -2392,7 +2475,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 108A: 1st floor (estimated from the room number); next to Room 109A\nRoom 108B: 1st floor (estimated from the room number)"
+    "indoorDirections": "Room 108A: 1st floor (estimated from the room number); next to Room 109A\nRoom 108B: 1st floor (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-corporation-105",
@@ -2449,7 +2534,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 105: 1st floor"
+    "indoorDirections": "Room 105: 1st floor",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-chase-107-210",
@@ -2506,7 +2593,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 107: 1st floor; next to Room 106\nRoom 210: 2nd floor (go up 1 floor); next to Rooms 210B and 211B; near the stairs"
+    "indoorDirections": "Room 107: 1st floor; next to Room 106\nRoom 210: 2nd floor (go up 1 floor); next to Rooms 210B and 211B; near the stairs",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-jespersen-104-207",
@@ -2563,7 +2652,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 104: 1st floor; next to Rooms 105 and 106; near the lobby\nRoom 207: 2nd floor (go up 1 floor); next to Rooms 210A and 209"
+    "indoorDirections": "Room 104: 1st floor; next to Rooms 105 and 106; near the lobby\nRoom 207: 2nd floor (go up 1 floor); next to Rooms 210A and 209",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-student-services-221",
@@ -2620,7 +2711,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 221: 2nd floor (go up 1 floor); next to Rooms 220 and 223A"
+    "indoorDirections": "Room 221: 2nd floor (go up 1 floor); next to Rooms 220 and 223A",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-animal-nutrition-101-102",
@@ -2677,7 +2770,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 101: 1st floor; next to Rooms 103 and 104\nRoom 102: 1st floor; next to Rooms 103 and 112"
+    "indoorDirections": "Room 101: 1st floor; next to Rooms 103 and 104\nRoom 102: 1st floor; next to Rooms 103 and 112",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-gallo-119",
@@ -2734,7 +2829,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 119: 1st floor (estimated from the room number)"
+    "indoorDirections": "Room 119: 1st floor (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-lohr-winery-107-108",
@@ -2791,7 +2888,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 107: 1st floor; next to Rooms 106 and 105\nRoom 108: 1st floor"
+    "indoorDirections": "Room 107: 1st floor; next to Rooms 106 and 105\nRoom 108: 1st floor",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-aliso-31-32",
@@ -2848,7 +2947,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 31\nRoom 32"
+    "indoorDirections": "Room 31\nRoom 32",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-inyo",
@@ -2859,6 +2960,7 @@
     "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/docs/all_gender_restroom_map_and_list.pdf",
     "verifiedAt": "2024-02-01",
     "verifiedBy": "Cal Poly Facilities",
+    "restroomType": null,
     "hours": {
       "sun": [
         {
@@ -2903,7 +3005,10 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-baker-103-104-201",
@@ -2960,7 +3065,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 103: 1st floor (estimated from the room number)\nRoom 104: 1st floor (estimated from the room number)"
+    "indoorDirections": "Room 103: 1st floor (estimated from the room number)\nRoom 104: 1st floor (estimated from the room number)",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-baker-201",
@@ -3017,7 +3124,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 201: 2nd floor (go up 1 floor); next to Rooms 260 and 201A"
+    "indoorDirections": "Room 201: 2nd floor (go up 1 floor); next to Rooms 260 and 201A",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-frost-108-109",
@@ -3074,7 +3183,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 108: 1st floor; next to Room 107\nRoom 109: 1st floor; next to Room 110"
+    "indoorDirections": "Room 108: 1st floor; next to Room 107\nRoom 109: 1st floor; next to Room 110",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-construction-a109-a212-a312",
@@ -3131,7 +3242,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room A109: 1st floor; next to Rooms A110 and A108\nRoom A212: 2nd floor (go up 1 floor); next to Rooms A213 and A211\nRoom A312: 3rd floor (go up 2 floors); next to Rooms A313 and A311"
+    "indoorDirections": "Room A109: 1st floor; next to Rooms A110 and A108\nRoom A212: 2nd floor (go up 1 floor); next to Rooms A213 and A211\nRoom A312: 3rd floor (go up 2 floors); next to Rooms A313 and A311",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-iv-216-217-316-317",
@@ -3188,7 +3301,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 216: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 217: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 316: 3rd floor (go up 2 floors); next to Rooms 316A and 319; near the elevator\nRoom 317: 3rd floor (go up 2 floors); next to Rooms 319 and 316A; near the elevator"
+    "indoorDirections": "Room 216: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 217: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 316: 3rd floor (go up 2 floors); next to Rooms 316A and 319; near the elevator\nRoom 317: 3rd floor (go up 2 floors); next to Rooms 319 and 316A; near the elevator",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-iv-111-112",
@@ -3245,7 +3360,9 @@
       ]
     },
     "timezone": "America/Los_Angeles",
-    "indoorDirections": "Room 111: 1st floor\nRoom 112: 1st floor"
+    "indoorDirections": "Room 111: 1st floor\nRoom 112: 1st floor",
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-pilling-109",
@@ -3253,7 +3370,15 @@
     "building": "Frank E. Pilling Building (14)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=34"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=34",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-pilling-110",
@@ -3261,7 +3386,15 @@
     "building": "Frank E. Pilling Building (14)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=34"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=34",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-pilling-241",
@@ -3269,7 +3402,15 @@
     "building": "Frank E. Pilling Building (14)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=35"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=35",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-pilling-243",
@@ -3277,7 +3418,15 @@
     "building": "Frank E. Pilling Building (14)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=35"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=35",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-3",
@@ -3285,7 +3434,15 @@
     "building": "Engineering West Building (21)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=54"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=54",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-4",
@@ -3293,7 +3450,15 @@
     "building": "Engineering West Building (21)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=54"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=54",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-112",
@@ -3301,7 +3466,15 @@
     "building": "Engineering West Building (21)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=56"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=56",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-115",
@@ -3309,7 +3482,15 @@
     "building": "Engineering West Building (21)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=56"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=56",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-201",
@@ -3317,7 +3498,15 @@
     "building": "Engineering West Building (21)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-202",
@@ -3325,7 +3514,15 @@
     "building": "Engineering West Building (21)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-216",
@@ -3333,7 +3530,15 @@
     "building": "Engineering West Building (21)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-west-218",
@@ -3341,7 +3546,15 @@
     "building": "Engineering West Building (21)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=57",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-business-210",
@@ -3349,7 +3562,15 @@
     "building": "Business Building (3)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=10"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=10",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-business-211",
@@ -3357,7 +3578,15 @@
     "building": "Business Building (3)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=10"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=10",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-business-309",
@@ -3365,7 +3594,15 @@
     "building": "Business Building (3)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=11"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=11",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-business-310",
@@ -3373,7 +3610,15 @@
     "building": "Business Building (3)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=11"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=11",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-business-427",
@@ -3381,7 +3626,15 @@
     "building": "Business Building (3)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=12"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=12",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-business-428",
@@ -3389,7 +3642,15 @@
     "building": "Business Building (3)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=12"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=12",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-iv-mens-room-unspecified",
@@ -3397,7 +3658,15 @@
     "building": "Engineering IV Building (192)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://mustangnews.net/places-to-pee/"
+    "verificationSource": "https://mustangnews.net/places-to-pee/",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-iv-womens-room-unspecified",
@@ -3405,7 +3674,15 @@
     "building": "Engineering IV Building (192)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://mustangnews.net/places-to-pee/"
+    "verificationSource": "https://mustangnews.net/places-to-pee/",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-administration-302",
@@ -3413,7 +3690,15 @@
     "building": "Administration Building (1)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=3"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=3",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20001-0_Administration.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-administration-304",
@@ -3421,7 +3706,15 @@
     "building": "Administration Building (1)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=3"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=3",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20001-0_Administration.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-103",
@@ -3429,7 +3722,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-117a",
@@ -3437,7 +3738,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-117b",
@@ -3445,7 +3754,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-120a",
@@ -3453,7 +3770,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-120b",
@@ -3461,7 +3786,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-125",
@@ -3469,7 +3802,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-126",
@@ -3477,7 +3818,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-132",
@@ -3485,7 +3834,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-133",
@@ -3493,7 +3850,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cohan-134",
@@ -3501,7 +3866,15 @@
     "building": "Christopher Cohan Performing Arts Center (6)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=20",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-103",
@@ -3509,7 +3882,15 @@
     "building": "Recreation Center Building (43)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-104",
@@ -3517,7 +3898,15 @@
     "building": "Recreation Center Building (43)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-108e",
@@ -3525,7 +3914,15 @@
     "building": "Recreation Center Building (43)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-117d",
@@ -3533,7 +3930,15 @@
     "building": "Recreation Center Building (43)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-118d",
@@ -3541,7 +3946,15 @@
     "building": "Recreation Center Building (43)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-163",
@@ -3549,7 +3962,15 @@
     "building": "Recreation Center Building (43)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-164",
@@ -3557,7 +3978,15 @@
     "building": "Recreation Center Building (43)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-recreation-174",
@@ -3565,7 +3994,15 @@
     "building": "Recreation Center Building (43)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=96",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-spanos-theatre-231",
@@ -3573,7 +4010,15 @@
     "building": "Alex and Faye Spanos Theatre (44)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=104"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=104",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Main level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20044-0_alex%20and%20fay%20spanos%20theatre.pdf#page=2",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-spanos-theatre-233",
@@ -3581,7 +4026,15 @@
     "building": "Alex and Faye Spanos Theatre (44)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=104"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=104",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Main level according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20044-0_alex%20and%20fay%20spanos%20theatre.pdf#page=2",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-spanos-stadium-101",
@@ -3589,7 +4042,15 @@
     "building": "Alex G. Spanos Stadium (61)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-spanos-stadium-103",
@@ -3597,7 +4058,15 @@
     "building": "Alex G. Spanos Stadium (61)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-spanos-stadium-105",
@@ -3605,7 +4074,15 @@
     "building": "Alex G. Spanos Stadium (61)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-spanos-stadium-107",
@@ -3613,7 +4090,15 @@
     "building": "Alex G. Spanos Stadium (61)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-spanos-stadium-320",
@@ -3621,7 +4106,15 @@
     "building": "Alex G. Spanos Stadium (61)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Suite level of the west bleachers according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-spanos-stadium-321",
@@ -3629,7 +4122,15 @@
     "building": "Alex G. Spanos Stadium (61)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=132",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Suite level of the west bleachers according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-gallo-100a",
@@ -3637,7 +4138,15 @@
     "building": "E. & J. Gallo Building (156)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20156-0_e.%20%26%20j.%20gallo%20winery%20%26%20family%20building.pdf"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20156-0_e.%20%26%20j.%20gallo%20winery%20%26%20family%20building.pdf",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20156-0_E.%20%26%20J.%20Gallo%20Winery%20%26%20Family%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-gallo-100b",
@@ -3645,7 +4154,15 @@
     "building": "E. & J. Gallo Building (156)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20156-0_e.%20%26%20j.%20gallo%20winery%20%26%20family%20building.pdf"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20156-0_e.%20%26%20j.%20gallo%20winery%20%26%20family%20building.pdf",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20156-0_E.%20%26%20J.%20Gallo%20Winery%20%26%20Family%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cotchett-2",
@@ -3653,7 +4170,15 @@
     "building": "Cotchett Education Building (2)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=6"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=6",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Basement according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cotchett-6",
@@ -3661,7 +4186,15 @@
     "building": "Cotchett Education Building (2)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=6"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=6",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Basement according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cotchett-102",
@@ -3669,7 +4202,15 @@
     "building": "Cotchett Education Building (2)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=7"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=7",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Ground floor according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cotchett-202",
@@ -3677,7 +4218,15 @@
     "building": "Cotchett Education Building (2)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=8"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=8",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-cotchett-208",
@@ -3685,7 +4234,15 @@
     "building": "Cotchett Education Building (2)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=8"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=8",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-architecture-223",
@@ -3693,7 +4250,15 @@
     "building": "Architecture & Environmental Design Building (5)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=16"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=16",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-architecture-306",
@@ -3701,7 +4266,15 @@
     "building": "Architecture & Environmental Design Building (5)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=17"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=17",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-architecture-315",
@@ -3709,7 +4282,15 @@
     "building": "Architecture & Environmental Design Building (5)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=17"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=17",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-fisher-413",
@@ -3717,7 +4298,15 @@
     "building": "Clyde P. Fisher Science Hall (33)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=80"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=80",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20033-0_Clyde%20P.%20Fisher%20Science.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-fisher-414",
@@ -3725,7 +4314,15 @@
     "building": "Clyde P. Fisher Science Hall (33)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=80"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=80",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20033-0_Clyde%20P.%20Fisher%20Science.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-erhart-145",
@@ -3733,7 +4330,15 @@
     "building": "Alan A. Erhart Agriculture Building (10)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=29"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=29",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-erhart-146",
@@ -3741,7 +4346,15 @@
     "building": "Alan A. Erhart Agriculture Building (10)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=29"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=29",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-erhart-248",
@@ -3749,7 +4362,15 @@
     "building": "Alan A. Erhart Agriculture Building (10)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=30"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=30",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-erhart-249",
@@ -3757,7 +4378,15 @@
     "building": "Alan A. Erhart Agriculture Building (10)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=30"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=30",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-agricultural-sciences-108",
@@ -3765,7 +4394,15 @@
     "building": "Agricultural Sciences Building (11)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=31"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=31",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-agricultural-sciences-109",
@@ -3773,7 +4410,15 @@
     "building": "Agricultural Sciences Building (11)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=31"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=31",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-agricultural-sciences-238",
@@ -3781,7 +4426,15 @@
     "building": "Agricultural Sciences Building (11)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=32"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=32",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-agricultural-sciences-264",
@@ -3789,7 +4442,15 @@
     "building": "Agricultural Sciences Building (11)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=32"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=32",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-agricultural-sciences-309",
@@ -3797,7 +4458,15 @@
     "building": "Agricultural Sciences Building (11)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=33"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=33",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-agricultural-sciences-310",
@@ -3805,7 +4474,15 @@
     "building": "Agricultural Sciences Building (11)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=33"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=33",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-east-137",
@@ -3813,7 +4490,15 @@
     "building": "Engineering East Building (20)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=52"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=52",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20020-0_Engineering%20East.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-east-141",
@@ -3821,7 +4506,15 @@
     "building": "Engineering East Building (20)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=52"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=52",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20020-0_Engineering%20East.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-excellence-212",
@@ -3829,7 +4522,15 @@
     "building": "Center for Engineering Excellence (20A)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=52"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=53",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the campus HVAC floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/hvac/m0200.pdf#page=4",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-english-203",
@@ -3837,7 +4538,15 @@
     "building": "English Building (22)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=59"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=59",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-english-205",
@@ -3845,7 +4554,15 @@
     "building": "English Building (22)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=59"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=59",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-english-304",
@@ -3853,7 +4570,15 @@
     "building": "English Building (22)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=60"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=60",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-english-306",
@@ -3861,7 +4586,15 @@
     "building": "English Building (22)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=60"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=60",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-faculty-east-114",
@@ -3869,7 +4602,15 @@
     "building": "Faculty Offices East Building (25)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=62"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=62",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-faculty-east-118",
@@ -3877,7 +4618,15 @@
     "building": "Faculty Offices East Building (25)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=62"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=62",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-faculty-east-217",
@@ -3885,7 +4634,15 @@
     "building": "Faculty Offices East Building (25)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=63"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=63",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-faculty-east-220",
@@ -3893,7 +4650,15 @@
     "building": "Faculty Offices East Building (25)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=63"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=63",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-faculty-east-317",
@@ -3901,7 +4666,15 @@
     "building": "Faculty Offices East Building (25)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=64"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=64",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-faculty-east-322",
@@ -3909,7 +4682,15 @@
     "building": "Faculty Offices East Building (25)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=64"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=64",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-math-science-128b",
@@ -3917,7 +4698,15 @@
     "building": "Mathematics and Science Building (38)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-math-science-130a",
@@ -3925,7 +4714,15 @@
     "building": "Mathematics and Science Building (38)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-math-science-149",
@@ -3933,7 +4730,15 @@
     "building": "Mathematics and Science Building (38)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-math-science-150",
@@ -3941,7 +4746,15 @@
     "building": "Mathematics and Science Building (38)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=89",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-math-science-223a",
@@ -3949,7 +4762,15 @@
     "building": "Mathematics and Science Building (38)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=90"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=90",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-math-science-224a",
@@ -3957,7 +4778,15 @@
     "building": "Mathematics and Science Building (38)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=90"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=90",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-south-108",
@@ -3965,7 +4794,15 @@
     "building": "Engineering South Building (40)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=91"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=91",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20040-0_Engineering%20South.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-engineering-south-109",
@@ -3973,7 +4810,15 @@
     "building": "Engineering South Building (40)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=91"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=91",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20040-0_Engineering%20South.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-university-union-m103",
@@ -3981,7 +4826,15 @@
     "building": "University Union Building (65)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=136"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=136",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Bookstore mezzanine according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20065-0_Julian%20A.%20McPhee%20University%20Union.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-university-union-m106",
@@ -3989,7 +4842,15 @@
     "building": "University Union Building (65)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=136"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=136",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Bookstore mezzanine according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20065-0_Julian%20A.%20McPhee%20University%20Union.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-rdc-102",
@@ -3997,7 +4858,15 @@
     "building": "Research Development Center Building (4)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=13"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=13",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20004-0_Research%20Development%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-dining-104a",
@@ -4005,7 +4874,15 @@
     "building": "Dining Complex Building (19)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-dining-104b",
@@ -4013,7 +4890,15 @@
     "building": "Dining Complex Building (19)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-dining-106b",
@@ -4021,7 +4906,15 @@
     "building": "Dining Complex Building (19)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-dining-106c",
@@ -4029,7 +4922,15 @@
     "building": "Dining Complex Building (19)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=51",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-food-processing-100",
@@ -4037,7 +4938,15 @@
     "building": "Food Processing Building (24)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=61"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=61",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20024-0_Food%20Processing.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-food-processing-101",
@@ -4045,7 +4954,15 @@
     "building": "Food Processing Building (24)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=61"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=61",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20024-0_Food%20Processing.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-graphic-arts-203",
@@ -4053,7 +4970,15 @@
     "building": "Graphic Arts Building (26)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=66"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=66",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20026-0_Graphic%20Arts.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-graphic-arts-229",
@@ -4061,7 +4986,15 @@
     "building": "Graphic Arts Building (26)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=66"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=66",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20026-0_Graphic%20Arts.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-dexter-121",
@@ -4069,7 +5002,15 @@
     "building": "Walter F. Dexter Building (34)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=81"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=81",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 or mezzanine in the 2023 floor plan; the specific level is not confirmed.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20034-0_walter%20f.%20dexter%20building_cat.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-dexter-122",
@@ -4077,7 +5018,15 @@
     "building": "Walter F. Dexter Building (34)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=81"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=81",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 or mezzanine in the 2023 floor plan; the specific level is not confirmed.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20034-0_walter%20f.%20dexter%20building_cat.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-kinesiology-450",
@@ -4085,7 +5034,15 @@
     "building": "Kinesiology Building (43A)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=101"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=101",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-A_Kinesiology.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-kinesiology-459",
@@ -4093,7 +5050,15 @@
     "building": "Kinesiology Building (43A)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=101"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=101",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-A_Kinesiology.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-music-110",
@@ -4101,7 +5066,15 @@
     "building": "H.P. Davidson Music Center (45)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=106"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=106",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-music-214",
@@ -4109,7 +5082,15 @@
     "building": "H.P. Davidson Music Center (45)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-music-220",
@@ -4117,7 +5098,15 @@
     "building": "H.P. Davidson Music Center (45)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-music-221",
@@ -4125,7 +5114,15 @@
     "building": "H.P. Davidson Music Center (45)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=107",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-natatorium-7d",
@@ -4133,7 +5130,15 @@
     "building": "Old Natatorium Building (46)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-natatorium-9a",
@@ -4141,7 +5146,15 @@
     "building": "Old Natatorium Building (46)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-natatorium-9c",
@@ -4149,7 +5162,15 @@
     "building": "Old Natatorium Building (46)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=109",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-science-d33",
@@ -4157,7 +5178,15 @@
     "building": "Science Building (52)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=121"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=121",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-science-north-103",
@@ -4165,7 +5194,15 @@
     "building": "Science North Building (53)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=122"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=122",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20053-0_Science%20North.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-science-north-112",
@@ -4173,7 +5210,15 @@
     "building": "Science North Building (53)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=122"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=122",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20053-0_Science%20North.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-swine-5",
@@ -4181,7 +5226,15 @@
     "building": "Swine Unit Building (56)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=126"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=126",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Near Room 3 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20056-0_swine%20unit_div.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-swine-2a",
@@ -4189,7 +5242,15 @@
     "building": "Swine Unit Building (56)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=126"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=126",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Near the student bedroom according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20056-0_swine%20unit_div.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-corporation-101a",
@@ -4197,7 +5258,15 @@
     "building": "Corporation Warehouse Building (82)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=149"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=149",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 or 2 in the 2022 floor plan; the specific floor is not confirmed.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20082-0_Corporation%20Warehouse.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-corporation-101b",
@@ -4205,7 +5274,15 @@
     "building": "Corporation Warehouse Building (82)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=149"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=149",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 or 2 in the 2022 floor plan; the specific floor is not confirmed.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20082-0_Corporation%20Warehouse.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-student-services-115",
@@ -4213,7 +5290,15 @@
     "building": "Student Services Building (124)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=199"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=199",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20124-0_Student%20Services.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-student-services-118",
@@ -4221,7 +5306,15 @@
     "building": "Student Services Building (124)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=199"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=199",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20124-0_Student%20Services.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-mustang-commons-112",
@@ -4229,7 +5322,15 @@
     "building": "Mustang Commons Building (15)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-mustang-commons-113",
@@ -4237,7 +5338,15 @@
     "building": "Mustang Commons Building (15)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-mustang-commons-133",
@@ -4245,7 +5354,15 @@
     "building": "Mustang Commons Building (15)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-mustang-commons-134",
@@ -4253,7 +5370,15 @@
     "building": "Mustang Commons Building (15)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=37",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-crop-science-5",
@@ -4261,7 +5386,15 @@
     "building": "Crop Science Building (17)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=40"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=40",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20017-0_Crops%20Unit.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-crop-science-7",
@@ -4269,7 +5402,15 @@
     "building": "Crop Science Building (17)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=40"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=40",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20017-0_Crops%20Unit.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-university-police-100c",
@@ -4277,7 +5418,15 @@
     "building": "University Police Building (36)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=88"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=88",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20036-0_University%20Police%20-%20Public%20Areas.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-university-police-100d",
@@ -4285,7 +5434,15 @@
     "building": "University Police Building (36)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=88"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=88",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20036-0_University%20Police%20-%20Public%20Areas.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-mott-105",
@@ -4293,7 +5450,15 @@
     "building": "Robert A. Mott Athletics Center (42)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=94"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=94",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Main floor according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20042-0_Robert%20A.%20Mott%20Athletics%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-mott-106",
@@ -4301,7 +5466,15 @@
     "building": "Robert A. Mott Athletics Center (42)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=94"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=94",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Main floor according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20042-0_Robert%20A.%20Mott%20Athletics%20Center.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-faculty-north-11h",
@@ -4309,7 +5482,15 @@
     "building": "Faculty Offices North Building (47)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=110"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=110",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20047-0_faculty%20offices%20north.pdf#page=1",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-environmental-horticultural-102",
@@ -4317,7 +5498,15 @@
     "building": "Environmental Horticultural Science Building (48)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=113"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=113",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-facilities-111e",
@@ -4325,7 +5514,15 @@
     "building": "Facilities Building (70)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=139"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=139",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20070-0_Facilities.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-fleet-services-105",
@@ -4333,7 +5530,15 @@
     "building": "Fleet Services Building (71)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=143"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/plan%20book.pdf#page=143",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20071-0_Fleet%20Services.pdf",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-crop-science-lab-100a",
@@ -4341,7 +5546,15 @@
     "building": "Crop Science Lab Building (17J)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-crop-science-lab-100b",
@@ -4349,7 +5562,15 @@
     "building": "Crop Science Lab Building (17J)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-sports-complex-restroom-101",
@@ -4357,7 +5578,15 @@
     "building": "Sports Complex Restroom (162D)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-sports-complex-restroom-103",
@@ -4365,7 +5594,15 @@
     "building": "Sports Complex Restroom (162D)",
     "demo": false,
     "directoryVerified": false,
-    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4"
+    "verificationSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
+    "verifiedAt": null,
+    "verifiedBy": null,
+    "restroomType": null,
+    "hours": null,
+    "timezone": null,
+    "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
+    "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
+    "previousIndoorDirections": []
   },
   {
     "id": "cal-poly-kennedy-library",
@@ -4376,6 +5613,7 @@
     "verificationSource": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/Gender_Inclusive_Restroom/FeatureServer/40",
     "verifiedAt": "2026-12-06",
     "verifiedBy": "Cal Poly Facilities (interactive map)",
+    "restroomType": null,
     "hours": {
       "sun": [
         {
@@ -4422,6 +5660,7 @@
     },
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 125: 1st floor; next to Rooms 101M and 129\nRoom 127: 1st floor; next to Rooms 126 and 129\nRoom 222: 2nd floor (go up 1 floor); next to Rooms 221 and 224\nRoom 223: 2nd floor (go up 1 floor); next to Rooms 224 and 221\nRoom 322: 3rd floor (go up 2 floors) (estimated from the room number)\nRoom 323: 3rd floor (go up 2 floors) (estimated from the room number)\nRoom 422: 4th floor (go up 3 floors); next to Room 421\nRoom 423: 4th floor (go up 3 floors); next to Room 421\nRoom 525: 5th floor (go up 4 floors) (estimated from the room number)\nRoom 526: 5th floor (go up 4 floors) (estimated from the room number)\nLevels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours.",
+    "floorPlanSource": null,
     "previousIndoorDirections": [
       "Levels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours."
     ]
@@ -4431,11 +5670,11 @@
     "name": "All-gender restroom · Room not specified",
     "building": "1901 Marketplace (19)",
     "demo": false,
-    "restroomType": "single-stall",
     "directoryVerified": true,
     "verificationSource": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/Gender_Inclusive_Restroom/FeatureServer/40",
     "verifiedAt": "2026-12-06",
     "verifiedBy": "Cal Poly Facilities (interactive map)",
+    "restroomType": "single-stall",
     "hours": {
       "sun": [
         {
@@ -4480,6 +5719,9 @@
         }
       ]
     },
-    "timezone": "America/Los_Angeles"
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": null,
+    "floorPlanSource": null,
+    "previousIndoorDirections": []
   }
 ]

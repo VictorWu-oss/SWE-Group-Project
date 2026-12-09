@@ -17,6 +17,10 @@ const {
 const {
   updateBathroomDirectory
 } = require("../services/directoryService");
+const {
+  getMyFeatureReports,
+  saveFeatureReports
+} = require("../services/featureReportService");
 const { timingSafeEqual } = require("node:crypto");
 
 function createBathroomRouter(
@@ -163,6 +167,55 @@ function createBathroomRouter(
         return response.json({ bathroom });
       } catch (error) {
         return sendServiceError(error, response, next);
+      }
+    }
+  );
+
+  // A signed-in user's own amenity/accessibility answers for one bathroom.
+  router.get(
+    "/:bathroomId/feature-reports",
+    requireUser,
+    (request, response) =>
+      response.json({
+        mine: getMyFeatureReports(
+          database,
+          request.user.username,
+          request.params.bathroomId
+        )
+      })
+  );
+
+  // Body: { features: { hooks: true, grabBars: false, shelves: null } }.
+  // null clears that answer. Returns the updated bathroom and the user's answers.
+  router.put(
+    "/:bathroomId/feature-reports",
+    requireUser,
+    (request, response, next) => {
+      try {
+        const mine = saveFeatureReports(
+          database,
+          request.user.username,
+          request.params.bathroomId,
+          request.body?.features
+        );
+        const installationId =
+          typeof request.query.installationId === "string"
+            ? request.query.installationId
+            : "";
+        return response.json({
+          bathroom: getBathroomSummary(
+            database,
+            request.params.bathroomId,
+            installationId
+          ),
+          mine
+        });
+      } catch (error) {
+        if (error.statusCode)
+          return response
+            .status(error.statusCode)
+            .json({ error: error.message });
+        return next(error);
       }
     }
   );

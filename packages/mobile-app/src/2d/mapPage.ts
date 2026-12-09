@@ -169,6 +169,42 @@ const BUILDING_LOCATIONS: Record<string, BuildingLocation> = {
     latitude: 35.304011,
     longitude: -120.671127
   },
+  "Christopher Cohan Performing Arts Center (6)": {
+    latitude: 35.299419,
+    longitude: -120.657356
+  },
+  "Mustang Commons Building (15)": {
+    latitude: 35.303156,
+    longitude: -120.660302
+  },
+  "Crop Science Lab Building (17J)": {
+    latitude: 35.30241,
+    longitude: -120.668819
+  },
+  "University Police Building (36)": {
+    latitude: 35.303905,
+    longitude: -120.661666
+  },
+  "Alex and Faye Spanos Theatre (44)": {
+    latitude: 35.29975,
+    longitude: -120.657781
+  },
+  "Environmental Horticultural Science Building (48)": {
+    latitude: 35.309284,
+    longitude: -120.663122
+  },
+  "Alex G. Spanos Stadium (61)": {
+    latitude: 35.298289,
+    longitude: -120.665608
+  },
+  "Fleet Services Building (71)": {
+    latitude: 35.304056,
+    longitude: -120.658697
+  },
+  "Sports Complex Restroom (162D)": {
+    latitude: 35.308116,
+    longitude: -120.668252
+  },
   "Science Building (52)": {
     latitude: 35.300499,
     longitude: -120.659962

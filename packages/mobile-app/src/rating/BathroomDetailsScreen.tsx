@@ -544,6 +544,9 @@ export function BathroomDetailsScreen({
         ) : null}
         <BathroomDirectoryDetails
           bathroom={bathroom}
+          installationId={installationId}
+          accessToken={accessToken}
+          onBathroomUpdated={onBathroomUpdated}
           directionError={inSheet ? "" : directionError}
           onOpenDirections={() => {
             void openDirections();

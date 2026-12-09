@@ -19,19 +19,10 @@ export type AccessibilityFilter =
 export type AmenityFilter =
   "babyChanging" | "menstrualProducts" | "hooks" | "shelves";
 
-export function hasVerifiedCampusSafetyInfo(
-  bathroom: Bathroom
-) {
-  return bathroom.safetyInfo.some(
-    (entry) => entry.kind === "campus_source" && entry.verified
-  );
-}
-
 export type DirectoryFilters = {
   restroomTypes: Array<NonNullable<Bathroom["restroomType"]>>;
   accessibility: AccessibilityFilter[];
   amenities: AmenityFilter[];
-  verifiedCampusSafetyInfo: boolean;
   sort: BathroomSort;
 };
 
@@ -39,7 +30,6 @@ const noDirectoryFilters: DirectoryFilters = {
   restroomTypes: [],
   accessibility: [],
   amenities: [],
-  verifiedCampusSafetyInfo: false,
   sort: "recommended"
 };
 
@@ -110,30 +100,15 @@ export function filterAndSortBathrooms(
             >
           ))
     )
-    .filter(
-      (bathroom) =>
-        bathroom.directoryVerified ||
-        (directoryFilters.accessibility.length === 0 &&
-          directoryFilters.amenities.length === 0)
-    )
     .filter((bathroom) =>
       directoryFilters.accessibility.every(
-        (field) =>
-          bathroom.directoryVerified &&
-          bathroom.accessibility?.[field] === true
+        (field) => bathroom.accessibility?.[field] === true
       )
     )
     .filter((bathroom) =>
       directoryFilters.amenities.every(
-        (field) =>
-          bathroom.directoryVerified &&
-          bathroom.amenities?.[field] === true
+        (field) => bathroom.amenities?.[field] === true
       )
-    )
-    .filter(
-      (bathroom) =>
-        !directoryFilters.verifiedCampusSafetyInfo ||
-        hasVerifiedCampusSafetyInfo(bathroom)
     )
     .map((bathroom) => ({
       bathroom,

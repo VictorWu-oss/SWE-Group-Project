@@ -5,9 +5,8 @@ SLO campus and sharing cleanliness and busyness reports. Anyone can browse
 bathrooms without an account; submitting a rating requires signing in. The first
 milestone includes the 2D map, search, synchronized directory filters,
 bathroom details, ratings, directions, operating-hours states, and maintenance
-reports. A campus safety-information label and filter are available for
-bathrooms with verified source entries; the source is pending approval, so no
-safety locations are currently populated. Signed-in users can star favorites,
+reports. Signed-in users can report which amenities and accessibility features
+a restroom has; missing information is shown as "Unknown". Signed-in users can star favorites,
 see their own reviews and reports, and delete their account; an admin account
 can delete any review or report. 3D maps and text chat remain future work.
 
@@ -356,12 +355,11 @@ turn highlighted) and the banner always shows the next turn.
 
 The app uses Expo Router for its discovery and bathroom-details screens. Its
 directory filters can combine community ratings, verified restroom type,
-verified accessibility, amenities, and verified campus safety information,
-with A-Z (default), distance, or rating sorting. Bathroom details show opening-hours state,
-sourced safety information, features, directions, and a user-submitted
-maintenance report workflow. Unknown or unverified data is labeled rather than
-inferred. The safety filter only matches verified campus-source entries; no
-campus safety-location source has yet been approved or imported. The admin
+accessibility, and amenities (confirmed by the directory or by the majority of
+user reports), with A-Z (default), distance, or rating sorting. Bathroom
+details show opening-hours state, features, directions, a "Report what you
+found" form for amenities and accessibility, and a user-submitted maintenance
+report workflow. Missing data is shown as "Unknown" rather than inferred. The admin
 verification workflow is API-only, and no trusted operating-hours source has
 yet been approved or imported. Map tiles and Leaflet are loaded from
 OpenStreetMap and unpkg, so map display requires an internet connection. No map

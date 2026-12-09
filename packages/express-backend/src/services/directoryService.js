@@ -4,6 +4,7 @@ const {
   isValidTimezone,
   validateHours
 } = require("./hours");
+const { buildingHoursInfo } = require("./buildingHours");
 
 const AMENITY_FIELDS = [
   "babyChanging",
@@ -29,8 +30,7 @@ const DIRECTORY_FIELDS = new Set([
   "accessibility",
   "hours",
   "timezone",
-  "indoorDirections",
-  "safetyInfo"
+  "indoorDirections"
 ]);
 
 function parseJson(value, fallback = null) {
@@ -65,6 +65,7 @@ function mapDirectoryBathroom(row, now = new Date()) {
     amenities: parseJson(row.amenities_json),
     accessibility: parseJson(row.accessibility_json),
     hours: parseJson(row.hours_json),
+    buildingHoursInfo: buildingHoursInfo(row.building),
     timezone: row.timezone,
     openStatus: row.directory_verified
       ? getOpenStatus(
@@ -74,7 +75,6 @@ function mapDirectoryBathroom(row, now = new Date()) {
         )
       : "unknown",
     indoorDirections: row.indoor_directions,
-    safetyInfo: parseJson(row.safety_info_json, []),
     directoryVerified: Boolean(row.directory_verified),
     verificationSource: row.verification_source,
     verifiedAt: row.verified_at,
@@ -204,12 +204,6 @@ function updateBathroomDirectory(
             500
           );
   }
-  if ("safetyInfo" in input) {
-    values.safety_info_json =
-      input.safetyInfo === null
-        ? null
-        : JSON.stringify(validateSafetyInfo(input.safetyInfo));
-  }
 
   const assignments = Object.keys(values).map(
     (field) => `${field} = ?`
@@ -265,40 +259,6 @@ function validateTriStateObject(value, allowedFields, label) {
     result[field] = fieldValue;
   }
   return result;
-}
-
-function validateSafetyInfo(value) {
-  if (!Array.isArray(value))
-    throw validationError("Safety information must be a list.");
-  if (value.length > 50)
-    throw validationError(
-      "Safety information cannot contain more than 50 entries."
-    );
-  return value.map((entry) => {
-    if (
-      !isRecord(entry) ||
-      typeof entry.text !== "string" ||
-      entry.text.trim().length < 3 ||
-      entry.text.length > 500 ||
-      typeof entry.source !== "string" ||
-      entry.source.trim().length < 3 ||
-      !["campus_source", "user_report"].includes(entry.kind) ||
-      typeof entry.updatedAt !== "string" ||
-      !Number.isFinite(Date.parse(entry.updatedAt)) ||
-      typeof entry.verified !== "boolean"
-    ) {
-      throw validationError(
-        "Safety entries require text, source, kind, timestamp, and verified status."
-      );
-    }
-    return {
-      text: entry.text.trim(),
-      source: entry.source.trim(),
-      kind: entry.kind,
-      updatedAt: new Date(entry.updatedAt).toISOString(),
-      verified: entry.verified
-    };
-  });
 }
 
 function requiredText(value, field, maximumLength) {
