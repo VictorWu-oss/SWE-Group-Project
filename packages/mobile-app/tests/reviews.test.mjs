@@ -26,8 +26,24 @@ test("parseReview accepts a valid review", () => {
   // canDelete defaults to isMine when the server omits it.
   assert.deepEqual(parseReview(valid), {
     ...valid,
+    demo: false,
     canDelete: true
   });
+});
+
+test("demo reviews are parsed and labeled as demo", () => {
+  const demo = parseReview({
+    ...valid,
+    username: null,
+    isMine: false,
+    demo: true
+  });
+  assert.equal(demo.demo, true);
+  assert.equal(reviewAuthorLabel(demo), "Demo review");
+  assert.throws(
+    () => parseReview({ ...valid, demo: "yes" }),
+    /invalid review/
+  );
 });
 
 test("parseReview rejects malformed reviews", () => {

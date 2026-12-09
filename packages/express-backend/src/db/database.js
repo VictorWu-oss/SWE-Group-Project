@@ -235,7 +235,9 @@ function migrateReviewColumns(database) {
     author_username: "TEXT",
     anonymous: "INTEGER NOT NULL DEFAULT 0",
     comment: "TEXT",
-    updated_at: "TEXT"
+    updated_at: "TEXT",
+    // 1 for seeded demo reviews (see demoReviews.js); the app labels them.
+    demo: "INTEGER NOT NULL DEFAULT 0"
   };
   for (const [name, definition] of Object.entries(additions)) {
     if (!columns.has(name))

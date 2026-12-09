@@ -380,7 +380,11 @@ export function ReviewsSection({
                 <View style={styles.avatar}>
                   <MaterialCommunityIcons
                     name={
-                      review.username ? "account" : "incognito"
+                      review.demo
+                        ? "flask-outline"
+                        : review.username
+                          ? "account"
+                          : "incognito"
                     }
                     size={18}
                     color={colors.secondaryLabel}

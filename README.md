@@ -461,7 +461,7 @@ Deployments run only after CI passes on `main`:
 
 | What | Where | How it deploys |
 |---|---|---|
-| API | Render web service `ToiletTracker` (free plan) | Render auto-deploy set to **After CI Checks Pass**. Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; env vars `JWT_SECRET`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ADMIN_USERNAMES` |
+| API | Render web service `ToiletTracker` (free plan) | Render auto-deploy set to **After CI Checks Pass**. Build `npm install`; start `npm run start --workspace express-backend`; health check `/api/health`; env vars `JWT_SECRET`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ADMIN_USERNAMES`, optional `DEMO_REVIEWS` |
 | Web app (the Expo app's web build) | Azure Static Web Apps (`toilettracker-web`, Free plan, resource group `toilettracker-rg`) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` starts when CI Testing succeeds on `main`, runs `npx expo export -p web` in `packages/mobile-app`, and uploads `dist` (`public/staticwebapp.config.json` sends direct links such as `/bathroom/<id>` to the app) |
 | Same web app, mirror | EAS Hosting | `.github/workflows/publish-website.yml` runs the tests, exports, and deploys |
 
@@ -476,6 +476,16 @@ both deploy workflows from the **Actions** tab (**Run workflow**).
 `.github/workflows/keep-awake.yml` pings `/api/health` every 10 minutes so
 Render's free plan does not put the API to sleep (no cold start for
 visitors).
+
+### Demo reviews
+
+On startup the API adds a fixed set of sample reviews so the app has ratings
+to show: 1 to 2 per restroom, and 4 to 5 for each Recreation Center (43) and
+Kennedy Library (35) restroom (321 in total). They are stored with
+`demo = 1`, labeled "Demo review" in the app, have no author, and count toward
+averages. Starting again adds nothing new. To remove them all, set
+`DEMO_REVIEWS=off` on the Render service and redeploy; real reviews are kept.
+The set is defined in `packages/express-backend/src/db/demoReviews.js`.
 
 ### API protection
 

@@ -4,6 +4,10 @@ const {
   selectDatabaseTarget
 } = require("./db/database");
 const { createApiApp } = require("./app");
+const {
+  removeDemoReviews,
+  seedDemoReviews
+} = require("./db/demoReviews");
 
 const target = selectDatabaseTarget(process.env);
 console.log(
@@ -13,6 +17,14 @@ console.log(
 );
 const database = openDatabaseFromEnv(process.env);
 seedBathrooms(database);
+// Demo reviews are on unless DEMO_REVIEWS=off, which deletes them.
+if (process.env.DEMO_REVIEWS === "off") {
+  const removed = removeDemoReviews(database);
+  if (removed) console.log(`Removed ${removed} demo reviews.`);
+} else {
+  const added = seedDemoReviews(database);
+  if (added) console.log(`Added ${added} demo reviews.`);
+}
 const app = createApiApp(database);
 
 const port = Number(process.env.PORT || 3000);
