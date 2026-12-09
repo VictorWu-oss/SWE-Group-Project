@@ -368,3 +368,23 @@ test("Kennedy Library and 1901 Marketplace have official building pins", () => {
     { latitude: 35.299558, longitude: -120.65969 }
   );
 });
+
+test("in navigation the route layer sits in front of the tiles in Safari's 3D ordering", () => {
+  const html = makeMapHtml(
+    [],
+    { latitude: 35.3, longitude: -120.66 },
+    null,
+    [
+      { latitude: 35.3, longitude: -120.66 },
+      { latitude: 35.301, longitude: -120.661 }
+    ],
+    { navigation: true }
+  );
+  // leaflet-rotate keeps tiles in a preserve-3d context, where WebKit orders
+  // layers by depth and ignores z-index; a flat route pane paints under tiles.
+  assert.match(
+    html,
+    /routePane\.style\.transform='translateZ\(1px\)'/
+  );
+  assert.match(html, /routePane\.style\.zIndex=450/);
+});
