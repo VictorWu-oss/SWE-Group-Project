@@ -379,6 +379,15 @@ function seedBathrooms(
   WHERE id = ? AND hours_json IS NULL
   `);
 
+  // Amenities from official lists fill unknown (null) fields only, so a
+  // value someone reported or an editor set is never overwritten.
+  const readAmenities = database.prepare(
+    "SELECT amenities_json FROM bathrooms WHERE id = ?"
+  );
+  const writeAmenities = database.prepare(
+    "UPDATE bathrooms SET amenities_json = ? WHERE id = ?"
+  );
+
   for (const bathroom of seedData) {
     if (bathroom.indoorDirections) {
       fillNote.run(bathroom.indoorDirections, bathroom.id);
@@ -419,6 +428,25 @@ function seedBathrooms(
       bathroom.timezone || null,
       bathroom.indoorDirections || null
     );
+    if (bathroom.amenities) {
+      const row = readAmenities.get(bathroom.id);
+      const current =
+        row && row.amenities_json
+          ? JSON.parse(row.amenities_json)
+          : {};
+      const merged = {};
+      for (const field of [
+        "babyChanging",
+        "menstrualProducts",
+        "hooks",
+        "shelves"
+      ])
+        merged[field] =
+          current[field] === true || current[field] === false
+            ? current[field]
+            : (bathroom.amenities[field] ?? null);
+      writeAmenities.run(JSON.stringify(merged), bathroom.id);
+    }
   }
 }
 

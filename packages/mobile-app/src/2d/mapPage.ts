@@ -225,6 +225,62 @@ const BUILDING_LOCATIONS: Record<string, BuildingLocation> = {
     latitude: 35.301804,
     longitude: -120.663796
   },
+  "University Housing (31)": {
+    latitude: 35.301976,
+    longitude: -120.657531
+  },
+  "Trinity Hall (105)": {
+    latitude: 35.30182,
+    longitude: -120.657128
+  },
+  "Santa Lucia Hall (106)": {
+    latitude: 35.301584,
+    longitude: -120.657713
+  },
+  "Muir Hall (107)": {
+    latitude: 35.300907,
+    longitude: -120.656715
+  },
+  "Sequoia Hall (108)": {
+    latitude: 35.300691,
+    longitude: -120.65737
+  },
+  "Fremont Hall (109)": {
+    latitude: 35.300277,
+    longitude: -120.655808
+  },
+  "Tenaya Hall (110)": {
+    latitude: 35.300007,
+    longitude: -120.656491
+  },
+  "Sierra Madre Hall (113)": {
+    latitude: 35.298771,
+    longitude: -120.654928
+  },
+  "Yosemite Hall (114)": {
+    latitude: 35.29772,
+    longitude: -120.653679
+  },
+  "Cerro San Luis (170G)": {
+    latitude: 35.30405,
+    longitude: -120.657252
+  },
+  "Estrella (171E)": {
+    latitude: 35.308838,
+    longitude: -120.658835
+  },
+  "yakʔitʸutʸu Hall & Welcome Center (172H)": {
+    latitude: 35.297376,
+    longitude: -120.655425
+  },
+  "University Housing Depot (371B)": {
+    latitude: 35.309401,
+    longitude: -120.660712
+  },
+  "Mustang Business Park (480)": {
+    latitude: 35.236415,
+    longitude: -120.630817
+  },
   "1901 Marketplace (19)": {
     latitude: 35.299558,
     longitude: -120.65969

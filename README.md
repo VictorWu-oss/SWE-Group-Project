@@ -397,6 +397,16 @@ stale after 24 hours and stale values are excluded from busyness filters.
 Maintenance submissions are public reports, not verified or resolved service
 requests.
 
+**Lactation lounges and free menstrual products.** Cal Poly's 10 lactation
+lounges are pins marked **baby changing**, with their published hours, access
+(HR access code, University Housing code, or key) and room details. Locations
+on Cal Poly Facilities' free menstrual products list are marked **menstrual
+products**: four existing restrooms (Crandall 106, Facilities 101, Aliso, Inyo)
+plus new pins for University Union restroom 115 (Mustang Lanes), the Health
+Center food pantry, University Housing, the Housing Depot, and residence halls.
+Residence-hall locations are named **"Students only"**. Seeding fills unknown
+amenities only; reported or edited values are kept.
+
 The official [Cal Poly Interactive Map](https://maps.calpoly.edu/) includes a
 gender-inclusive restroom layer, but this release does not import it. The
 source describes its data as current as of June 2024 and advisory/as-is, and
