@@ -602,3 +602,18 @@ test("baby changing and menstrual product filters find Cal Poly's listed locatio
     page.getByText(/Room 106/).first()
   ).toBeVisible();
 });
+
+test("the filter row has no Hooks or Shelves chips", async ({
+  page
+}) => {
+  await openApp(page);
+  await expect(
+    page.getByText("Menstrual products", { exact: true })
+  ).toBeVisible();
+  await expect(
+    page.getByText("Hooks", { exact: true })
+  ).toHaveCount(0);
+  await expect(
+    page.getByText("Shelves", { exact: true })
+  ).toHaveCount(0);
+});

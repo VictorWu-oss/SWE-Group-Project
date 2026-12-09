@@ -84,11 +84,10 @@ const accessibilityFilters: AccessibilityFilter[] = [
   "accessibleSink",
   "stepFreeRoute"
 ];
+// Hooks and shelves aren't offered as filters: nearly every restroom has them.
 const amenityFilters: AmenityFilter[] = [
   "babyChanging",
-  "menstrualProducts",
-  "hooks",
-  "shelves"
+  "menstrualProducts"
 ];
 const filterLabels: Record<string, string> = {
   "single-stall": "Single stall",
@@ -98,9 +97,7 @@ const filterLabels: Record<string, string> = {
   accessibleSink: "Accessible sink",
   stepFreeRoute: "Step-free route",
   babyChanging: "Baby changing",
-  menstrualProducts: "Menstrual products",
-  hooks: "Hooks",
-  shelves: "Shelves"
+  menstrualProducts: "Menstrual products"
 };
 
 function restroomRoomLabel(name: string) {
