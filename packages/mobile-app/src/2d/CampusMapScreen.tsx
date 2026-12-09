@@ -28,7 +28,6 @@ import {
   groupByBuilding,
   locationHelp,
   type LocationState,
-  hasVerifiedCampusSafetyInfo,
   type AccessibilityFilter,
   type AmenityFilter,
   type BathroomSort,
@@ -223,10 +222,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
   const [amenities, setAmenities] = useState<AmenityFilter[]>(
     []
   );
-  const [
-    verifiedCampusSafetyInfo,
-    setVerifiedCampusSafetyInfo
-  ] = useState(false);
   const [sort, setSort] = useState<BathroomSort>("recommended");
   const [walkingRoute, setWalkingRoute] =
     useState<WalkingRoute | null>(null);
@@ -312,7 +307,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
           restroomTypes,
           accessibility,
           amenities,
-          verifiedCampusSafetyInfo,
           sort
         }
       ),
@@ -325,8 +319,7 @@ export function CampusMapScreen({ bathrooms }: Props) {
       location,
       restroomTypes,
       search,
-      sort,
-      verifiedCampusSafetyInfo
+      sort
     ]
   );
   const visibleBathrooms = useMemo(
@@ -369,7 +362,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
     restroomTypes.length > 0 ||
     accessibility.length > 0 ||
     amenities.length > 0 ||
-    verifiedCampusSafetyInfo ||
     sort !== "recommended";
   // What the map is showing; a "center on me" press lasts until this changes.
   const mapViewKey = JSON.stringify([
@@ -379,7 +371,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
     restroomTypes,
     accessibility,
     amenities,
-    verifiedCampusSafetyInfo,
     sort,
     focusedBathroomId
   ]);
@@ -430,7 +421,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
     setRestroomTypes([]);
     setAccessibility([]);
     setAmenities([]);
-    setVerifiedCampusSafetyInfo(false);
     setSort("recommended");
   }
 
@@ -955,30 +945,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
                     </Text>
                   </Pressable>
                 ))}
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityState={{
-                    selected: verifiedCampusSafetyInfo
-                  }}
-                  onPress={() =>
-                    setVerifiedCampusSafetyInfo(
-                      (current) => !current
-                    )
-                  }
-                  style={[
-                    styles.filterChip,
-                    verifiedCampusSafetyInfo &&
-                      styles.filterSelected
-                  ]}>
-                  <Text
-                    style={[
-                      styles.filterText,
-                      verifiedCampusSafetyInfo &&
-                        styles.filterTextSelected
-                    ]}>
-                    Campus safety info
-                  </Text>
-                </Pressable>
                 {hasActiveFilters ? (
                   <Pressable
                     accessibilityRole="button"
@@ -1044,15 +1010,11 @@ export function CampusMapScreen({ bathrooms }: Props) {
                   renderItem={({ item }) => {
                     const selected =
                       item.bathroom.id === selectedBathroomId;
-                    const safetyInfoAvailable =
-                      hasVerifiedCampusSafetyInfo(
-                        item.bathroom
-                      );
                     return (
                       <Pressable
                         accessibilityRole="button"
                         accessibilityState={{ selected }}
-                        accessibilityLabel={`Open ${item.bathroom.name}, ${item.bathroom.building}${safetyInfoAvailable ? ", verified campus safety information available" : ""}${item.bathroom.openIssues.length ? ", has an open maintenance issue" : ""}`}
+                        accessibilityLabel={`Open ${item.bathroom.name}, ${item.bathroom.building}${item.bathroom.openIssues.length ? ", has an open maintenance issue" : ""}`}
                         onPress={() =>
                           selectBathroom(item.bathroom.id)
                         }
@@ -1107,14 +1069,6 @@ export function CampusMapScreen({ bathrooms }: Props) {
                               ? "Verified directory"
                               : "Demo / unverified"}
                           </Text>
-                          {safetyInfoAvailable ? (
-                            <Text
-                              style={
-                                styles.safetyAvailableText
-                              }>
-                              Campus safety info
-                            </Text>
-                          ) : null}
                           <IssueBadge
                             issues={item.bathroom.openIssues}
                           />
@@ -1456,11 +1410,6 @@ const createStyles = (colors: Palette) =>
       fontSize: 11,
       color: colors.orangeText,
       fontWeight: "600"
-    },
-    safetyAvailableText: {
-      fontSize: 11,
-      color: colors.blue,
-      fontWeight: "700"
     },
     rowMeta: { alignItems: "flex-end", gap: 3 },
     ratingLine: {

@@ -9,11 +9,11 @@ preserves bathrooms and reviews while allowing coordinates to be unknown.
 Re-seeding does not erase reviews or overwrite a verified directory entry.
 
 The project has not received an approved campus owner/source for opening hours,
-amenities, accessibility, or safety information. The official Cal Poly
+amenities, or accessibility. The official Cal Poly
 Interactive Map layer described in [campus-data.md](./campus-data.md) is not
 treated as permission to import its records. Consequently, demo records show
-unknown operating hours, unknown accessibility/amenities, and no safety
-information. Do not populate these with guesses.
+unknown operating hours and unknown accessibility/amenities until users report
+them. Do not populate these with guesses.
 
 `ADMIN_API_TOKEN` enables directory and maintenance workflow actions, and
 `ADMIN_DISPLAY_NAME` identifies the administrator on verification records.
@@ -67,22 +67,10 @@ The details screen distinguishes verified facts, confirmed-unavailable
 features, and unknown/unverified data. A verified indoor directions string is
 displayed only when present.
 
-## Safety limitations
+## Safety notes
 
-Safety notes are stored with text, source, update timestamp, verification flag,
-and `kind` (`campus_source` or `user_report`). The interface labels user
-reports separately from source information and marks unverified information
-explicitly; it never makes a safety guarantee. No safety
-locations, lighting layer, or trusted safety source is currently configured,
-so no safety notes are seeded. The agreed feature is source-verified campus
-safety-location information associated with bathrooms. A bathroom receives a
-**Campus safety info** label and matches the discovery filter only when it has
-at least one verified `campus_source` entry; user reports and unverified
-entries do not qualify. This indicates that sourced information is available,
-not that the bathroom or surrounding area is safe. Do not infer well-lit
-conditions or proximity to a safety location from a bathroom's building or
-coordinates. The campus data owner must approve the specific locations,
-authoritative source, and update process before any entries are populated.
+Safety notes were removed from the app and API. The `safety_info_json` database
+column is left in place, unused, so existing databases need no migration.
 
 ## Maintenance report workflow
 

@@ -25,13 +25,13 @@ Every successful list, details, and review response uses the following shape:
 | `reviewedToday` | boolean | Whether this installation submitted today in the LA calendar |
 | `restroomType` | `single-stall`, `multi-stall`, or `null` | Unknown until entered by an authorized directory editor |
 | `openIssues` | Array of `{ id, category, description, status, createdAt }` | Open or in-progress maintenance reports, newest first; `[]` when none. The app marks these bathrooms red. |
-| `amenities` | object or `null` | Tri-state fields: `babyChanging`, `menstrualProducts`, `hooks`, `shelves`; values are facts only for a verified directory |
-| `accessibility` | object or `null` | Tri-state fields: `wheelchairAccessible`, `grabBars`, `accessibleSink`, `stepFreeRoute`; unknown is not false |
+| `amenities` | object or `null` | Tri-state fields: `babyChanging`, `menstrualProducts`, `hooks`, `shelves`. A directory value wins; otherwise the majority of user reports; ties and no reports are `null` (unknown). `null` object when nothing is known |
+| `accessibility` | object or `null` | Tri-state fields: `wheelchairAccessible`, `grabBars`, `accessibleSink`, `stepFreeRoute`; same rules as `amenities`; unknown is not false |
+| `featureReports` | object | Yes/no tallies from signed-in users, keyed by feature, e.g. `{ "hooks": { "yes": 2, "no": 1 } }`; only features with reports appear; `{}` when none |
 | `hours` | weekly object or `null` | Days `sun` through `sat`; `null` means unknown, `[]` means explicitly closed, intervals use local `HH:MM` and support overnight closing |
 | `timezone` | IANA timezone or `null` | Bathroom's local timezone for operating hours |
 | `openStatus` | `open`, `closed`, or `unknown` | Calculated only from verified hours using the bathroom's local timezone |
 | `indoorDirections` | string or `null` | Verified building/entrance instructions |
-| `safetyInfo` | list | Each entry includes `text`, `source`, `kind` (`campus_source` or `user_report`), `updatedAt`, and `verified`; no safety guarantees are implied |
 | `directoryVerified` | boolean | Only set by an authorized directory update |
 | `verificationSource` | string or `null` | Source recorded with the last directory review |
 | `verifiedAt` | ISO timestamp or `null` | Time of current verification |
@@ -46,10 +46,8 @@ error, not a successful empty result.
 
 The discovery screen combines loaded summaries by average cleanliness `4+`,
 fresh latest busyness (`Low`, `Medium`, or `High`), verified restroom type,
-verified accessibility, verified amenities, and verified campus safety
-information. A bathroom matches the campus safety filter only when it has a
-verified `campus_source` safety entry; user reports and unverified entries do
-not match. Combined filters use AND semantics; fields with `null`/unknown
+and accessibility and amenities that are `true` (from the directory or the
+majority of user reports). Combined filters use AND semantics; fields with `null`/unknown
 values never match. Stale busyness is older than 24 hours and does not match an
 active busyness filter. Sorting supports recommended (distance when opted-in,
 otherwise name), name, distance, and rating. The same filtered records are
@@ -58,8 +56,9 @@ used by the map and list.
 All bathroom locations and directory attributes begin unverified. Missing hours
 are `unknown`, never assumed open. `openStatus` is calculated by the API only
 when the directory record is verified and its schedule/timezone are valid.
-No approved campus hours, amenities, accessibility, or safety-information
-source has been imported.
+Hours come from Cal Poly's all-gender restroom list for verified records only.
+No campus amenities or accessibility source has been imported; those fields
+come from user reports (see the last section).
 
 ## Routes
 
@@ -189,7 +188,7 @@ the mobile application.
 The JSON body requires `verified` (boolean) and `source` (3–300 characters).
 Optional fields may update the name, building, nullable coordinates, restroom
 type, tri-state amenities/accessibility, local timezone and weekly hours,
-indoor directions, and sourced safety notes. Example:
+and indoor directions. Example:
 
 ```json
 {
@@ -220,14 +219,7 @@ indoor directions, and sourced safety notes. Example:
     "fri": [{"open": "08:00", "close": "22:00"}],
     "sat": null
   },
-  "indoorDirections": "Second floor, east entrance",
-  "safetyInfo": [{
-    "text": "Campus escort service is available.",
-    "source": "Campus Safety",
-    "kind": "campus_source",
-    "updatedAt": "2026-10-31T12:00:00.000Z",
-    "verified": true
-  }]
+  "indoorDirections": "Second floor, east entrance"
 }
 ```
 
@@ -289,3 +281,26 @@ for admins). Review list items include `canDelete` (author or admin).
 `POST /bathrooms/:id/maintenance-reports` accepts an optional sign-in to link
 the report to the reporter. Review comments and report descriptions with
 slurs or strong swearing return `400`. Rate-limited requests return `429`.
+
+## Amenity and accessibility reports
+
+Signed-in users (Bearer token) report what they found at a restroom. Each user
+keeps one current answer per feature; the bathroom shows the majority answer,
+and ties stay unknown. A value set through the admin directory update wins over
+user answers. Deleting an account deletes that user's answers.
+
+`GET /api/bathrooms/:bathroomId/feature-reports` returns the caller's own
+answers: `{ "mine": { "hooks": true, "grabBars": false } }`.
+
+`PUT /api/bathrooms/:bathroomId/feature-reports?installationId=...` with body:
+
+```json
+{ "features": { "hooks": true, "grabBars": false, "shelves": null } }
+```
+
+Allowed features are the four `amenities` and four `accessibility` fields.
+`true` means present, `false` means not present, and `null` clears the caller's
+answer. The response is `{ "bathroom": <summary>, "mine": { ... } }`. Errors:
+`400` for an empty body, an unknown feature or a non-boolean value; `401`
+without a token; `404` for an unknown bathroom.
+

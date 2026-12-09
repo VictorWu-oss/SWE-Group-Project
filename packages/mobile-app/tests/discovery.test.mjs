@@ -4,8 +4,7 @@ import { test } from "node:test";
 import {
   distanceBetween,
   filterAndSortBathrooms,
-  formatDistance,
-  hasVerifiedCampusSafetyInfo
+  formatDistance
 } from "../src/main/discovery.ts";
 import { parseBathroom } from "../src/main/types.ts";
 
@@ -30,7 +29,7 @@ const bathroomFixtures = [
     timezone: null,
     openStatus: "unknown",
     indoorDirections: null,
-    safetyInfo: [],
+    featureReports: {},
     directoryVerified: false,
     verificationSource: null,
     verifiedAt: null,
@@ -66,7 +65,7 @@ const bathroomFixtures = [
     timezone: null,
     openStatus: "unknown",
     indoorDirections: null,
-    safetyInfo: [],
+    featureReports: {},
     directoryVerified: true,
     verificationSource: "Campus facilities",
     verifiedAt: "2026-10-01T10:00:00.000Z",
@@ -112,8 +111,7 @@ test("search matches bathroom names and buildings and removes nonmatches", () =>
 const defaultFilters = {
   restroomTypes: [],
   accessibility: [],
-  amenities: [],
-  verifiedCampusSafetyInfo: false
+  amenities: []
 };
 const here = { latitude: 35.3, longitude: -120.66 };
 // 'far' gets a building that sorts first, so A-Z, distance and name order all differ.
@@ -199,7 +197,7 @@ test("rating filters include only bathrooms with matching community reports", ()
   );
 });
 
-test("combined directory filters use only confirmed accessibility and amenities", () => {
+test("combined directory filters use only confirmed (yes) accessibility and amenities", () => {
   assert.deepEqual(
     filterAndSortBathrooms(
       bathroomFixtures,
@@ -269,86 +267,44 @@ test("combined directory filters use only confirmed accessibility and amenities"
   );
 });
 
-test("campus safety filter and label require a verified campus-source entry", () => {
-  const withSafetyInfo = {
+test("user-reported amenities and accessibility match filters on unverified bathrooms", () => {
+  const reported = {
     ...bathroomFixtures[0],
-    safetyInfo: [
-      {
-        text: "Emergency phone at the west entrance.",
-        source: "Approved campus safety directory",
-        kind: "campus_source",
-        updatedAt: "2026-10-01T10:00:00.000Z",
-        verified: true
-      }
-    ]
+    directoryVerified: false,
+    amenities: {
+      babyChanging: true,
+      menstrualProducts: null,
+      hooks: false,
+      shelves: null
+    },
+    accessibility: {
+      wheelchairAccessible: true,
+      grabBars: null,
+      accessibleSink: null,
+      stepFreeRoute: null
+    },
+    featureReports: {
+      babyChanging: { yes: 2, no: 0 },
+      hooks: { yes: 0, no: 1 },
+      wheelchairAccessible: { yes: 1, no: 0 }
+    }
   };
-  const unverifiedCampusInfo = {
-    ...withSafetyInfo,
-    id: "unverified-campus-info",
-    safetyInfo: withSafetyInfo.safetyInfo.map((entry) => ({
-      ...entry,
-      verified: false
-    }))
-  };
-  const verifiedUserReport = {
-    ...withSafetyInfo,
-    id: "verified-user-report",
-    safetyInfo: withSafetyInfo.safetyInfo.map((entry) => ({
-      ...entry,
-      kind: "user_report"
-    }))
-  };
-
-  assert.equal(
-    hasVerifiedCampusSafetyInfo(withSafetyInfo),
-    true
-  );
-  assert.equal(
-    hasVerifiedCampusSafetyInfo(unverifiedCampusInfo),
-    false
-  );
-  assert.equal(
-    hasVerifiedCampusSafetyInfo(verifiedUserReport),
-    false
-  );
+  const filtered = (filters) =>
+    filterAndSortBathrooms([reported], "", null, "any", "any", {
+      ...defaultFilters,
+      sort: "recommended",
+      ...filters
+    }).map(({ bathroom }) => bathroom.id);
   assert.deepEqual(
-    filterAndSortBathrooms(
-      [
-        withSafetyInfo,
-        unverifiedCampusInfo,
-        verifiedUserReport
-      ],
-      "",
-      null,
-      "any",
-      "any",
-      {
-        restroomTypes: [],
-        accessibility: [],
-        amenities: [],
-        verifiedCampusSafetyInfo: true,
-        sort: "recommended"
-      }
-    ).map(({ bathroom }) => bathroom.id),
+    filtered({
+      amenities: ["babyChanging"],
+      accessibility: ["wheelchairAccessible"]
+    }),
     ["far"]
   );
-  assert.deepEqual(
-    filterAndSortBathrooms(
-      bathroomFixtures,
-      "",
-      null,
-      "any",
-      "any",
-      {
-        restroomTypes: [],
-        accessibility: [],
-        amenities: [],
-        verifiedCampusSafetyInfo: true,
-        sort: "recommended"
-      }
-    ),
-    []
-  );
+  // "No" and unknown answers never match a filter.
+  assert.deepEqual(filtered({ amenities: ["hooks"] }), []);
+  assert.deepEqual(filtered({ amenities: ["shelves"] }), []);
 });
 
 test("stale or unknown busyness does not match an active busyness filter", () => {
@@ -416,7 +372,7 @@ test("bathroom parsing accepts omitted optional fields but rejects invalid coord
     timezone: null,
     openStatus: "unknown",
     indoorDirections: null,
-    safetyInfo: [],
+    featureReports: {},
     directoryVerified: false,
     verificationSource: null,
     verifiedAt: null,

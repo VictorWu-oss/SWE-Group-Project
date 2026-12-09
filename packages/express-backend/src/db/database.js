@@ -187,6 +187,15 @@ function createDatabase(
     created_at TEXT NOT NULL,
     PRIMARY KEY (username, bathroom_id)
   );
+  -- One current answer per user, bathroom and amenity/accessibility feature.
+  CREATE TABLE IF NOT EXISTS feature_reports (
+    username TEXT NOT NULL,
+    bathroom_id TEXT NOT NULL REFERENCES bathrooms(id),
+    feature TEXT NOT NULL,
+    available INTEGER NOT NULL CHECK (available IN (0, 1)),
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (username, bathroom_id, feature)
+  );
   `);
   migrateReviewColumns(database);
   addMissingColumns(database, "maintenance_reports", {

@@ -10,7 +10,16 @@ import {
   verifiedLine
 } from "../main/hoursFormat";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import type { Bathroom } from "../main/types";
+import {
+  accessibilityKeys,
+  amenityKeys,
+  type Bathroom,
+  type FeatureKey
+} from "../main/types";
+import {
+  FeatureReportEditor,
+  featureLabels
+} from "./FeatureReportEditor";
 import {
   useTheme,
   useThemedStyles
@@ -19,24 +28,13 @@ import type { Palette } from "../main/palette";
 
 type Props = {
   bathroom: Bathroom;
+  installationId: string;
+  accessToken: string | null;
+  onBathroomUpdated: (bathroom: Bathroom) => void;
   directionError: string;
   onOpenDirections: () => void;
   showDirections?: boolean;
 };
-
-const amenityLabels = [
-  ["babyChanging", "Baby-changing station"],
-  ["menstrualProducts", "Menstrual products"],
-  ["hooks", "Hooks"],
-  ["shelves", "Shelves"]
-] as const;
-
-const accessibilityLabels = [
-  ["wheelchairAccessible", "Wheelchair accessibility"],
-  ["grabBars", "Grab bars"],
-  ["accessibleSink", "Accessible sink"],
-  ["stepFreeRoute", "Step-free route"]
-] as const;
 
 const weekdayLabels: Record<
   "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat",
@@ -51,35 +49,34 @@ const weekdayLabels: Record<
   sat: "Saturday"
 };
 
-function formatReportedAt(timestamp: string | null) {
-  if (!timestamp) return null;
-  return new Date(timestamp).toLocaleString([], {
-    dateStyle: "medium",
-    timeStyle: "short"
-  });
-}
-
-function featureStatus(
-  verified: boolean,
+// Missing information is shown as "Unknown", never as unavailable.
+export function featureStatus(
   value: boolean | null | undefined
 ) {
-  if (!verified) return "Unknown (not verified)";
-  if (value === true) return "Confirmed";
-  if (value === false) return "Confirmed unavailable";
+  if (value === true) return "Yes";
+  if (value === false) return "No";
   return "Unknown";
+}
+
+export function reportCountLabel(
+  tally: { yes: number; no: number } | undefined
+) {
+  if (!tally) return "";
+  const total = tally.yes + tally.no;
+  return ` · ${total} user report${total === 1 ? "" : "s"}`;
 }
 
 function DirectoryFeatureList({
   title,
-  verified,
-  labels,
+  keys,
   values,
+  reports,
   description
 }: {
   title: string;
-  verified: boolean;
-  labels: ReadonlyArray<readonly [string, string]>;
-  values: Record<string, boolean | null> | null;
+  keys: FeatureKey[];
+  values: Partial<Record<FeatureKey, boolean | null>> | null;
+  reports: Bathroom["featureReports"];
   description?: string;
 }) {
   const styles = useThemedStyles(createStyles);
@@ -89,9 +86,12 @@ function DirectoryFeatureList({
       {description ? (
         <Text style={styles.sectionNote}>{description}</Text>
       ) : null}
-      {labels.map(([key, label]) => (
+      {keys.map((key) => (
         <Text key={key} style={styles.featureLine}>
-          {label}: {featureStatus(verified, values?.[key])}
+          {featureLabels[key]}: {featureStatus(values?.[key])}
+          <Text style={styles.reportCount}>
+            {reportCountLabel(reports[key])}
+          </Text>
         </Text>
       ))}
     </View>
@@ -100,6 +100,9 @@ function DirectoryFeatureList({
 
 export function BathroomDirectoryDetails({
   bathroom,
+  installationId,
+  accessToken,
+  onBathroomUpdated,
   directionError,
   onOpenDirections,
   showDirections = true
@@ -133,33 +136,29 @@ export function BathroomDirectoryDetails({
               ? "Expected to be closed"
               : "Hours unknown"}
         </Text>
-        {bathroom.hours && bathroom.directoryVerified ? (
-          Object.entries(bathroom.hours).map(
-            ([day, intervals]) => (
-              <Text key={day} style={styles.hoursLine}>
-                {
-                  weekdayLabels[
-                    day as keyof typeof weekdayLabels
-                  ]
-                }
-                :{" "}
-                {intervals === null
-                  ? "Unknown"
-                  : intervals.length === 0
-                    ? "Closed"
-                    : intervals
-                        .map(({ open, close }) =>
-                          formatHoursInterval(open, close)
-                        )
-                        .join(", ")}
-              </Text>
+        {bathroom.hours && bathroom.directoryVerified
+          ? Object.entries(bathroom.hours).map(
+              ([day, intervals]) => (
+                <Text key={day} style={styles.hoursLine}>
+                  {
+                    weekdayLabels[
+                      day as keyof typeof weekdayLabels
+                    ]
+                  }
+                  :{" "}
+                  {intervals === null
+                    ? "Unknown"
+                    : intervals.length === 0
+                      ? "Closed"
+                      : intervals
+                          .map(({ open, close }) =>
+                            formatHoursInterval(open, close)
+                          )
+                          .join(", ")}
+                </Text>
+              )
             )
-          )
-        ) : (
-          <Text style={styles.sectionNote}>
-            No verified operating schedule is available.
-          </Text>
-        )}
+          : null}
         {bathroom.timezone && bathroom.directoryVerified ? (
           <Text style={styles.sectionNote}>
             Local time: {bathroom.timezone}
@@ -219,61 +218,30 @@ export function BathroomDirectoryDetails({
 
       <DirectoryFeatureList
         title="Restroom type and features"
-        verified={bathroom.directoryVerified}
-        labels={amenityLabels}
+        keys={amenityKeys}
         values={bathroom.amenities}
+        reports={bathroom.featureReports}
         description={`Restroom type: ${
-          bathroom.directoryVerified
-            ? bathroom.restroomType?.replace("-", " ") ||
-              "Unknown"
-            : "Unverified / unknown"
+          bathroom.restroomType?.replace("-", " ") || "Unknown"
         }`}
       />
 
       <DirectoryFeatureList
         title="Accessibility"
-        verified={bathroom.directoryVerified}
-        labels={accessibilityLabels}
+        keys={accessibilityKeys}
         values={bathroom.accessibility}
+        reports={bathroom.featureReports}
       />
       <Text style={styles.sectionNote}>
-        Unknown information does not mean a feature is
-        unavailable. Verify routes and entrances before relying
-        on them.
+        Features marked with user reports come from people who
+        visited. Unknown does not mean a feature is unavailable.
       </Text>
-
-      <View style={styles.sectionCard}>
-        <Text style={styles.sectionTitle}>
-          Safety information
-        </Text>
-        {bathroom.safetyInfo.length === 0 ? (
-          <Text style={styles.sectionNote}>
-            No approved safety information is available. The app
-            does not guarantee that an area is safe.
-          </Text>
-        ) : (
-          bathroom.safetyInfo.map((entry, index) => (
-            <View
-              key={`${entry.updatedAt}-${index}`}
-              style={styles.safetyEntry}>
-              <Text style={styles.featureLine}>
-                {entry.kind === "user_report"
-                  ? entry.verified
-                    ? "Reviewed user report"
-                    : "User report (unverified)"
-                  : entry.verified
-                    ? "Source-verified information"
-                    : "Unverified source context"}
-                : {entry.text}
-              </Text>
-              <Text style={styles.sectionNote}>
-                Source: {entry.source} | Updated{" "}
-                {formatReportedAt(entry.updatedAt) || "unknown"}
-              </Text>
-            </View>
-          ))
-        )}
-      </View>
+      <FeatureReportEditor
+        bathroom={bathroom}
+        installationId={installationId}
+        accessToken={accessToken}
+        onBathroomUpdated={onBathroomUpdated}
+      />
     </>
   );
 }
@@ -340,11 +308,10 @@ const createStyles = (colors: Palette) =>
       lineHeight: 20,
       marginTop: 4
     },
-    safetyEntry: {
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: colors.separator,
-      paddingTop: 8,
-      marginTop: 8
+    reportCount: {
+      color: colors.secondaryLabel,
+      fontSize: 13,
+      fontWeight: "400"
     },
     directionsButton: {
       minHeight: 46,

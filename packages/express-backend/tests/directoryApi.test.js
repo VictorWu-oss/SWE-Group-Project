@@ -82,7 +82,7 @@ test("bathroom directory exposes unknown attributes and does not infer open stat
     assert.equal(bathroom.hours, null);
     assert.equal(bathroom.amenities, null);
     assert.equal(bathroom.accessibility, null);
-    assert.deepEqual(bathroom.safetyInfo, []);
+    assert.equal(bathroom.safetyInfo, undefined);
   });
 });
 
@@ -162,16 +162,7 @@ test("authorized directory verification persists nullable coordinates and struct
           thu: null,
           fri: null,
           sat: null
-        },
-        safetyInfo: [
-          {
-            text: "Campus security escort service information.",
-            source: "Campus Safety",
-            kind: "campus_source",
-            updatedAt: "2026-10-31T12:00:00.000Z",
-            verified: true
-          }
-        ]
+        }
       };
       const response = await requestJson(
         `${apiUrl}/bathrooms/demo-union/directory`,
@@ -204,7 +195,7 @@ test("authorized directory verification persists nullable coordinates and struct
         shelves: null
       });
       assert.equal(bathroom.openStatus, "unknown");
-      assert.equal(bathroom.safetyInfo[0].verified, true);
+      assert.equal(bathroom.safetyInfo, undefined);
 
       seedBathrooms(database, [
         { ...bathroomSeed[0], name: "Outdated seed name" }

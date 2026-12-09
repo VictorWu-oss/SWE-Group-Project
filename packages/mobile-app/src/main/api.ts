@@ -1,5 +1,6 @@
 import type {
   Bathroom,
+  FeatureKey,
   Busyness,
   CleanlinessRating,
   MaintenanceCategory,
@@ -517,4 +518,64 @@ export async function setFavorite(
       }
     )
   );
+}
+
+// The signed-in user's own amenity/accessibility answers for a bathroom.
+export type FeatureAnswers = Partial<
+  Record<FeatureKey, boolean>
+>;
+
+function parseFeatureAnswers(body: unknown): FeatureAnswers {
+  const mine = responseField(body, "mine");
+  if (
+    typeof mine !== "object" ||
+    mine === null ||
+    Array.isArray(mine)
+  )
+    throw new Error(
+      "Feature report service returned invalid answers."
+    );
+  const answers: FeatureAnswers = {};
+  for (const [key, value] of Object.entries(mine)) {
+    if (typeof value !== "boolean")
+      throw new Error(
+        "Feature report service returned invalid answers."
+      );
+    answers[key as FeatureKey] = value;
+  }
+  return answers;
+}
+
+export async function fetchMyFeatureReports(
+  bathroomId: string,
+  accessToken: string
+): Promise<FeatureAnswers> {
+  return parseFeatureAnswers(
+    await request(
+      `/bathrooms/${encodeURIComponent(bathroomId)}/feature-reports`,
+      authHeaders(accessToken)
+    )
+  );
+}
+
+// changes: true = has it, false = doesn't, null = clear my answer.
+export async function saveFeatureReports(
+  bathroomId: string,
+  installationId: string,
+  changes: Partial<Record<FeatureKey, boolean | null>>,
+  accessToken: string
+): Promise<{ bathroom: Bathroom; mine: FeatureAnswers }> {
+  const query = new URLSearchParams({ installationId });
+  const body = await request(
+    `/bathrooms/${encodeURIComponent(bathroomId)}/feature-reports?${query.toString()}`,
+    {
+      ...authHeaders(accessToken),
+      method: "PUT",
+      body: JSON.stringify({ features: changes })
+    }
+  );
+  return {
+    bathroom: parseBathroom(responseField(body, "bathroom")),
+    mine: parseFeatureAnswers(body)
+  };
 }

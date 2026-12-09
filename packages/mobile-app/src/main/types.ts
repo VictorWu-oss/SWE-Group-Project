@@ -3,6 +3,32 @@ import { parseOpenIssues, type OpenIssue } from "./issues.ts";
 export type Busyness = "Low" | "Medium" | "High";
 export type CleanlinessRating = 1 | 2 | 3 | 4 | 5;
 
+export type AmenityKey =
+  "babyChanging" | "menstrualProducts" | "hooks" | "shelves";
+export type AccessibilityKey =
+  | "wheelchairAccessible"
+  | "grabBars"
+  | "accessibleSink"
+  | "stepFreeRoute";
+export type FeatureKey = AmenityKey | AccessibilityKey;
+export type FeatureTally = { yes: number; no: number };
+export const amenityKeys: AmenityKey[] = [
+  "babyChanging",
+  "menstrualProducts",
+  "hooks",
+  "shelves"
+];
+export const accessibilityKeys: AccessibilityKey[] = [
+  "wheelchairAccessible",
+  "grabBars",
+  "accessibleSink",
+  "stepFreeRoute"
+];
+const featureKeys: FeatureKey[] = [
+  ...amenityKeys,
+  ...accessibilityKeys
+];
+
 export type Bathroom = {
   id: string;
   name: string;
@@ -35,13 +61,8 @@ export type Bathroom = {
   timezone: string | null;
   openStatus: "unknown" | "open" | "closed";
   indoorDirections: string | null;
-  safetyInfo: Array<{
-    text: string;
-    source: string;
-    kind: "campus_source" | "user_report";
-    updatedAt: string;
-    verified: boolean;
-  }>;
+  // Yes/no tallies from signed-in users, only for features with answers.
+  featureReports: Partial<Record<FeatureKey, FeatureTally>>;
   directoryVerified: boolean;
   verificationSource: string | null;
   verifiedAt: string | null;
@@ -228,10 +249,33 @@ function isBusyness(value: string): value is Busyness {
   );
 }
 
-function isSafetyInfoKind(
+function parseFeatureReports(
   value: unknown
-): value is "campus_source" | "user_report" {
-  return value === "campus_source" || value === "user_report";
+): Bathroom["featureReports"] {
+  if (value === undefined || value === null) return {};
+  if (!isRecord(value))
+    throw new Error(
+      "Bathroom response has invalid feature reports."
+    );
+  const result: Bathroom["featureReports"] = {};
+  for (const [key, tally] of Object.entries(value)) {
+    if (
+      !featureKeys.includes(key as FeatureKey) ||
+      !isRecord(tally) ||
+      !Number.isInteger(tally.yes) ||
+      !Number.isInteger(tally.no) ||
+      (tally.yes as number) < 0 ||
+      (tally.no as number) < 0
+    )
+      throw new Error(
+        "Bathroom response has invalid feature reports."
+      );
+    result[key as FeatureKey] = {
+      yes: tally.yes as number,
+      no: tally.no as number
+    };
+  }
+  return result;
 }
 
 export function parseBathroom(value: unknown): Bathroom {
@@ -322,7 +366,9 @@ export function parseBathroom(value: unknown): Bathroom {
     value.verifiedBy,
     "verifiedBy"
   );
-  const safetyInfo = value.safetyInfo ?? [];
+  const featureReports = parseFeatureReports(
+    value.featureReports
+  );
 
   if (typeof demo !== "boolean")
     throw new Error(
@@ -402,38 +448,6 @@ export function parseBathroom(value: unknown): Bathroom {
     );
   }
   if (
-    value.safetyInfo !== undefined &&
-    !Array.isArray(safetyInfo)
-  ) {
-    throw new Error(
-      "Bathroom response has invalid safety information."
-    );
-  }
-  const parsedSafetyInfo = (safetyInfo as unknown[]).map(
-    (entry) => {
-      if (
-        !isRecord(entry) ||
-        typeof entry.text !== "string" ||
-        typeof entry.source !== "string" ||
-        !isSafetyInfoKind(entry.kind) ||
-        typeof entry.updatedAt !== "string" ||
-        Number.isNaN(Date.parse(entry.updatedAt)) ||
-        typeof entry.verified !== "boolean"
-      ) {
-        throw new Error(
-          "Bathroom response has an invalid safety information entry."
-        );
-      }
-      return {
-        text: entry.text,
-        source: entry.source,
-        kind: entry.kind,
-        updatedAt: entry.updatedAt,
-        verified: entry.verified
-      };
-    }
-  );
-  if (
     busynessReportedAt !== null &&
     Number.isNaN(Date.parse(busynessReportedAt))
   ) {
@@ -463,7 +477,7 @@ export function parseBathroom(value: unknown): Bathroom {
     timezone,
     openStatus: openStatus as Bathroom["openStatus"],
     indoorDirections,
-    safetyInfo: parsedSafetyInfo,
+    featureReports,
     directoryVerified,
     verificationSource,
     verifiedAt,
