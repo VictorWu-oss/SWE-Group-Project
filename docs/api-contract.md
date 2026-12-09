@@ -153,6 +153,7 @@ reviews (an invalid token is treated as signed out). Returns `200`:
       "id": 12,
       "username": "lia",
       "anonymous": false,
+      "demo": false,
       "cleanliness": 4,
       "busyness": "Medium",
       "comment": "Clean, soap stocked.",
@@ -165,7 +166,9 @@ reviews (an invalid token is treated as signed out). Returns `200`:
 ```
 
 Newest first. `username` is `null` for anonymous reviews and for reviews saved
-before usernames were recorded. `404` for an unknown bathroom.
+before usernames were recorded. `demo` is `true` for seeded sample reviews,
+which the app labels "Demo review"; they count toward `averageCleanliness` and
+`reviewCount` like any review. `404` for an unknown bathroom.
 
 ### `PATCH /bathrooms/:bathroomId/reviews/:reviewId?installationId=<id>`
 

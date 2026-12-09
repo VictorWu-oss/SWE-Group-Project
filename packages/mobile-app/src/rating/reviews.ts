@@ -10,6 +10,8 @@ export type Review = {
   // Null when the review is anonymous or predates usernames on reviews.
   username: string | null;
   anonymous: boolean;
+  // Seeded sample review, shown as "Demo review" (not a real visitor).
+  demo: boolean;
   cleanliness: CleanlinessRating;
   busyness: Busyness;
   comment: string | null;
@@ -50,6 +52,10 @@ export function parseReview(value: unknown): Review {
       typeof value.username === "string"
     ) ||
     typeof value.anonymous !== "boolean" ||
+    !(
+      value.demo === undefined ||
+      typeof value.demo === "boolean"
+    ) ||
     typeof value.cleanliness !== "number" ||
     !Number.isInteger(value.cleanliness) ||
     value.cleanliness < 1 ||
@@ -77,6 +83,7 @@ export function parseReview(value: unknown): Review {
     id: value.id,
     username: value.username,
     anonymous: value.anonymous,
+    demo: value.demo === true,
     cleanliness: value.cleanliness as CleanlinessRating,
     busyness: value.busyness as Busyness,
     comment: value.comment,
@@ -91,6 +98,7 @@ export function parseReview(value: unknown): Review {
 }
 
 export function reviewAuthorLabel(review: Review): string {
+  if (review.demo) return "Demo review";
   const name = review.username ?? "Anonymous";
   return review.isMine ? `${name} (you)` : name;
 }

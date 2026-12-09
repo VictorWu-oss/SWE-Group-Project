@@ -253,7 +253,7 @@ function listReviews(
     .prepare(
       `
     SELECT id, author_username, anonymous, cleanliness, busyness, comment,
-      created_at, updated_at
+      created_at, updated_at, demo
     FROM reviews
     WHERE bathroom_id = ?
     ORDER BY created_at DESC, id DESC
@@ -267,6 +267,7 @@ function listReviews(
           ? null
           : row.author_username,
       anonymous: Boolean(row.anonymous),
+      demo: Boolean(row.demo),
       cleanliness: Number(row.cleanliness),
       busyness: row.busyness,
       comment: row.comment ?? null,
