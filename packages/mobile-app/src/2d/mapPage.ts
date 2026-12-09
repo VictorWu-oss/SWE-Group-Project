@@ -530,6 +530,30 @@ if(routeCoordinates&&routeCoordinates.length>1){
   L.polyline(route,{pane:'routePane',color:'#1677ff',weight:5,opacity:1,interactive:false}).addTo(map);
   if(!navigation){map.fitBounds(route,{padding:[38,38],maxZoom:16});}
 }
+// Opt-in diagnostics (open the app with ?mapdebug): a readout of what the
+// route layer holds, for browsers we can't inspect, like Safari on an iPhone.
+let ttDebug=false;try{ttDebug=/[?&]mapdebug/.test(window.parent.location.search);}catch(error){}
+if(ttDebug){
+  const box=document.createElement('pre');box.id='tt-debug';
+  box.style.cssText='position:fixed;left:4px;top:4px;z-index:9999;margin:0;padding:6px;max-width:92vw;white-space:pre-wrap;font:11px/1.3 monospace;background:#000c;color:#fff;border-radius:6px;pointer-events:none';
+  document.body.appendChild(box);
+  const errors=[];window.addEventListener('error',(event)=>errors.push(String(event.message||event.error)));
+  const size=(el)=>{if(!el)return 'none';const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round).join(',');};
+  const show=()=>{
+    const pane=map.getPane('routePane');const paths=pane?pane.querySelectorAll('path'):[];const svg=pane&&pane.querySelector('svg');
+    const style=(el)=>{if(!el)return '-';const c=getComputedStyle(el);return c.display+'/'+c.visibility+'/'+c.opacity+'/z'+c.zIndex+'/'+c.transformStyle+'/'+c.transform;};
+    box.textContent=['nav '+navigation+' rotate '+!!map.getPane('rotatePane')+' bearing '+(map.getBearing?map.getBearing():'-'),
+      'route pts '+(routeCoordinates?routeCoordinates.length:'null'),
+      'pane parent '+(pane&&pane.parentElement?pane.parentElement.className:'-'),
+      'pane '+style(pane),'svg '+size(svg)+' '+style(svg),
+      'paths '+paths.length+' dlen '+Array.from(paths).map((p)=>(p.getAttribute('d')||'').length).join('/')+' box '+size(paths[1]),
+      'map '+size(document.getElementById('map'))+' zoom '+map.getZoom(),
+      'tiles '+style(map.getPane('tilePane')),
+      'ua '+navigator.userAgent.slice(-60),
+      'errors '+(errors.join(' | ')||'none')].join('\\n');
+  };
+  show();setInterval(show,1000);
+}
 </script></body></html>`;
 }
 
