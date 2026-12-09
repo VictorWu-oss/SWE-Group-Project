@@ -205,7 +205,11 @@ test("verified seed entries have a valid restroom type when known", () => {
   const untyped = seed
     .filter(
       (bathroom) =>
-        bathroom.directoryVerified && !bathroom.restroomType
+        bathroom.directoryVerified &&
+        !bathroom.restroomType &&
+        !/lactation spaces|menstrual products list/.test(
+          bathroom.verificationSource || ""
+        )
     )
     .map((bathroom) => bathroom.id);
   assert.deepEqual(untyped.sort(), [
@@ -223,6 +227,12 @@ test("verified seed entries have a valid restroom type when known", () => {
 });
 
 const LA = "America/Los_Angeles";
+// Lactation lounges and menstrual-product locations come from separate Cal Poly
+// lists with their own hours and no stall types.
+const fromSupplyLists = (bathroom) =>
+  /lactation spaces|menstrual products list/.test(
+    bathroom.verificationSource || ""
+  );
 const weekdays = (open, close) => [{ open, close }];
 
 test("seed fills missing hours on verified bathrooms but keeps edited ones", () => {
@@ -304,7 +314,10 @@ test("seed adds Kennedy Library and 1901 Marketplace with valid hours", () => {
       validateHours(bathroom.hours, bathroom.timezone)
     );
     // Everything without published hours defaults to 7 AM – 10 PM daily.
-    if (!published.includes(bathroom.building))
+    if (
+      !published.includes(bathroom.building) &&
+      !fromSupplyLists(bathroom)
+    )
       for (const day of Object.values(bathroom.hours))
         assert.deepEqual(day, sevenToTen);
   }
@@ -458,4 +471,115 @@ test("researched floor notes are stored with the 8 AM – 8 PM default hours", (
     assert.equal(row.directory_verified, 0);
   }
   database.close();
+});
+
+test("seed fills unknown amenities but never overwrites reported ones", () => {
+  const database = createDatabase(":memory:");
+  const base = {
+    id: "a1",
+    name: "Room 1",
+    building: "Hall (1)",
+    directoryVerified: true,
+    restroomType: "multi-stall"
+  };
+  seedBathrooms(database, [base]);
+  const amenities = () =>
+    JSON.parse(
+      database
+        .prepare(
+          "SELECT amenities_json FROM bathrooms WHERE id = 'a1'"
+        )
+        .get().amenities_json
+    );
+  seedBathrooms(database, [
+    { ...base, amenities: { menstrualProducts: true } }
+  ]);
+  assert.deepEqual(amenities(), {
+    babyChanging: null,
+    menstrualProducts: true,
+    hooks: null,
+    shelves: null
+  });
+
+  // Someone reports hooks = false and products = false; the seed keeps both.
+  database
+    .prepare(
+      `UPDATE bathrooms SET amenities_json = '{"babyChanging":null,"menstrualProducts":false,"hooks":false,"shelves":null}' WHERE id = 'a1'`
+    )
+    .run();
+  seedBathrooms(database, [
+    {
+      ...base,
+      amenities: { menstrualProducts: true, babyChanging: true }
+    }
+  ]);
+  assert.deepEqual(amenities(), {
+    babyChanging: true,
+    menstrualProducts: false,
+    hooks: false,
+    shelves: null
+  });
+});
+
+test("seed has Cal Poly's lactation lounges and free menstrual product locations", () => {
+  const { validateHours } = require("../src/services/hours");
+  const seed = require("../data/bathrooms.seed.json");
+  const byId = (id) =>
+    seed.find((bathroom) => bathroom.id === id);
+
+  const lounges = seed.filter((bathroom) =>
+    bathroom.name.startsWith("Lactation lounge")
+  );
+  assert.equal(lounges.length, 10);
+  for (const lounge of lounges) {
+    assert.equal(
+      lounge.amenities.babyChanging,
+      true,
+      lounge.id
+    );
+    assert.doesNotThrow(() =>
+      validateHours(lounge.hours, lounge.timezone)
+    );
+    assert.ok(lounge.indoorDirections, lounge.id);
+  }
+  const union = byId(
+    "cal-poly-lactation-university-union-211b"
+  );
+  assert.deepEqual(union.hours.fri, [
+    { open: "06:00", close: "01:00" }
+  ]);
+  assert.deepEqual(union.hours.sun, [
+    { open: "12:00", close: "00:00" }
+  ]);
+  assert.deepEqual(
+    byId("cal-poly-lactation-kennedy-126").hours.sat,
+    []
+  );
+
+  for (const id of [
+    "cal-poly-crandall-106",
+    "cal-poly-facilities-101-102",
+    "cal-poly-aliso-31-32",
+    "cal-poly-inyo",
+    "cal-poly-university-union-115",
+    "cal-poly-food-pantry-health-center-10"
+  ])
+    assert.equal(
+      byId(id).amenities.menstrualProducts,
+      true,
+      id
+    );
+
+  const halls = seed.filter((bathroom) =>
+    bathroom.name.startsWith("Students only")
+  );
+  assert.equal(halls.length, 12);
+  for (const hall of halls) {
+    assert.equal(
+      hall.amenities.menstrualProducts,
+      true,
+      hall.id
+    );
+    assert.match(hall.indoorDirections, /residents/i);
+  }
 });

@@ -56,7 +56,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 103: 1st floor; next to Rooms 104 and 102; near the elevator and stairs\nRoom 203A: 2nd floor (go up 1 floor); next to Room 203B; near the stairs",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cotchett-119-128",
@@ -115,7 +116,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 119: 1st floor (estimated from the room number)\nRoom 128: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-business-115-116",
@@ -174,7 +176,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 115: 1st floor; next to Rooms 117 and 114; near the elevator\nRoom 116: 1st floor; next to Rooms 117 and 117A; near the elevator and stairs",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-rdc-101",
@@ -233,7 +236,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 101: 1st floor; next to Room 100",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-aero-hangar-102",
@@ -292,7 +296,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-architecture-208-227-405",
@@ -351,7 +356,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 208: 2nd floor (go up 1 floor) (estimated from the room number)\nRoom 227: 2nd floor (go up 1 floor) (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-architecture-405",
@@ -410,7 +416,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 405: 4th floor (go up 3 floors) (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-atl-12-13",
@@ -469,7 +476,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 12: 1st floor; next to Rooms 11 and 14\nRoom 13: 1st floor; next to Rooms 14 and 11",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-bioresource-06b",
@@ -528,7 +536,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 06B",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-farm-shop-7-8",
@@ -587,7 +596,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 7: next to Rooms 8 and 2B",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-farm-shop-8",
@@ -646,7 +656,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 8: next to Rooms 7 and 2B",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-130-131",
@@ -705,7 +716,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 130: 1st floor; next to Rooms 128A and 128B; near the stairs\nRoom 131: 1st floor; next to Rooms 128B and 124A",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-pilling-220-225",
@@ -764,7 +776,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 220: 2nd floor (go up 1 floor); next to Rooms 219 and 221\nRoom 225: 2nd floor (go up 1 floor); next to Rooms 226 and 223",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-beef-unit-101-102",
@@ -823,7 +836,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 101: 1st floor; next to Room 107A\nRoom 102: 1st floor; next to Rooms 102A and 103A",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-dairy-science-103-104",
@@ -882,7 +896,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 103: 1st floor\nRoom 104: 1st floor; next to Room 105; near the lobby",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-east-125",
@@ -941,7 +956,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 125: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cee-209",
@@ -1000,7 +1016,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-136f",
@@ -1059,7 +1076,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 136F: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-food-processing-115",
@@ -1118,7 +1136,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 115: 1st floor; next to Rooms 115C and 115F",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-graphic-arts-117-119-210a",
@@ -1177,7 +1196,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 117: 1st floor; next to Room 116\nRoom 119: 1st floor; next to Room 118; near the elevator",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-graphic-arts-210a",
@@ -1236,7 +1256,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 210A: 2nd floor (go up 1 floor) (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-health-center-174-175-185-186",
@@ -1295,7 +1316,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 174: main level; next to Rooms 177 and 176; near the lobby\nRoom 175: main level; next to Rooms 176 and 177; near the lobby\nRoom 185: main level; next to Rooms 182 and 181; near the stairs\nRoom 186: main level; next to Rooms 187 and 181; near the stairs",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-fisher-234",
@@ -1354,7 +1376,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 234: 2nd floor (go up 1 floor); next to Rooms 233 and 234A",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-dexter-136-139",
@@ -1413,7 +1436,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 136: 1st floor; next to Rooms 137 and 137A; near the elevator and stairs\nRoom 139: 1st floor; next to Rooms 140 and 138; near the elevator and stairs",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-brown-215-216",
@@ -1472,7 +1496,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 215: 2nd floor (go up 1 floor); next to Rooms 214 and 250A; near the elevator\nRoom 216: 2nd floor (go up 1 floor); next to Rooms 250A and 214; near the elevator",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-112-173",
@@ -1531,7 +1556,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 112: 1st floor; next to Rooms 104 and 105; near the elevator\nRoom 173: 1st floor; next to Rooms 174 and 172",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-kinesiology-250a-250d",
@@ -1590,7 +1616,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 250A: 2nd floor (go up 1 floor); next to Rooms 250B and 251\nRoom 250D: 2nd floor (go up 1 floor)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-music-109",
@@ -1649,7 +1676,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 109: 1st floor; next to Rooms 108A and 110",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-natatorium-13b-100b",
@@ -1708,7 +1736,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 13B: next to Rooms 13C and 13A\nRoom 100B: 1st floor (estimated from the room number); next to Room 100A",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-faculty-north-11j-21h-23r-25j-26j-34j",
@@ -1767,7 +1796,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 11J: 1st floor; next to Rooms 11G and 11H\nRoom 21H: 2nd floor (go up 1 floor); next to Rooms 21J and 21K\nRoom 23R: 2nd floor (go up 1 floor); next to Rooms 23J and 23T\nRoom 25J: 2nd floor (go up 1 floor); next to Room 22A; near the elevator\nRoom 26J: 2nd floor (go up 1 floor); next to Rooms 26K and 26L\nRoom 34J: 3rd floor (go up 2 floors); next to Rooms 34K and 34L",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-ehs-103",
@@ -1826,7 +1856,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 103: 1st floor (estimated from the room number); next to Rooms 102 and 101C",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-bishop-8",
@@ -1885,7 +1916,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 8",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-rose-float-102",
@@ -1944,7 +1976,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 102: 1st floor (estimated from the room number); next to Room 103",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-science-d32",
@@ -2003,7 +2036,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room D32: next to Rooms D32B and D32A; near the elevator",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-swine-3",
@@ -2062,7 +2096,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 3: next to Room 1",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-veterinary-106-109",
@@ -2121,7 +2156,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 106: 1st floor (estimated from the room number)\nRoom 109: 1st floor (estimated from the room number); next to Rooms 110C and 110B",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-crandall-106",
@@ -2180,7 +2216,10 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 106: 1st floor (estimated from the room number); next to Rooms 107 and 101B",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": {
+      "menstrualProducts": true
+    }
   },
   {
     "id": "cal-poly-university-union-108-109",
@@ -2239,7 +2278,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 108: 1st floor; next to Rooms 111 and 110; near the elevator and stairs\nRoom 109: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-facilities-101-102",
@@ -2300,7 +2340,10 @@
     "floorPlanSource": null,
     "previousIndoorDirections": [
       "Cal Poly's restroom map: 2nd floor, end of hall. Office building, open 8 AM–5 PM."
-    ]
+    ],
+    "amenities": {
+      "menstrualProducts": true
+    }
   },
   {
     "id": "cal-poly-plant-conservatory-107c",
@@ -2359,7 +2402,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 107C: 1st floor; next to Rooms 107D and 107B",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-eucalyptus-102",
@@ -2418,7 +2462,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 102: 1st floor",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-library-service-108a-108b",
@@ -2477,7 +2522,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 108A: 1st floor (estimated from the room number); next to Room 109A\nRoom 108B: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-corporation-105",
@@ -2536,7 +2582,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 105: 1st floor",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-chase-107-210",
@@ -2595,7 +2642,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 107: 1st floor; next to Room 106\nRoom 210: 2nd floor (go up 1 floor); next to Rooms 210B and 211B; near the stairs",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-jespersen-104-207",
@@ -2654,7 +2702,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 104: 1st floor; next to Rooms 105 and 106; near the lobby\nRoom 207: 2nd floor (go up 1 floor); next to Rooms 210A and 209",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-student-services-221",
@@ -2713,7 +2762,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 221: 2nd floor (go up 1 floor); next to Rooms 220 and 223A",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-animal-nutrition-101-102",
@@ -2772,7 +2822,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 101: 1st floor; next to Rooms 103 and 104\nRoom 102: 1st floor; next to Rooms 103 and 112",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-gallo-119",
@@ -2831,7 +2882,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 119: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-lohr-winery-107-108",
@@ -2890,7 +2942,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 107: 1st floor; next to Rooms 106 and 105\nRoom 108: 1st floor",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-aliso-31-32",
@@ -2949,7 +3002,10 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 31\nRoom 32",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": {
+      "menstrualProducts": true
+    }
   },
   {
     "id": "cal-poly-inyo",
@@ -3008,7 +3064,10 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": {
+      "menstrualProducts": true
+    }
   },
   {
     "id": "cal-poly-baker-103-104-201",
@@ -3067,7 +3126,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 103: 1st floor (estimated from the room number)\nRoom 104: 1st floor (estimated from the room number)",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-baker-201",
@@ -3126,7 +3186,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 201: 2nd floor (go up 1 floor); next to Rooms 260 and 201A",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-frost-108-109",
@@ -3185,7 +3246,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 108: 1st floor; next to Room 107\nRoom 109: 1st floor; next to Room 110",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-construction-a109-a212-a312",
@@ -3244,7 +3306,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room A109: 1st floor; next to Rooms A110 and A108\nRoom A212: 2nd floor (go up 1 floor); next to Rooms A213 and A211\nRoom A312: 3rd floor (go up 2 floors); next to Rooms A313 and A311",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-iv-216-217-316-317",
@@ -3303,7 +3366,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 216: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 217: 2nd floor (go up 1 floor); next to Rooms 216A and 218; near the elevator\nRoom 316: 3rd floor (go up 2 floors); next to Rooms 316A and 319; near the elevator\nRoom 317: 3rd floor (go up 2 floors); next to Rooms 319 and 316A; near the elevator",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-iv-111-112",
@@ -3362,7 +3426,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Room 111: 1st floor\nRoom 112: 1st floor",
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-pilling-109",
@@ -3421,7 +3486,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-pilling-110",
@@ -3480,7 +3546,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-pilling-241",
@@ -3539,7 +3606,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-pilling-243",
@@ -3598,7 +3666,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20014-0_Frank%20E%20Pilling%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-3",
@@ -3657,7 +3726,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-4",
@@ -3716,7 +3786,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-112",
@@ -3775,7 +3846,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-115",
@@ -3834,7 +3906,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-201",
@@ -3893,7 +3966,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-202",
@@ -3952,7 +4026,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-216",
@@ -4011,7 +4086,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-west-218",
@@ -4070,7 +4146,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20021-0_Engineering%20West.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-business-210",
@@ -4129,7 +4206,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-business-211",
@@ -4188,7 +4266,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-business-309",
@@ -4247,7 +4326,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-business-310",
@@ -4306,7 +4386,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-business-427",
@@ -4365,7 +4446,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-business-428",
@@ -4424,7 +4506,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20003-0_Business.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-iv-mens-room-unspecified",
@@ -4483,7 +4566,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-iv-womens-room-unspecified",
@@ -4542,7 +4626,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-administration-302",
@@ -4601,7 +4686,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20001-0_Administration.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-administration-304",
@@ -4660,7 +4746,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20001-0_Administration.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-103",
@@ -4719,7 +4806,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-117a",
@@ -4778,7 +4866,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-117b",
@@ -4837,7 +4926,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-120a",
@@ -4896,7 +4986,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-120b",
@@ -4955,7 +5046,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-125",
@@ -5014,7 +5106,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-126",
@@ -5073,7 +5166,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-132",
@@ -5132,7 +5226,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-133",
@@ -5191,7 +5286,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cohan-134",
@@ -5250,7 +5346,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Orchestra level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20006-0_Christopher%20Cohan%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-103",
@@ -5309,7 +5406,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-104",
@@ -5368,7 +5466,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-108e",
@@ -5427,7 +5526,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-117d",
@@ -5486,7 +5586,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-118d",
@@ -5545,7 +5646,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-163",
@@ -5604,7 +5706,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-164",
@@ -5663,7 +5766,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-recreation-174",
@@ -5722,7 +5826,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-0_Recreation%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-spanos-theatre-231",
@@ -5781,7 +5886,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Main level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20044-0_alex%20and%20fay%20spanos%20theatre.pdf#page=2",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-spanos-theatre-233",
@@ -5840,7 +5946,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Main level according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20044-0_alex%20and%20fay%20spanos%20theatre.pdf#page=2",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-spanos-stadium-101",
@@ -5899,7 +6006,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-spanos-stadium-103",
@@ -5958,7 +6066,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-spanos-stadium-105",
@@ -6017,7 +6126,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-spanos-stadium-107",
@@ -6076,7 +6186,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Street level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-spanos-stadium-320",
@@ -6135,7 +6246,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Suite level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-spanos-stadium-321",
@@ -6194,7 +6306,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Suite level of the west bleachers according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20061-0_spanos%20stadium_div.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-gallo-100a",
@@ -6253,7 +6366,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20156-0_E.%20%26%20J.%20Gallo%20Winery%20%26%20Family%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-gallo-100b",
@@ -6312,7 +6426,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20156-0_E.%20%26%20J.%20Gallo%20Winery%20%26%20Family%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cotchett-2",
@@ -6371,7 +6486,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Basement according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cotchett-6",
@@ -6430,7 +6546,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Basement according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cotchett-102",
@@ -6489,7 +6606,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Ground floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cotchett-202",
@@ -6548,7 +6666,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-cotchett-208",
@@ -6607,7 +6726,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20002-0_Cotchett%20Education%20Building.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-architecture-223",
@@ -6666,7 +6786,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-architecture-306",
@@ -6725,7 +6846,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-architecture-315",
@@ -6784,7 +6906,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20005-0_Architecture%20%26%20Environmental%20Design.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-fisher-413",
@@ -6843,7 +6966,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20033-0_Clyde%20P.%20Fisher%20Science.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-fisher-414",
@@ -6902,7 +7026,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20033-0_Clyde%20P.%20Fisher%20Science.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-erhart-145",
@@ -6961,7 +7086,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-erhart-146",
@@ -7020,7 +7146,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-erhart-248",
@@ -7079,7 +7206,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-erhart-249",
@@ -7138,7 +7266,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20010-0_Alan%20A.Erhart%20Agriculture.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-agricultural-sciences-108",
@@ -7197,7 +7326,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-agricultural-sciences-109",
@@ -7256,7 +7386,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-agricultural-sciences-238",
@@ -7315,7 +7446,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-agricultural-sciences-264",
@@ -7374,7 +7506,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-agricultural-sciences-309",
@@ -7433,7 +7566,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-agricultural-sciences-310",
@@ -7492,7 +7626,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20011-0_Agricultural%20Sciences.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-east-137",
@@ -7551,7 +7686,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20020-0_Engineering%20East.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-east-141",
@@ -7610,7 +7746,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20020-0_Engineering%20East.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-excellence-212",
@@ -7669,7 +7806,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the campus HVAC floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/hvac/m0200.pdf#page=4",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-english-203",
@@ -7728,7 +7866,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-english-205",
@@ -7787,7 +7926,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-english-304",
@@ -7846,7 +7986,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-english-306",
@@ -7905,7 +8046,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20022-0_English.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-faculty-east-114",
@@ -7964,7 +8106,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-faculty-east-118",
@@ -8023,7 +8166,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-faculty-east-217",
@@ -8082,7 +8226,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-faculty-east-220",
@@ -8141,7 +8286,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-faculty-east-317",
@@ -8200,7 +8346,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-faculty-east-322",
@@ -8259,7 +8406,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20025-0_Faculty%20Offices%20East.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-math-science-128b",
@@ -8318,7 +8466,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-math-science-130a",
@@ -8377,7 +8526,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-math-science-149",
@@ -8436,7 +8586,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-math-science-150",
@@ -8495,7 +8646,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-math-science-223a",
@@ -8554,7 +8706,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-math-science-224a",
@@ -8613,7 +8766,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20038-0_Mathematics%20and%20Science.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-south-108",
@@ -8672,7 +8826,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20040-0_Engineering%20South.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-engineering-south-109",
@@ -8731,7 +8886,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20040-0_Engineering%20South.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-university-union-m103",
@@ -8790,7 +8946,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Bookstore mezzanine according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20065-0_Julian%20A.%20McPhee%20University%20Union.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-university-union-m106",
@@ -8849,7 +9006,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Bookstore mezzanine according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20065-0_Julian%20A.%20McPhee%20University%20Union.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-rdc-102",
@@ -8908,7 +9066,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20004-0_Research%20Development%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-dining-104a",
@@ -8967,7 +9126,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-dining-104b",
@@ -9026,7 +9186,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-dining-106b",
@@ -9085,7 +9246,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-dining-106c",
@@ -9144,7 +9306,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20019-0_Dining%20Complex.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-food-processing-100",
@@ -9203,7 +9366,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20024-0_Food%20Processing.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-food-processing-101",
@@ -9262,7 +9426,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20024-0_Food%20Processing.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-graphic-arts-203",
@@ -9321,7 +9486,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20026-0_Graphic%20Arts.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-graphic-arts-229",
@@ -9380,7 +9546,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20026-0_Graphic%20Arts.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-dexter-121",
@@ -9439,7 +9606,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 or mezzanine in the 2023 floor plan; the specific level is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20034-0_walter%20f.%20dexter%20building_cat.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-dexter-122",
@@ -9498,7 +9666,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 or mezzanine in the 2023 floor plan; the specific level is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20034-0_walter%20f.%20dexter%20building_cat.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-kinesiology-450",
@@ -9557,7 +9726,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-A_Kinesiology.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-kinesiology-459",
@@ -9616,7 +9786,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 4 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20043-A_Kinesiology.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-music-110",
@@ -9675,7 +9846,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-music-214",
@@ -9734,7 +9906,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-music-220",
@@ -9793,7 +9966,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-music-221",
@@ -9852,7 +10026,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 2 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20045-0_H.%20P.%20Davidson%20Music%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-natatorium-7d",
@@ -9911,7 +10086,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-natatorium-9a",
@@ -9970,7 +10146,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-natatorium-9c",
@@ -10029,7 +10206,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-science-d33",
@@ -10088,7 +10266,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-science-north-103",
@@ -10147,7 +10326,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20053-0_Science%20North.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-science-north-112",
@@ -10206,7 +10386,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20053-0_Science%20North.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-swine-5",
@@ -10265,7 +10446,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Near Room 3 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20056-0_swine%20unit_div.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-swine-2a",
@@ -10324,7 +10506,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Near the student bedroom according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20056-0_swine%20unit_div.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-corporation-101a",
@@ -10383,7 +10566,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 or 2 in the 2022 floor plan; the specific floor is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20082-0_Corporation%20Warehouse.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-corporation-101b",
@@ -10442,7 +10626,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 or 2 in the 2022 floor plan; the specific floor is not confirmed.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20082-0_Corporation%20Warehouse.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-student-services-115",
@@ -10501,7 +10686,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20124-0_Student%20Services.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-student-services-118",
@@ -10560,7 +10746,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20124-0_Student%20Services.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-mustang-commons-112",
@@ -10619,7 +10806,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-mustang-commons-113",
@@ -10678,7 +10866,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-mustang-commons-133",
@@ -10737,7 +10926,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-mustang-commons-134",
@@ -10796,7 +10986,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20015-0_Mustang%20Commons.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-crop-science-5",
@@ -10855,7 +11046,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20017-0_Crops%20Unit.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-crop-science-7",
@@ -10914,7 +11106,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20017-0_Crops%20Unit.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-university-police-100c",
@@ -10973,7 +11166,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20036-0_University%20Police%20-%20Public%20Areas.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-university-police-100d",
@@ -11032,7 +11226,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20036-0_University%20Police%20-%20Public%20Areas.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-mott-105",
@@ -11091,7 +11286,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Main floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20042-0_Robert%20A.%20Mott%20Athletics%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-mott-106",
@@ -11150,7 +11346,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Main floor according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20042-0_Robert%20A.%20Mott%20Athletics%20Center.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-faculty-north-11h",
@@ -11209,7 +11406,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20047-0_faculty%20offices%20north.pdf#page=1",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-environmental-horticultural-102",
@@ -11268,7 +11466,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-facilities-111e",
@@ -11327,7 +11526,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20070-0_Facilities.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-fleet-services-105",
@@ -11386,7 +11586,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/Building%20071-0_Fleet%20Services.pdf",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-crop-science-lab-100a",
@@ -11445,7 +11646,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-crop-science-lab-100b",
@@ -11504,7 +11706,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20017-0_crops%20unit_cat.pdf#page=2",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-sports-complex-restroom-101",
@@ -11563,7 +11766,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-sports-complex-restroom-103",
@@ -11622,7 +11826,8 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": "Floor 1 according to the 2022 floor plan; confirm current access.",
     "floorPlanSource": "https://afd.calpoly.edu/facilities/campus-maps/building-floor-plans/docs/building%20160-0_sports%20complex_div.pdf#page=4",
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
   },
   {
     "id": "cal-poly-kennedy-library",
@@ -11683,7 +11888,8 @@
     "floorPlanSource": null,
     "previousIndoorDirections": [
       "Levels 1–2 (Hub 24) are open 24 hours; swipe a PolyCard outside regular library hours (Mon–Fri 8am–8pm, Sun noon–8pm, Sat closed). Restrooms on levels 3–5 follow upper-level hours."
-    ]
+    ],
+    "amenities": null
   },
   {
     "id": "cal-poly-1901-marketplace",
@@ -11742,6 +11948,1591 @@
     "timezone": "America/Los_Angeles",
     "indoorDirections": null,
     "floorPlanSource": null,
-    "previousIndoorDirections": []
+    "previousIndoorDirections": [],
+    "amenities": null
+  },
+  {
+    "id": "cal-poly-lactation-university-union-211b",
+    "name": "Lactation lounge · Room 211B",
+    "building": "University Union Building (65)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "12:00",
+          "close": "00:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "06:00",
+          "close": "01:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "01:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 211B: lounge next to the women's restroom; comfortable chair, table, sink, outlet, mirror and changing table\nAccess: no key required. Priority to students; 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-fisher-233a",
+    "name": "Lactation lounge · Room 233A",
+    "building": "Clyde P. Fisher Science Hall (33)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 233A: lounge next to the women's restroom; comfortable seating, refrigerator, table and outlet\nAccess: contact Human Resources for the access code (805-756-2236). 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-business-334",
+    "name": "Lactation lounge · Room 334",
+    "building": "Business Building (3)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 334: lounge near the 3rd floor elevator and women's restroom; comfortable seating, refrigerator, table and outlet\nAccess: contact Human Resources for the access code (805-756-2236). Up to 2 people.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-pilling-241b",
+    "name": "Lactation lounge · Room 241B",
+    "building": "Frank E. Pilling Building (14)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 241B: lounge next to the 2nd floor women's restroom; comfortable seating, flat surface and outlet\nAccess: contact Human Resources for the access code (805-756-2236). 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-aliso-013",
+    "name": "Lactation lounge · Room 013",
+    "building": "Aliso Building (171A)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 013: lounge next to the restrooms; comfortable chair, table, sink, outlets, coat rack, ventilated lockers and mirror\nAccess: contact University Housing for the access code (805-756-1226). 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-kennedy-126",
+    "name": "Lactation lounge · Room 126",
+    "building": "Robert E. Kennedy Library (35)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 126: near Julian's Cafe\nAccess: contact Human Resources for the access code (805-756-2236). 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-frost-425",
+    "name": "Lactation lounge · Room 425",
+    "building": "William and Linda Frost Center for Research and Innovation Building (181)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 425: comfortable seating, flat surface, outlet, table and chair; sink and wash area near the room\nAccess: contact Human Resources for the access code (805-756-2236). 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-crandall-101c",
+    "name": "Lactation lounge · Room 101C",
+    "building": "Crandall Gymnasium Building (60)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "09:00",
+          "close": "19:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "09:00",
+          "close": "19:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "09:00",
+          "close": "19:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "09:00",
+          "close": "19:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "09:00",
+          "close": "17:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 101C: comfortable seating, flat surface, outlet, table, chair, mirror, sink and wash area\nAccess: contact Human Resources for the access code (805-756-2236). 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-administration-200a",
+    "name": "Lactation lounge · Room 200A",
+    "building": "Administration Building (1)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 200A: 2nd floor, in the lobby area; comfortable seating, flat surface, outlet, table and chair; sink and wash area in the restroom\nAccess: locking door, no key required. 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-lactation-mustang-business-park-285",
+    "name": "Lactation lounge · Room 285",
+    "building": "Mustang Business Park (480)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly lactation spaces list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ],
+      "sat": []
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 285: 2nd floor; comfortable seating, flat surface, outlet, table, refrigerator, chair, sink and wash area\nAccess: locking door; get the key at the front desk. 1 person at a time.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "babyChanging": true
+    }
+  },
+  {
+    "id": "cal-poly-university-union-115",
+    "name": "Restroom · Room 115 (inside Mustang Lanes)",
+    "building": "University Union Building (65)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "00:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "06:00",
+          "close": "00:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "00:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 115: restroom inside Mustang Lanes\nFree menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-food-pantry-health-center-10",
+    "name": "Food Pantry · Room 10 (free menstrual products)",
+    "building": "Health Center Building (27)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 10: Campus Health & Wellbeing Food Pantry\nFree menstrual products (not a restroom).",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-university-housing",
+    "name": "Restrooms · Rooms 109, 208, 209",
+    "building": "University Housing (31)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 109, 208, 209\nFree menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-trinity",
+    "name": "Students only · Rooms 100PA, 100CA",
+    "building": "Trinity Hall (105)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 100PA, 100CA\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-santa-lucia",
+    "name": "Students only · Rooms 100PA, 100CA",
+    "building": "Santa Lucia Hall (106)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 100PA, 100CA\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-muir",
+    "name": "Students only · Rooms 100PA, 100CA",
+    "building": "Muir Hall (107)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 100PA, 100CA\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-sequoia",
+    "name": "Students only · Rooms 100PA, 100CA",
+    "building": "Sequoia Hall (108)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 100PA, 100CA\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-fremont",
+    "name": "Students only · Rooms 100PA, 100CA",
+    "building": "Fremont Hall (109)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 100PA, 100CA\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-tenaya",
+    "name": "Students only · Rooms 100PA, 100CA",
+    "building": "Tenaya Hall (110)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 100PA, 100CA\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-sierra-madre",
+    "name": "Students only · Rooms L109, L116",
+    "building": "Sierra Madre Hall (113)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms L109, L116\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-yosemite",
+    "name": "Students only · Rooms L109, L116",
+    "building": "Yosemite Hall (114)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms L109, L116\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-cerro-san-luis",
+    "name": "Students only · Rooms 102, 103",
+    "building": "Cerro San Luis (170G)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 102, 103\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-aliso",
+    "name": "Students only · Rooms 009, 011, 051, 053",
+    "building": "Aliso Building (171A)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 009, 011, 051, 053\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-estrella",
+    "name": "Students only · Rooms 17, 19",
+    "building": "Estrella (171E)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 17, 19\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-yakitutu",
+    "name": "Students only · Rooms 105, 140, 142, 220B, 222",
+    "building": "yakʔitʸutʸu Hall & Welcome Center (172H)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 105, 140, 142, 220B, 222\nResidence hall: students only (residents and their guests). Free menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-yakitutu-outside",
+    "name": "Restrooms · Rooms 104, 106 (outside)",
+    "building": "yakʔitʸutʸu Hall & Welcome Center (172H)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Rooms 104 and 106: outside restrooms\nFree menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
+  },
+  {
+    "id": "cal-poly-products-housing-depot",
+    "name": "Restroom · Room 101A",
+    "building": "University Housing Depot (371B)",
+    "demo": false,
+    "directoryVerified": true,
+    "verificationSource": "Cal Poly Facilities free menstrual products list (provided by the team, 2026-12-09)",
+    "verifiedAt": "2026-12-09",
+    "verifiedBy": "Cal Poly",
+    "restroomType": null,
+    "hours": {
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "timezone": "America/Los_Angeles",
+    "indoorDirections": "Room 101A\nFree menstrual products.",
+    "floorPlanSource": null,
+    "previousIndoorDirections": null,
+    "amenities": {
+      "menstrualProducts": true
+    }
   }
 ]

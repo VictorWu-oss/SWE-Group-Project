@@ -388,3 +388,38 @@ test("in navigation the route layer sits in front of the tiles in Safari's 3D or
   );
   assert.match(html, /routePane\.style\.zIndex=450/);
 });
+
+test("residence halls and other new supply locations have official building pins", () => {
+  const at = (building) =>
+    getBathroomMapLocation({
+      ...pin("x", building),
+      latitude: null,
+      longitude: null
+    });
+  assert.deepEqual(at("Trinity Hall (105)"), {
+    latitude: 35.30182,
+    longitude: -120.657128
+  });
+  assert.deepEqual(at("Yosemite Hall (114)"), {
+    latitude: 35.29772,
+    longitude: -120.653679
+  });
+  assert.deepEqual(at("Mustang Business Park (480)"), {
+    latitude: 35.236415,
+    longitude: -120.630817
+  });
+  for (const building of [
+    "University Housing (31)",
+    "Santa Lucia Hall (106)",
+    "Muir Hall (107)",
+    "Sequoia Hall (108)",
+    "Fremont Hall (109)",
+    "Tenaya Hall (110)",
+    "Sierra Madre Hall (113)",
+    "Cerro San Luis (170G)",
+    "Estrella (171E)",
+    "yakʔitʸutʸu Hall & Welcome Center (172H)",
+    "University Housing Depot (371B)"
+  ])
+    assert.ok(at(building), building);
+});

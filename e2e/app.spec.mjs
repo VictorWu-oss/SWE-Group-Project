@@ -466,6 +466,7 @@ test("favorites: star a bathroom, it moves to the top and stays after reload", a
     .getByLabel(
       "Add Robert E. Kennedy Library (35) to favorites"
     )
+    .first()
     .click();
   await expect(page.getByLabel("Close account")).toBeVisible();
   await page.getByPlaceholder("Username").last().fill(username);
@@ -486,6 +487,7 @@ test("favorites: star a bathroom, it moves to the top and stays after reload", a
     .getByLabel(
       "Add Robert E. Kennedy Library (35) to favorites"
     )
+    .first()
     .click();
   await page.getByLabel("Clear bathroom search").click();
   await expect(search).toHaveValue("");
@@ -503,21 +505,26 @@ test("favorites: star a bathroom, it moves to the top and stays after reload", a
     (await firstBuilding.boundingBox()).y
   );
   await expect(
-    page.getByLabel(
-      "Remove Robert E. Kennedy Library (35) from favorites"
-    )
+    page
+      .getByLabel(
+        "Remove Robert E. Kennedy Library (35) from favorites"
+      )
+      .first()
   ).toBeVisible();
 
   await page.reload();
   await expect(
-    page.getByLabel(
-      "Remove Robert E. Kennedy Library (35) from favorites"
-    )
+    page
+      .getByLabel(
+        "Remove Robert E. Kennedy Library (35) from favorites"
+      )
+      .first()
   ).toBeVisible();
   await page
     .getByLabel(
       "Remove Robert E. Kennedy Library (35) from favorites"
     )
+    .first()
     .click();
   await expect(
     page.getByText("Favorites", { exact: true })
@@ -562,4 +569,36 @@ test("bathrooms without researched hours show the 8 AM – 8 PM default", async 
     page.getByText(/^Expected to be (open|closed)$/)
   ).toBeVisible();
   await expect(page.getByText("Hours unknown")).toHaveCount(0);
+});
+
+test("baby changing and menstrual product filters find Cal Poly's listed locations", async ({
+  page
+}) => {
+  await openApp(page);
+  const search = page.getByPlaceholder(
+    "Search bathrooms or buildings"
+  );
+
+  await page
+    .getByText("Baby changing", { exact: true })
+    .click();
+  await search.fill("Kennedy");
+  await expect(
+    page.getByText("Lactation lounge · Room 126")
+  ).toBeVisible();
+  await page
+    .getByText("Baby changing", { exact: true })
+    .click();
+
+  await page
+    .getByText("Menstrual products", { exact: true })
+    .click();
+  await search.fill("Trinity");
+  await expect(
+    page.getByText("Students only · Rooms 100PA, 100CA")
+  ).toBeVisible();
+  await search.fill("Crandall");
+  await expect(
+    page.getByText(/Room 106/).first()
+  ).toBeVisible();
 });
