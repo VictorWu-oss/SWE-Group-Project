@@ -18,6 +18,7 @@ can delete any review or report. 3D maps and text chat remain future work.
 | [Architecture](docs/architecture.md) | Layered client–server design and how the monorepo packages implement it |
 | [UML class diagram](docs/class-diagram.md) | TE4 class diagram, its source file, and how the built app differs |
 | [API contract](docs/api-contract.md) | Endpoints, payloads and error codes |
+| [UI prototype (Figma)](docs/figma/README.md) — [clickable prototype](https://www.figma.com/proto/Bmum1vjaf9I2oLeJZaoPCK/Web-App-Story-Board?node-id=7-4&starting-point-node-id=7%3A3), [design file](https://www.figma.com/design/Bmum1vjaf9I2oLeJZaoPCK/Web-App-Story-Board?node-id=0-1) | TE3 storyboard and prototype, last updated 2026-10-05 |
 | [All docs](docs/) | Access control, campus data sources, TE4 and TE5 deliverables |
 
 ## Try It
@@ -72,7 +73,6 @@ web or mobile app. No accounts or cloud services are needed.
 
    | App | Command | Open |
    |---|---|---|
-   | React web client | `npm run dev --workspace react-frontend` | http://localhost:5173 |
    | Expo app in a browser | `npm run dev:mobile -- --web` | http://localhost:8081 |
    | Expo app on a phone | see [Start The Mobile App](#start-the-mobile-app) | Expo Go |
 
@@ -194,27 +194,6 @@ client requests. Management endpoints return `503` until configured. The
 token is a deployment-level gate, not a staff identity/role system. Setup,
 verification workflows, hours semantics, and report statuses are documented
 in [`docs/directory-safety-maintenance.md`](docs/directory-safety-maintenance.md).
-
-## Start The Web Demo
-
-With the API still running, open a second terminal at the repository root:
-
-```bash
-npm run dev --workspace react-frontend
-```
-
-Open the Vite web app in a browser:
-
-```text
-http://localhost:5173
-```
-
-The web app uses `http://localhost:3000/api` by default. To point it to a
-different API, create `packages/react-frontend/.env`:
-
-```dotenv
-VITE_API_URL=http://localhost:3000/api
-```
 
 ## Run The Expo App In A Browser
 
@@ -487,8 +466,8 @@ Deployments run only after CI passes on `main`:
 | Web app (the Expo app's web build) | Azure Static Web Apps (`toilettracker-web`, Free plan, resource group `toilettracker-rg`) | `.github/workflows/azure-static-web-apps-gray-island-04e78671e.yml` starts when CI Testing succeeds on `main`, runs `npx expo export -p web` in `packages/mobile-app`, and uploads `dist` (`public/staticwebapp.config.json` sends direct links such as `/bathroom/<id>` to the app) |
 | Same web app, mirror | EAS Hosting | `.github/workflows/publish-website.yml` runs the tests, exports, and deploys |
 
-The older React web client (`packages/react-frontend`) is no longer deployed;
-CI still lints, builds and tests it, and it still runs locally.
+The early Vite React web client was removed in December 2026; the Expo app's
+web build replaced it.
 
 Both hosted web builds read the API address from the **`API_URL` repository
 variable** (GitHub → Settings → Secrets and variables → Actions → Variables),

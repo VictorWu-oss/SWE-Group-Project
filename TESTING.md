@@ -2,7 +2,7 @@
 
 ## Test levels and tools
 
-- **Unit tests** isolate a function/service or component behavior with controlled inputs. Node's built-in `node:test` runs backend, mobile helper, and React helper tests. Jest with `jest-expo` and React Native Testing Library renders the maintenance UI.
+- **Unit tests** isolate a function/service or component behavior with controlled inputs. Node's built-in `node:test` runs backend and mobile helper tests. Jest with `jest-expo` and React Native Testing Library renders the maintenance UI.
 - **System tests** connect multiple real application components. The Express/API tests start the real app and use HTTP requests against a fresh in-memory SQLite database. Mobile API-contract tests additionally run real mobile response parsers against real API responses.
 - **UI tests** render a user-facing React Native component and simulate accessible interactions, asserting visible results. API calls are mocked at the network boundary; the component, its validation, and UI state transitions are real.
 
@@ -43,7 +43,6 @@ Run each category by workspace:
 ```sh
 npm run test:unit --workspace express-backend
 npm run test:unit --workspace mobile-app
-npm run test:unit --workspace react-frontend
 
 npm run test:system --workspace express-backend
 npm run test:system --workspace mobile-app
@@ -52,8 +51,7 @@ npm run test:ui --workspace mobile-app
 ```
 
 The root `npm test` script delegates to `check`, whose `&&`-chained commands
-run each test category and then frontend lint/build and the mobile TypeScript
-check. The chain stops and returns a nonzero exit status if any category or
+run each test category and then the mobile TypeScript check. The chain stops and returns a nonzero exit status if any category or
 quality check fails.
 
 Workspace all-test commands (also available for targeted debugging):
@@ -61,13 +59,11 @@ Workspace all-test commands (also available for targeted debugging):
 ```sh
 npm test --workspace express-backend
 npm test --workspace mobile-app
-npm test --workspace react-frontend
 ```
 
 `npm test` in the backend and mobile workspaces runs their respective
 Node test files; the named `test:unit`, `test:system`, and `test:ui` scripts
-provide explicit category selection. The React workspace `npm test` runs its
-location helper unit tests.
+provide explicit category selection.
 
 ## System tests
 
@@ -241,9 +237,8 @@ No UI or database schema changes were required.
 | [reviewService.test.js](/Users/justintran/SWE-Group-Project/packages/express-backend/tests/reviewService.test.js) | `getLosAngelesDay`, `submitReview`, `getBathroomSummary` | Tests timezone rollover, invalid ratings, missing bathrooms, duplicate reviews, persistence, and reopening SQLite. | Only valid reviews persist; duplicate/same-day responses and aggregates match the contract. |
 | [discovery.test.mjs](/Users/justintran/SWE-Group-Project/packages/mobile-app/tests/discovery.test.mjs) | `distanceBetween`, `filterAndSortBathrooms`, `parseBathroom` | Tests search, sorting, filtering (including user-reported amenities and accessibility), stale reports, and malformed response fields. | Results and labels match the discovery rules; malformed coordinates fail visibly. |
 | [apiDiagnostics.test.mjs](/Users/justintran/SWE-Group-Project/packages/mobile-app/tests/apiDiagnostics.test.mjs) | API diagnostic helpers | Tests unreachable, HTTP-error, timeout, and malformed-response paths. | User-facing diagnostic errors retain status/context and classify network failures correctly. |
-| [location.test.mjs](/Users/justintran/SWE-Group-Project/packages/react-frontend/src/location.test.mjs) | `distanceBetween`, `sortBathrooms`, `formatDistance` | Tests equal coordinates, search/distance sorting, missing coordinates, and mile/feet formatting. | Matching locations return zero distance; missing locations remain usable and sort predictably. |
 
-The full root run covers 34 unit tests (19 backend, 12 mobile, 3 React), 29
+The full root run covers 31 unit tests (19 backend, 12 mobile), 29
 system tests (25 backend, 4 mobile/API contract), and 2 UI tests, followed by
-frontend lint/build and the mobile TypeScript check. Unit tests are isolated
+the mobile TypeScript check. Unit tests are isolated
 from external APIs and do not require the Expo app or a browser to be running.

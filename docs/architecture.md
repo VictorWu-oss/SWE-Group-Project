@@ -45,8 +45,7 @@ lint, tests and builds across all packages.
 SWE-Group-Project/
 ├── packages/
 │   ├── mobile-app/        Expo / React Native client (iPhone, Android, web)
-│   ├── express-backend/   Express API, services and database
-│   └── react-frontend/    Early Vite web client (legacy, see below)
+│   └── express-backend/   Express API, services and database
 ├── e2e/                   Playwright end-to-end tests
 ├── docs/                  SRD, architecture, diagrams, API contract
 └── .github/workflows/     CI and deployment pipelines
@@ -75,11 +74,9 @@ SWE-Group-Project/
 | `data/` | `bathrooms.seed.json`: official Cal Poly restroom data |
 | `tests/` | Unit tests for services and system tests against a running API |
 
-### `packages/react-frontend` — legacy web client
-
-The first web client from the early sprints (Vite + React). The Expo app's web
-build replaced it and is what is deployed. It still builds and is linted in CI
-but is not deployed.
+An early Vite + React web client lived in `packages/react-frontend` during the
+first sprints. The Expo app's web build replaced it, and it was removed in
+December 2026.
 
 ## Data model
 
