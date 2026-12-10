@@ -425,3 +425,24 @@ test("residence halls and other new supply locations have official building pins
   ])
     assert.ok(at(building), building);
 });
+
+test("the map page carries an opt-in diagnostic readout for the route line", () => {
+  const html = makeMapHtml(
+    [],
+    { latitude: 35.3, longitude: -120.66 },
+    null,
+    [
+      { latitude: 35.3, longitude: -120.66 },
+      { latitude: 35.301, longitude: -120.661 }
+    ],
+    { navigation: true }
+  );
+  // Only shown when the app is opened with ?mapdebug in the address.
+  assert.match(html, /mapdebug/);
+  assert.match(html, /id='tt-debug'|id="tt-debug"/);
+  // The page script must still parse: one bad escape stops the whole map.
+  const script = html
+    .split("<script>")[1]
+    .split("</script>")[0];
+  assert.doesNotThrow(() => new Function(script));
+});
