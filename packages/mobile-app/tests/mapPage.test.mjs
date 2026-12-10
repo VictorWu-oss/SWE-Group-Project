@@ -446,3 +446,25 @@ test("the map page carries an opt-in diagnostic readout for the route line", () 
     .split("</script>")[0];
   assert.doesNotThrow(() => new Function(script));
 });
+
+test("in navigation the page keeps nudging Safari to paint the route", () => {
+  const route = [
+    { latitude: 35.3, longitude: -120.66 },
+    { latitude: 35.301, longitude: -120.661 }
+  ];
+  const nav = makeMapHtml(
+    [],
+    { latitude: 35.3, longitude: -120.66 },
+    null,
+    route,
+    {
+      navigation: true
+    }
+  );
+  // Safari draws the route but leaves it off screen until layout is re-read;
+  // ?mapdebug showed re-reading it every second makes the line appear.
+  assert.match(nav, /function keepRouteVisible\(\)/);
+  assert.match(nav, /setInterval\(keepRouteVisible,1000\)/);
+  const browse = makeMapHtml([], null, null, route);
+  assert.doesNotMatch(browse, /keepRouteVisible/);
+});

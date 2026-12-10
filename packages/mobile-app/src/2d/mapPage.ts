@@ -530,6 +530,23 @@ if(routeCoordinates&&routeCoordinates.length>1){
   L.polyline(route,{pane:'routePane',color:'#1677ff',weight:5,opacity:1,interactive:false}).addTo(map);
   if(!navigation){map.fitBounds(route,{padding:[38,38],maxZoom:16});}
 }
+${
+  navigation
+    ? `// Safari draws the route but can leave it off screen until the page's layout
+// is re-read (found with ?mapdebug, whose readout made the line appear). Re-read
+// the route layer's layout after drawing, after each update, and every second.
+function keepRouteVisible(){
+  const pane=map.getPane('routePane');if(!pane)return;
+  getComputedStyle(pane).transform;
+  pane.querySelectorAll('svg,path').forEach((el)=>{el.getBoundingClientRect();getComputedStyle(el).transform;});
+  const tiles=map.getPane('tilePane');if(tiles)getComputedStyle(tiles).transform;
+}
+const ttNavBase=window.__ttNav;window.__ttNav=function(update){ttNavBase(update);keepRouteVisible();};
+map.on('moveend zoomend rotate',keepRouteVisible);
+keepRouteVisible();setInterval(keepRouteVisible,1000);
+`
+    : ""
+}
 // Opt-in diagnostics (open the app with ?mapdebug): a readout of what the
 // route layer holds, for browsers we can't inspect, like Safari on an iPhone.
 let ttDebug=false;try{ttDebug=/[?&]mapdebug/.test(window.parent.location.search);}catch(error){}
