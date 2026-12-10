@@ -1,0 +1,100 @@
+%% ToiletTracker UML class diagram (TE4). Source for cp-bathrooms-class-diagram.drawio.png.
+%% Render with the Mermaid CLI or paste into https://mermaid.live
+classDiagram
+    direction TB
+
+    class User {
+        int userID
+        String name
+        String email
+        UserRole role
+    }
+    class Building {
+        int buildingID
+        String name
+        String buildingNumber
+        double latitude
+        double longitude
+    }
+    class Review {
+        int reviewID
+        int cleanlinessRating
+        int busynessRating
+        String comment
+        DateTime createdAt
+    }
+    class IssueReport {
+        int issueID
+        IssueType type
+        String description
+        IssueStatus status
+        DateTime createdAt
+    }
+    class Bathroom {
+        int bathroomID
+        int floor
+        String roomNumber
+        BathroomType type
+        boolean isAccessible
+        boolean hasChangingTable
+        int stallCount
+        BathroomStatus status
+        double latitude
+        double longitude
+    }
+    class Notification {
+        int notificationID
+        NotificationType type
+        String message
+        boolean isRead
+        DateTime createdAt
+    }
+
+    class UserRole {
+        <<enumeration>>
+        STUDENT
+        FACULTY
+        STAFF
+        ADMIN
+    }
+    class BathroomType {
+        <<enumeration>>
+        WOMENS
+        MENS
+        GENDER_NEUTRAL
+        FAMILY
+        STAFF_ONLY
+    }
+    class BathroomStatus {
+        <<enumeration>>
+        OPEN
+        CLOSED
+        CLEANING
+    }
+    class IssueType {
+        <<enumeration>>
+        CLEANLINESS
+        BROKEN_STALL
+        OTHER
+    }
+    class IssueStatus {
+        <<enumeration>>
+        PENDING
+        APPROVED
+        RESOLVED
+    }
+    class NotificationType {
+        <<enumeration>>
+        CLOSED
+        REOPENED
+        CLEANING
+    }
+
+    User "1" --> "0..*" Review : writes
+    User "1" --> "0..*" IssueReport : reports
+    User "0..1" --> "0..*" IssueReport : approves
+    Review "0..*" --> "1" Bathroom : rates
+    IssueReport "0..*" --> "1" Bathroom : concerns
+    Building "1" --> "1..*" Bathroom : contains
+    Bathroom "1" --> "0..*" Notification : triggers
+    Notification "0..*" --> "1..*" User : alerts
