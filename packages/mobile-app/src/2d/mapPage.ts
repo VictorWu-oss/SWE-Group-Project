@@ -535,7 +535,7 @@ if(routeCoordinates&&routeCoordinates.length>1){
 let ttDebug=false;try{ttDebug=/[?&]mapdebug/.test(window.parent.location.search);}catch(error){}
 if(ttDebug){
   const box=document.createElement('pre');box.id='tt-debug';
-  box.style.cssText='position:fixed;left:4px;top:4px;z-index:9999;margin:0;padding:6px;max-width:92vw;white-space:pre-wrap;font:11px/1.3 monospace;background:#000c;color:#fff;border-radius:6px;pointer-events:none';
+  box.style.cssText='position:fixed;left:4px;top:40%;z-index:9999;margin:0;padding:6px;max-width:92vw;white-space:pre-wrap;font:11px/1.3 monospace;background:#000c;color:#fff;border-radius:6px;pointer-events:none';
   document.body.appendChild(box);
   const errors=[];window.addEventListener('error',(event)=>errors.push(String(event.message||event.error)));
   const size=(el)=>{if(!el)return 'none';const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round).join(',');};
