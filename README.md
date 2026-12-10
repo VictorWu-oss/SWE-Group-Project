@@ -10,6 +10,16 @@ a restroom has; missing information is shown as "Unknown". Signed-in users can s
 see their own reviews and reports, and delete their account; an admin account
 can delete any review or report. 3D maps and text chat remain future work.
 
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Software Requirements Document (SRD)](docs/SRD.md) | Vision, users, user stories, functional and non-functional requirements |
+| [Architecture](docs/architecture.md) | Layered client–server design and how the monorepo packages implement it |
+| [UML class diagram](docs/class-diagram.md) | TE4 class diagram, its source file, and how the built app differs |
+| [API contract](docs/api-contract.md) | Endpoints, payloads and error codes |
+| [All docs](docs/) | Access control, campus data sources, TE4 and TE5 deliverables |
+
 ## Try It
 
 | What | URL |
