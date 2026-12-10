@@ -23,8 +23,8 @@ campus facts.
 Expo mobile app ─── shared API contract/types ─── Express API ─── SQLite
 ```
 
-Backend logic belongs in `packages/express-backend`; mobile UI in
-`packages/mobile-app`; web UI in `packages/react-frontend`. Document shared
+Backend logic belongs in `packages/express-backend`; mobile and web UI in
+`packages/mobile-app` (Expo builds both). Document shared
 response shapes in `docs/api-contract.md` and keep fixtures aligned.
 
 Root commands should include:
